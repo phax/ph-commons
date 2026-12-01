@@ -347,4 +347,45 @@ public final class ConfigTest
     // No error handler form must not throw on invalid input
     assertNull (aConfig.getAsConfigDuration ("invalid"));
   }
+
+  @Test
+  public void testGetAsConfigByteSize ()
+  {
+    final ICommonsMap <String, String> aMap = new CommonsHashMap <> ();
+    aMap.put ("buffer", "512MiB");
+    aMap.put ("bare", "1024");
+    aMap.put ("compound", "1GiB 512MiB");
+    aMap.put ("base", "30");
+    aMap.put ("base.unit", "kB");
+    aMap.put ("ref", "${base}${base.unit}");
+    aMap.put ("invalid", "5mb");
+    aMap.put ("blank", "   ");
+    final Config aConfig = new Config (new ConfigurationSourceFunction (aMap::get));
+
+    // Simple cases
+    assertEquals (Long.valueOf (512L * 1024 * 1024), aConfig.getAsConfigByteSize ("buffer"));
+    assertEquals (Long.valueOf (1024), aConfig.getAsConfigByteSize ("bare"));
+    assertEquals (Long.valueOf (1536L * 1024 * 1024), aConfig.getAsConfigByteSize ("compound"));
+
+    // Variable replacement is applied before parsing
+    assertEquals (Long.valueOf (30_000), aConfig.getAsConfigByteSize ("ref"));
+
+    // Missing key -> null, no error handler invocation
+    final Wrapper <String> aErr1 = new Wrapper <> ();
+    assertNull (aConfig.getAsConfigByteSize ("missing", aErr1::set));
+    assertNull (aErr1.get ());
+
+    // Blank value -> null, no error handler invocation
+    final Wrapper <String> aErr2 = new Wrapper <> ();
+    assertNull (aConfig.getAsConfigByteSize ("blank", aErr2::set));
+    assertNull (aErr2.get ());
+
+    // Invalid value -> null, error handler invoked
+    final Wrapper <String> aErr3 = new Wrapper <> ();
+    assertNull (aConfig.getAsConfigByteSize ("invalid", aErr3::set));
+    assertNotNull (aErr3.get ());
+
+    // No error handler form must not throw on invalid input
+    assertNull (aConfig.getAsConfigByteSize ("invalid"));
+  }
 }

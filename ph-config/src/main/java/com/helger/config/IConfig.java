@@ -32,6 +32,7 @@ import com.helger.config.source.resource.IConfigurationSourceResource;
 import com.helger.config.value.ConfiguredValue;
 import com.helger.config.value.IConfigurationValueProvider;
 import com.helger.config.value.IConfigurationValueProviderWithPriorityCallback;
+import com.helger.config.value.parser.ConfigByteSizeParser;
 import com.helger.config.value.parser.ConfigDurationParser;
 import com.helger.typeconvert.trait.IGetterByKeyTrait;
 
@@ -140,6 +141,47 @@ public interface IConfig extends IGetterByKeyTrait <String>
   default Duration getAsConfigDuration (@Nullable final String sKey, @Nullable final Consumer <String> aParseErrorHdl)
   {
     return ConfigDurationParser.parseDuration (getAsString (sKey), aParseErrorHdl);
+  }
+
+  /**
+   * Look up the configured value for the provided key and parse it as a byte size using
+   * {@link ConfigByteSizeParser}. Equivalent to {@link #getAsConfigByteSize(String, Consumer)} with
+   * a <code>null</code> error handler — i.e. parse failures are reported only via a
+   * <code>null</code> return value.
+   *
+   * @param sKey
+   *        The configuration key to look up. May be <code>null</code>.
+   * @return <code>null</code> if no such value is configured, the value is blank, or it cannot be
+   *         parsed; otherwise the parsed number of bytes.
+   * @see ConfigByteSizeParser
+   * @since 12.9.1
+   */
+  @Nullable
+  default Long getAsConfigByteSize (@Nullable final String sKey)
+  {
+    return getAsConfigByteSize (sKey, null);
+  }
+
+  /**
+   * Look up the configured value for the provided key and parse it as a byte size using
+   * {@link ConfigByteSizeParser}. Variable replacement (if enabled on the underlying config) is
+   * applied before parsing.
+   *
+   * @param sKey
+   *        The configuration key to look up. May be <code>null</code>.
+   * @param aParseErrorHdl
+   *        Invoked once with a descriptive message if the configured value is present but cannot be
+   *        parsed. Not invoked when no value is configured. May be <code>null</code> in which case
+   *        parse failures are silent.
+   * @return <code>null</code> if no such value is configured, the value is blank, or it cannot be
+   *         parsed; otherwise the parsed number of bytes.
+   * @see ConfigByteSizeParser#parseByteSize(String, Consumer)
+   * @since 12.9.1
+   */
+  @Nullable
+  default Long getAsConfigByteSize (@Nullable final String sKey, @Nullable final Consumer <String> aParseErrorHdl)
+  {
+    return ConfigByteSizeParser.parseByteSize (getAsString (sKey), aParseErrorHdl);
   }
 
   /**
