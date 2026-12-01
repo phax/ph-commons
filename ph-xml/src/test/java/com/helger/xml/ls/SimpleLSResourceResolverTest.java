@@ -17,16 +17,23 @@
 package com.helger.xml.ls;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
+import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.HashMap;
 
 import javax.xml.XMLConstants;
 
 import org.apache.felix.framework.FrameworkFactory;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleException;
 import org.osgi.framework.launch.Framework;
@@ -34,7 +41,11 @@ import org.w3c.dom.ls.LSInput;
 import org.w3c.dom.ls.LSResourceResolver;
 
 import com.helger.base.io.iface.IHasInputStream;
+import com.helger.base.io.stream.StreamHelper;
+import com.helger.io.resource.IReadableResource;
 import com.helger.io.resource.URLResource;
+import com.helger.io.resource.inmemory.ReadableResourceString;
+import com.helger.xml.schema.XMLSchemaCache;
 
 /**
  * Test class for class {@link SimpleLSResourceResolver}.
@@ -43,6 +54,9 @@ import com.helger.io.resource.URLResource;
  */
 public final class SimpleLSResourceResolverTest
 {
+  @Rule
+  public final TemporaryFolder m_aTempFolder = new TemporaryFolder ();
+
   @Test
   public void testOSGIBundle () throws BundleException
   {
@@ -121,5 +135,58 @@ public final class SimpleLSResourceResolverTest
     // Resolved as a regular URL resource - it is not read here, so no connection is opened
     assertTrue (aRes instanceof ResourceLSInput);
     assertTrue (((ResourceLSInput) aRes).getInputStreamProvider () instanceof URLResource);
+  }
+
+  @Test
+  public void testExternalDtdNotLoadedByDefault () throws IOException
+  {
+    final File aDTD = m_aTempFolder.newFile ("broken.dtd");
+    Files.writeString (aDTD.toPath (), "THIS IS NOT A DTD <<<", StandardCharsets.UTF_8);
+
+    final SimpleLSResourceResolver aRR = new SimpleLSResourceResolver ();
+    assertFalse (aRR.isLoadExternalDtds ());
+
+    // An empty DTD instead of the file
+    LSInput aRes = aRR.resolveResource (XMLConstants.XML_DTD_NS_URI, null, null, aDTD.toURI ().toString (), null);
+    assertNotNull (aRes);
+    assertNotNull (aRes.getByteStream ());
+    assertEquals (-1, aRes.getByteStream ().read ());
+
+    // Explicitly enabled - the file is resolved
+    aRR.setLoadExternalDtds (true);
+    assertTrue (aRR.isLoadExternalDtds ());
+    aRes = aRR.resolveResource (XMLConstants.XML_DTD_NS_URI, null, null, aDTD.toURI ().toString (), null);
+    assertTrue (aRes instanceof ResourceLSInput);
+    assertTrue (StreamHelper.getAllBytesAsString (aRes.getByteStream (), StandardCharsets.UTF_8).startsWith ("THIS IS"));
+  }
+
+  @Test
+  public void testExternalDtdInXMLSchema () throws IOException
+  {
+    // A broken local DTD - it only harms if it is loaded
+    final File aDTD = m_aTempFolder.newFile ("broken.dtd");
+    Files.writeString (aDTD.toPath (), "THIS IS NOT A DTD <<<", StandardCharsets.UTF_8);
+    final IReadableResource aXSD = new ReadableResourceString ("doctype.xsd",
+                                                               "<!DOCTYPE xs:schema SYSTEM \"" +
+                                                                              aDTD.toURI ().toString () +
+                                                                              "\">" +
+                                                                              "<xs:schema xmlns:xs='http://www.w3.org/2001/XMLSchema'>" +
+                                                                              "<xs:element name='root' type='xs:string' />" +
+                                                                              "</xs:schema>",
+                                                               StandardCharsets.UTF_8);
+
+    // Default: the DTD is not loaded
+    assertNotNull (new XMLSchemaCache (new SimpleLSResourceResolver ()).getSchema (aXSD));
+
+    // Explicitly enabled: the broken DTD is loaded and the XML Schema cannot be read
+    try
+    {
+      new XMLSchemaCache (new SimpleLSResourceResolver ().setLoadExternalDtds (true)).getSchema (aXSD);
+      fail ();
+    }
+    catch (final IllegalArgumentException ex)
+    {
+      // expected - failed to parse
+    }
   }
 }

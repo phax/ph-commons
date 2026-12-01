@@ -19,6 +19,8 @@ package com.helger.xml.ls;
 import java.lang.ref.WeakReference;
 import java.util.Locale;
 
+import javax.xml.XMLConstants;
+
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
@@ -40,17 +42,29 @@ import com.helger.xml.XMLResourceSchemeHelper;
 
 /**
  * A simple LS resource resolver that can handle URLs, JAR files and file system resources.
+ * <p>
+ * By default remote resources are not resolved (see {@link #setAllowedRemoteSchemes(String...)})
+ * and external DTDs (e.g. referenced via a <code>DOCTYPE</code> in an XML Schema) are not loaded
+ * (see {@link #setLoadExternalDtds(boolean)}).
  *
  * @author Philip Helger
  */
 public class SimpleLSResourceResolver extends AbstractLSResourceResolver implements IHasClassLoader
 {
+  /**
+   * By default external DTDs are not loaded.
+   *
+   * @since 12.9.1
+   */
+  public static final boolean DEFAULT_LOAD_EXTERNAL_DTDS = false;
+
   private static final Logger LOGGER = LoggerFactory.getLogger (SimpleLSResourceResolver.class);
 
   private final WeakReference <ClassLoader> m_aClassLoader;
   // Remote schemes that are explicitly allowed for resolution. Empty by default
   // to prevent SSRF via XML Schema xs:import/xs:include or external entities.
   private final ICommonsSet <String> m_aAllowedRemoteSchemes = new CommonsHashSet <> ();
+  private boolean m_bLoadExternalDtds = DEFAULT_LOAD_EXTERNAL_DTDS;
 
   /**
    * Default constructor using no specific class loader.
@@ -114,6 +128,37 @@ public class SimpleLSResourceResolver extends AbstractLSResourceResolver impleme
       for (final String sScheme : aAllowedRemoteSchemes)
         if (StringHelper.isNotEmpty (sScheme))
           m_aAllowedRemoteSchemes.add (sScheme.toLowerCase (Locale.ROOT));
+    return this;
+  }
+
+  /**
+   * @return <code>true</code> if external DTDs (resource type {@link XMLConstants#XML_DTD_NS_URI})
+   *         are loaded, <code>false</code> if they are replaced by an empty DTD. The default is
+   *         {@link #DEFAULT_LOAD_EXTERNAL_DTDS}.
+   * @since 12.9.1
+   */
+  public final boolean isLoadExternalDtds ()
+  {
+    return m_bLoadExternalDtds;
+  }
+
+  /**
+   * Define whether external DTDs are loaded. A DTD is requested from a resource resolver e.g. by a
+   * <code>DOCTYPE</code> in an XML Schema. XML Schemas do not need a DTD, so by default an empty
+   * DTD is used instead, to prevent reading local files (remote files are additionally covered by
+   * {@link #setAllowedRemoteSchemes(String...)}). Internal DTD subsets are not affected. Note: a
+   * document that uses entities declared only in the external DTD cannot be parsed if external DTDs
+   * are not loaded.
+   *
+   * @param bLoadExternalDtds
+   *        <code>true</code> to load external DTDs, <code>false</code> to use an empty DTD instead.
+   * @return this for chaining
+   * @since 12.9.1
+   */
+  @NonNull
+  public final SimpleLSResourceResolver setLoadExternalDtds (final boolean bLoadExternalDtds)
+  {
+    m_bLoadExternalDtds = bLoadExternalDtds;
     return this;
   }
 
@@ -225,6 +270,17 @@ public class SimpleLSResourceResolver extends AbstractLSResourceResolver impleme
                                             @Nullable final String sSystemId,
                                             @Nullable final String sBaseURI)
   {
+    if (XMLConstants.XML_DTD_NS_URI.equals (sType) && !m_bLoadExternalDtds)
+    {
+      LOGGER.info ("Ignoring the external DTD '" +
+                   sSystemId +
+                   "' (base '" +
+                   sBaseURI +
+                   "') - using an empty DTD instead");
+      // An empty document is a valid empty external DTD subset
+      return _createBlockedLSInput (sSystemId);
+    }
+
     try
     {
       // Try to get the resource

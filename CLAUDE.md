@@ -82,6 +82,7 @@ public final class FooHelper {
 - **Logging**: `private static final Logger LOGGER = LoggerFactory.getLogger(ClassName.class);`
 - **Three-state logic**: `ETriState` instead of `Boolean`
 - **No `serialVersionUID`** — handled by Java runtime
+- **XML resolvers are secure by default** (`ph-xml`): `SimpleLSResourceResolver`, `DefaultEntityResolver` and `DefaultTransformURIResolver` block remote URL schemes unless `setAllowedRemoteSchemes` allows them, and `SimpleLSResourceResolver` answers external DTD requests (type `XMLConstants.XML_DTD_NS_URI`, e.g. a `DOCTYPE` in an XML Schema) with an empty DTD unless `setLoadExternalDtds (true)` (since 12.9.1). The checks are in the `final` `mainResolveResource`, so subclasses overriding `internalResolveResource` cannot bypass them
 
 ### File Headers
 
