@@ -28,7 +28,6 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
-import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.classloader.ClassLoaderHelper;
 import com.helger.base.enforce.ValueEnforcer;
@@ -39,7 +38,6 @@ import com.helger.xml.EXMLParserFeature;
  *
  * @author Philip Helger
  */
-@NotThreadSafe
 public final class XPathHelper
 {
   private static final XPathFactory XPATH_FACTORY;
@@ -57,8 +55,8 @@ public final class XPathHelper
   {}
 
   /**
-   * @return The default XPath factory. Be careful when manipulating this object! Never
-   *         <code>null</code>.
+   * @return The shared default XPath factory, never <code>null</code>. Synchronize on the
+   *         returned factory when using it directly.
    */
   @NonNull
   public static XPathFactory getDefaultXPathFactory ()
@@ -291,7 +289,11 @@ public final class XPathHelper
   {
     ValueEnforcer.notNull (aXPathFactory, "XPathFactory");
 
-    final XPath aXPath = aXPathFactory.newXPath ();
+    final XPath aXPath;
+    synchronized (aXPathFactory)
+    {
+      aXPath = aXPathFactory.newXPath ();
+    }
     if (aVariableResolver != null)
       aXPath.setXPathVariableResolver (aVariableResolver);
     if (aFunctionResolver != null)

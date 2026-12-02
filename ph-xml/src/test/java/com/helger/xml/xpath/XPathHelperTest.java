@@ -18,11 +18,15 @@ package com.helger.xml.xpath;
 
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import javax.xml.namespace.NamespaceContext;
 import javax.xml.xpath.XPath;
 import javax.xml.xpath.XPathFactory;
+import javax.xml.xpath.XPathFactoryConfigurationException;
+import javax.xml.xpath.XPathFunctionResolver;
+import javax.xml.xpath.XPathVariableResolver;
 
 import org.junit.Test;
 
@@ -36,6 +40,52 @@ import com.helger.xml.namespace.MapBasedNamespaceContext;
 public final class XPathHelperTest
 {
   private static final NamespaceContext NS_CTX = new MapBasedNamespaceContext ().addMapping ("x", "urn:example");
+
+  @Test
+  public void testCreateNewXPathLocksFactory ()
+  {
+    final XPathFactory aDelegate = XPathFactory.newDefaultInstance ();
+    final XPathFactory aFactory = new XPathFactory ()
+    {
+      @Override
+      public boolean isObjectModelSupported (final String sModel)
+      {
+        return aDelegate.isObjectModelSupported (sModel);
+      }
+
+      @Override
+      public void setFeature (final String sName, final boolean bValue) throws XPathFactoryConfigurationException
+      {
+        aDelegate.setFeature (sName, bValue);
+      }
+
+      @Override
+      public boolean getFeature (final String sName) throws XPathFactoryConfigurationException
+      {
+        return aDelegate.getFeature (sName);
+      }
+
+      @Override
+      public void setXPathVariableResolver (final XPathVariableResolver aResolver)
+      {
+        aDelegate.setXPathVariableResolver (aResolver);
+      }
+
+      @Override
+      public void setXPathFunctionResolver (final XPathFunctionResolver aResolver)
+      {
+        aDelegate.setXPathFunctionResolver (aResolver);
+      }
+
+      @Override
+      public XPath newXPath ()
+      {
+        assertTrue (Thread.holdsLock (this));
+        return aDelegate.newXPath ();
+      }
+    };
+    assertNotNull (XPathHelper.createNewXPath (aFactory));
+  }
 
   @Test
   public void testGetDefaultXPathFactory ()
