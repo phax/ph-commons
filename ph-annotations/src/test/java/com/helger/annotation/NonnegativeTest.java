@@ -1,4 +1,5 @@
 /*
+ * Original copyright partially by Apache Software Foundation
  * Copyright (C) 2014-2026 Philip Helger (www.helger.com)
  * philip[at]helger[dot]com
  *
