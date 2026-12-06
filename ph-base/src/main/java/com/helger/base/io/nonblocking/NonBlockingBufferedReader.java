@@ -511,9 +511,16 @@ public class NonBlockingBufferedReader extends Reader
   {
     if (m_aReader != null)
     {
-      m_aReader.close ();
-      m_aReader = null;
-      m_aBuf = null;
+      try
+      {
+        m_aReader.close ();
+      }
+      finally
+      {
+        // Mark as closed even if closing the wrapped reader failed
+        m_aReader = null;
+        m_aBuf = null;
+      }
     }
   }
 

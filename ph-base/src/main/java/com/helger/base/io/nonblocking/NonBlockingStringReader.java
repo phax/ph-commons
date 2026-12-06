@@ -28,6 +28,8 @@ import com.helger.base.enforce.ValueEnforcer;
 
 /**
  * A non-synchronized copy of the class {@link java.io.StringReader}.<br>
+ * Like the JDK class, a String source is read directly without copying it into a char array. A
+ * char array source is read directly as well.<br>
  * Note: super class {@link Reader} uses the lock object internally only for
  * <code>long skip(long n)</code> and as this method is overwritten in here, the lock is never used.
  *
@@ -37,7 +39,10 @@ import com.helger.base.enforce.ValueEnforcer;
 @NotThreadSafe
 public class NonBlockingStringReader extends Reader
 {
+  // Exactly one of the two sources is non-null while the reader is open
+  private String m_sStr;
   private char [] m_aChars;
+  private final int m_nOfs;
   private final int m_nLength;
   private int m_nNext;
   private int m_nMark;
@@ -68,7 +73,9 @@ public class NonBlockingStringReader extends Reader
                                   @Nonnegative final int nLen)
   {
     ValueEnforcer.isArrayOfsLen (aChars, nOfs, nLen);
+    m_sStr = null;
     m_aChars = aChars;
+    m_nOfs = nOfs;
     m_nLength = nOfs + nLen;
     m_nNext = m_nMark = nOfs;
   }
@@ -81,7 +88,7 @@ public class NonBlockingStringReader extends Reader
    */
   public NonBlockingStringReader (@NonNull final String sStr)
   {
-    this (sStr.toCharArray (), 0, sStr.length ());
+    this (sStr, 0, sStr.length ());
   }
 
   /**
@@ -96,7 +103,22 @@ public class NonBlockingStringReader extends Reader
    */
   public NonBlockingStringReader (@NonNull final String sStr, @Nonnegative final int nOfs, @Nonnegative final int nLen)
   {
-    this (sStr.toCharArray (), nOfs, nLen);
+    ValueEnforcer.notNull (sStr, "String");
+    ValueEnforcer.isGE0 (nOfs, "Offset");
+    ValueEnforcer.isGE0 (nLen, "Length");
+    ValueEnforcer.isTrue (nOfs <= sStr.length () - nLen,
+                          () -> "Offset (" +
+                                nOfs +
+                                ") + length (" +
+                                nLen +
+                                ") exceeds string length (" +
+                                sStr.length () +
+                                ")");
+    m_sStr = sStr;
+    m_aChars = null;
+    m_nOfs = nOfs;
+    m_nLength = nOfs + nLen;
+    m_nNext = m_nMark = nOfs;
   }
 
   /**
@@ -107,7 +129,7 @@ public class NonBlockingStringReader extends Reader
    */
   private void _ensureOpen () throws IOException
   {
-    if (m_aChars == null)
+    if (m_sStr == null && m_aChars == null)
       throw new IOException ("Stream closed");
   }
 
@@ -125,6 +147,9 @@ public class NonBlockingStringReader extends Reader
     _ensureOpen ();
     if (m_nNext >= m_nLength)
       return -1;
+    final String sStr = m_sStr;
+    if (sStr != null)
+      return sStr.charAt (m_nNext++);
     return m_aChars[m_nNext++];
   }
 
@@ -155,7 +180,11 @@ public class NonBlockingStringReader extends Reader
     if (m_nNext >= m_nLength)
       return -1;
     final int nChars = Math.min (m_nLength - m_nNext, nLen);
-    System.arraycopy (m_aChars, m_nNext, aBuf, nOfs, nChars);
+    final String sStr = m_sStr;
+    if (sStr != null)
+      sStr.getChars (m_nNext, m_nNext + nChars, aBuf, nOfs);
+    else
+      System.arraycopy (m_aChars, m_nNext, aBuf, nOfs, nChars);
     m_nNext += nChars;
     return nChars;
   }
@@ -169,7 +198,8 @@ public class NonBlockingStringReader extends Reader
    *        The parameter may be negative, even though the <code>skip</code> method of the
    *        {@link Reader} superclass throws an exception in this case. Negative values of the
    *        parameter cause the stream to skip backwards. Negative return values indicate a skip
-   *        backwards. It is not possible to skip backwards past the beginning of the string.
+   *        backwards. It is not possible to skip backwards past the beginning of the source,
+   *        which is the offset passed in the constructor.
    * @return If the entire string has been read or skipped, then this method has no effect and
    *         always returns 0.
    * @exception IOException
@@ -183,7 +213,7 @@ public class NonBlockingStringReader extends Reader
       return 0;
     // Bound skip by beginning and end of the source
     long n = Math.min ((long) m_nLength - m_nNext, nCharsToSkip);
-    n = Math.max (-m_nNext, n);
+    n = Math.max ((long) m_nOfs - m_nNext, n);
     m_nNext += (int) n;
     return n;
   }
@@ -257,6 +287,7 @@ public class NonBlockingStringReader extends Reader
   @Override
   public void close ()
   {
+    m_sStr = null;
     m_aChars = null;
   }
 }

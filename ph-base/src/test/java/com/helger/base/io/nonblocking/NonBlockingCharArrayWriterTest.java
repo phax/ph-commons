@@ -63,6 +63,21 @@ public final class NonBlockingCharArrayWriterTest
   }
 
   @Test
+  @SuppressWarnings ("deprecation")
+  public void testToString ()
+  {
+    try (final NonBlockingCharArrayWriter aCAW = new NonBlockingCharArrayWriter ())
+    {
+      assertEquals ("", aCAW.toString ());
+      aCAW.write ("abc", 1, 2);
+      aCAW.write ('d');
+      // Same as the JDK CharArrayWriter
+      assertEquals ("bcd", aCAW.toString ());
+      assertEquals (aCAW.getAsString (), aCAW.toString ());
+    }
+  }
+
+  @Test
   @SuppressWarnings ("resource")
   public void testError ()
   {

@@ -126,6 +126,27 @@ public final class NonBlockingByteArrayOutputStreamTest
   }
 
   @Test
+  public void testGrowFromEmptyBuffer ()
+  {
+    try (final NonBlockingByteArrayOutputStream aBAOS = new NonBlockingByteArrayOutputStream (0))
+    {
+      assertEquals (0, aBAOS.getBufferSize ());
+      for (int i = 0; i < 1000; ++i)
+        aBAOS.write (i);
+      assertEquals (1000, aBAOS.size ());
+      assertTrue (aBAOS.getBufferSize () >= 1000);
+      for (int i = 0; i < 1000; ++i)
+        assertEquals ((byte) i, aBAOS.getByteAt (i));
+
+      aBAOS.writeBytes (new byte [] { 1, 2, 3 });
+      aBAOS.write (new byte [5000], 0, 5000);
+      assertEquals (6003, aBAOS.size ());
+      assertEquals (3, aBAOS.getByteAt (1002));
+      assertEquals (0, aBAOS.getByteAt (6002));
+    }
+  }
+
+  @Test
   public void testReadFromWithEmptyBuffer () throws IOException
   {
     final byte [] aSrc = "Hello world".getBytes (StandardCharsets.ISO_8859_1);

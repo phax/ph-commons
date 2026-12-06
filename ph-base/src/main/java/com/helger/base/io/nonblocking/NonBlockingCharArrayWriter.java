@@ -425,4 +425,17 @@ public class NonBlockingCharArrayWriter extends Writer implements IWriteToWriter
   @Override
   public void close ()
   {}
+
+  /**
+   * Converts input data to a string, like {@link java.io.CharArrayWriter#toString()}.
+   *
+   * @return the buffer's current value as a string.
+   * @deprecated Don't call this; use getAsString instead
+   */
+  @Override
+  @Deprecated (forRemoval = false)
+  public String toString ()
+  {
+    return getAsString ();
+  }
 }

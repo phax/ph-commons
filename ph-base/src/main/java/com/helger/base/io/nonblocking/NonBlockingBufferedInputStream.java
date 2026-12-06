@@ -36,6 +36,12 @@ public class NonBlockingBufferedInputStream extends WrappedInputStream
   private static final int DEFAULT_BUFFER_SIZE = 8192;
 
   /**
+   * The maximum array length that is used when growing the buffer, as some VMs reserve header words
+   * in an array. Same value as in the JDK internal class <code>jdk.internal.util.ArraysSupport</code>.
+   */
+  private static final int SOFT_MAX_ARRAY_LENGTH = Integer.MAX_VALUE - 8;
+
+  /**
    * The internal buffer array where the data is stored. When necessary, it may be replaced by
    * another array of a different size.
    */
@@ -188,7 +194,9 @@ public class NonBlockingBufferedInputStream extends WrappedInputStream
           else
           {
             /* grow buffer */
-            int nsz = m_nPos * 2;
+            // Double the size overflow-conscious, like ArraysSupport.newLength (pos, 1, pos) in the JDK
+            int nsz = m_nPos <= SOFT_MAX_ARRAY_LENGTH / 2 ? m_nPos * 2 : Math.max (SOFT_MAX_ARRAY_LENGTH,
+                                                                                  m_nPos + 1);
             if (nsz > m_nMarkLimit)
               nsz = m_nMarkLimit;
             final byte [] nbuf = new byte [nsz];
@@ -376,7 +384,9 @@ public class NonBlockingBufferedInputStream extends WrappedInputStream
   @Override
   public int available () throws IOException
   {
-    return _getInIfOpen ().available () + (m_nCount - m_nPos);
+    final int n = m_nCount - m_nPos;
+    final int nAvail = _getInIfOpen ().available ();
+    return n > Integer.MAX_VALUE - nAvail ? Integer.MAX_VALUE : n + nAvail;
   }
 
   /**

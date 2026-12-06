@@ -24,7 +24,6 @@ import org.jspecify.annotations.NonNull;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
-import com.helger.base.CGlobal;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -36,7 +35,8 @@ import com.helger.base.enforce.ValueEnforcer;
 @NotThreadSafe
 public class NonBlockingBufferedWriter extends Writer
 {
-  private static final int DEFAULT_CHAR_BUFFER_SIZE = 16 * CGlobal.BYTES_PER_KILOBYTE;
+  // Same as in java.io.BufferedWriter
+  private static final int DEFAULT_CHAR_BUFFER_SIZE = 8192;
 
   private Writer m_aWriter;
   private char [] m_aBuf;

@@ -16,7 +16,9 @@
  */
 package com.helger.base.io.nonblocking;
 
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.Arrays;
 
 import org.jspecify.annotations.NonNull;
@@ -33,6 +35,9 @@ import com.helger.base.enforce.ValueEnforcer;
 public class NonBlockingByteArrayInputStream extends InputStream
 {
   public static final boolean DEFAULT_COPY_NEEDED = false;
+
+  /** The maximum number of bytes written in one call by {@link #transferTo(OutputStream)} */
+  private static final int MAX_TRANSFER_SIZE = 128 * 1024;
 
   /**
    * An array of bytes that was provided by the creator of the stream. Elements <code>buf[0]</code>
@@ -202,12 +207,77 @@ public class NonBlockingByteArrayInputStream extends InputStream
 
     if (m_nPos >= m_nCount)
       return -1;
-    final int nRealLen = m_nPos + nLen > m_nCount ? m_nCount - m_nPos : nLen;
+    // Compare with the remaining bytes, as "m_nPos + nLen" may overflow
+    final int nAvail = m_nCount - m_nPos;
+    final int nRealLen = nLen > nAvail ? nAvail : nLen;
     if (nRealLen <= 0)
       return 0;
     System.arraycopy (m_aBuf, m_nPos, aBuf, nOfs, nRealLen);
     m_nPos += nRealLen;
     return nRealLen;
+  }
+
+  /**
+   * Reads all remaining bytes from this input stream with a single array copy.
+   *
+   * @return A byte array containing the remaining bytes. Never <code>null</code> but maybe empty.
+   */
+  @Override
+  public byte @NonNull [] readAllBytes ()
+  {
+    final byte [] ret = Arrays.copyOfRange (m_aBuf, m_nPos, m_nCount);
+    m_nPos = m_nCount;
+    return ret;
+  }
+
+  /**
+   * Reads the requested number of bytes from this input stream into the given byte array. As this
+   * stream never blocks, this is the same as {@link #read(byte[], int, int)} except that 0 instead
+   * of -1 is returned at the end of the stream.
+   *
+   * @param aBuf
+   *        the buffer into which the data is read.
+   * @param nOfs
+   *        the start offset in the destination array <code>b</code>
+   * @param nLen
+   *        the maximum number of bytes read.
+   * @return the actual number of bytes read into the buffer. Always &ge; 0.
+   */
+  @Override
+  @Nonnegative
+  public int readNBytes (final byte [] aBuf, final int nOfs, final int nLen)
+  {
+    final int n = read (aBuf, nOfs, nLen);
+    return n == -1 ? 0 : n;
+  }
+
+  /**
+   * Writes all remaining bytes of this input stream directly from the internal buffer to the given
+   * output stream, in chunks of at most 128 KiB.
+   *
+   * @param aOS
+   *        The output stream to write to. May not be <code>null</code>.
+   * @return The number of bytes transferred
+   * @throws IOException
+   *         If an I/O error occurs when writing to the output stream
+   */
+  @Override
+  @Nonnegative
+  public long transferTo (@NonNull final OutputStream aOS) throws IOException
+  {
+    final int nLen = m_nCount - m_nPos;
+    if (nLen > 0)
+    {
+      int nWritten = 0;
+      while (nWritten < nLen)
+      {
+        final int nChunk = Math.min (nLen - nWritten, MAX_TRANSFER_SIZE);
+        aOS.write (m_aBuf, m_nPos, nChunk);
+        m_nPos += nChunk;
+        nWritten += nChunk;
+      }
+    }
+    return nLen;
   }
 
   /**

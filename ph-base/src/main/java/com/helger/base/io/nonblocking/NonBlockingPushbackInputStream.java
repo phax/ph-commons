@@ -280,7 +280,9 @@ public class NonBlockingPushbackInputStream extends WrappedInputStream
   public int available () throws IOException
   {
     _ensureOpen ();
-    return (m_aBuf.length - m_nBufPos) + super.available ();
+    final int n = m_aBuf.length - m_nBufPos;
+    final int nAvail = super.available ();
+    return n > Integer.MAX_VALUE - nAvail ? Integer.MAX_VALUE : n + nAvail;
   }
 
   /**

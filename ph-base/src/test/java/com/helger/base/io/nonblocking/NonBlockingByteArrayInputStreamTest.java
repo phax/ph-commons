@@ -16,11 +16,13 @@
  */
 package com.helger.base.io.nonblocking;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.concurrent.ThreadLocalRandom;
 
 import org.junit.Test;
@@ -149,6 +151,55 @@ public final class NonBlockingByteArrayInputStreamTest
       assertEquals (3, aIS.skip (Long.MAX_VALUE));
       assertEquals (-1, aIS.read ());
       assertEquals (0, aIS.skip (Long.MAX_VALUE));
+    }
+  }
+
+  @Test
+  public void testReadAllBytes ()
+  {
+    final byte [] aSrc = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+    try (final NonBlockingByteArrayInputStream aIS = new NonBlockingByteArrayInputStream (aSrc, 2, 6))
+    {
+      assertEquals (2, aIS.read ());
+      assertArrayEquals (new byte [] { 3, 4, 5, 6, 7 }, aIS.readAllBytes ());
+      assertEquals (0, aIS.available ());
+      assertEquals (0, aIS.readAllBytes ().length);
+      assertEquals (-1, aIS.read ());
+    }
+  }
+
+  @Test
+  public void testReadNBytes ()
+  {
+    final byte [] aSrc = { 0, 1, 2, 3, 4 };
+    try (final NonBlockingByteArrayInputStream aIS = new NonBlockingByteArrayInputStream (aSrc))
+    {
+      final byte [] aBuf = new byte [4];
+      assertEquals (3, aIS.readNBytes (aBuf, 1, 3));
+      assertArrayEquals (new byte [] { 0, 0, 1, 2 }, aBuf);
+      assertEquals (2, aIS.readNBytes (aBuf, 0, 4));
+      assertEquals (3, aBuf[0]);
+      assertEquals (4, aBuf[1]);
+      // End of stream returns 0 and not -1
+      assertEquals (0, aIS.readNBytes (aBuf, 0, 4));
+    }
+  }
+
+  @Test
+  public void testTransferTo () throws IOException
+  {
+    // Larger than one transfer chunk of 128 KiB
+    final byte [] aSrc = new byte [300 * 1024];
+    ThreadLocalRandom.current ().nextBytes (aSrc);
+    try (final NonBlockingByteArrayInputStream aIS = new NonBlockingByteArrayInputStream (aSrc, 7, aSrc.length - 10);
+         final NonBlockingByteArrayOutputStream aOS = new NonBlockingByteArrayOutputStream ())
+    {
+      assertEquals (aSrc[7] & 0xff, aIS.read ());
+      assertEquals (aSrc.length - 11, aIS.transferTo (aOS));
+      assertEquals (aSrc.length - 11, aOS.size ());
+      assertArrayEquals (Arrays.copyOfRange (aSrc, 8, aSrc.length - 3), aOS.toByteArray ());
+      assertEquals (0, aIS.available ());
+      assertEquals (0, aIS.transferTo (aOS));
     }
   }
 }

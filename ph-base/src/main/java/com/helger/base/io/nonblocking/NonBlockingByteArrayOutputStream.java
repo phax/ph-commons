@@ -43,6 +43,12 @@ import com.helger.base.tostring.ToStringGenerator;
 public class NonBlockingByteArrayOutputStream extends OutputStream implements IHasSize, IWriteToStream
 {
   /**
+   * The maximum array length that is used when growing the buffer, as some VMs reserve header words
+   * in an array. Same value as in the JDK internal class <code>jdk.internal.util.ArraysSupport</code>.
+   */
+  private static final int SOFT_MAX_ARRAY_LENGTH = Integer.MAX_VALUE - 8;
+
+  /**
    * The buffer where data is stored.
    */
   protected byte [] m_aBuf;
@@ -75,12 +81,50 @@ public class NonBlockingByteArrayOutputStream extends OutputStream implements IH
     m_aBuf = new byte [nSize];
   }
 
-  @ReturnsMutableCopy
-  private static byte @NonNull [] _enlarge (final byte @NonNull [] aBuf, @Nonnegative final int nNewSize)
+  /**
+   * Computes a new array length, overflow-conscious, like
+   * <code>jdk.internal.util.ArraysSupport.newLength</code>.
+   *
+   * @param nOldLength
+   *        The current array length. Must be &ge; 0.
+   * @param nMinGrowth
+   *        The minimum required growth. Must be &gt; 0.
+   * @param nPrefGrowth
+   *        The preferred growth. Must be &ge; 0.
+   * @return The new array length
+   * @throws OutOfMemoryError
+   *         If the required length exceeds {@link Integer#MAX_VALUE}
+   */
+  private static int _newLength (final int nOldLength, final int nMinGrowth, final int nPrefGrowth)
   {
-    final byte [] ret = new byte [nNewSize];
-    System.arraycopy (aBuf, 0, ret, 0, aBuf.length);
-    return ret;
+    // May overflow
+    final int nPrefLength = nOldLength + Math.max (nMinGrowth, nPrefGrowth);
+    if (0 < nPrefLength && nPrefLength <= SOFT_MAX_ARRAY_LENGTH)
+      return nPrefLength;
+
+    // Rare case - a separate method "hugeLength" in the JDK
+    final int nMinLength = nOldLength + nMinGrowth;
+    if (nMinLength < 0)
+      throw new OutOfMemoryError ("Required array length " + nOldLength + " + " + nMinGrowth + " is too large");
+    if (nMinLength <= SOFT_MAX_ARRAY_LENGTH)
+      return SOFT_MAX_ARRAY_LENGTH;
+    return nMinLength;
+  }
+
+  /**
+   * Increases the capacity if necessary to ensure that it can hold at least the number of elements
+   * specified by the minimum capacity argument.
+   *
+   * @param nMinCapacity
+   *        the desired minimum capacity. A negative value (from an overflow) is ignored, so that the
+   *        following array copy fails.
+   */
+  private void _ensureCapacity (final int nMinCapacity)
+  {
+    final int nOldCapacity = m_aBuf.length;
+    final int nMinGrowth = nMinCapacity - nOldCapacity;
+    if (nMinGrowth > 0)
+      m_aBuf = Arrays.copyOf (m_aBuf, _newLength (nOldCapacity, nMinGrowth, nOldCapacity));
   }
 
   /**
@@ -92,11 +136,9 @@ public class NonBlockingByteArrayOutputStream extends OutputStream implements IH
   @Override
   public void write (final int b)
   {
-    final int nNewCount = m_nCount + 1;
-    if (nNewCount > m_aBuf.length)
-      m_aBuf = _enlarge (m_aBuf, Math.max (m_aBuf.length << 1, nNewCount));
+    _ensureCapacity (m_nCount + 1);
     m_aBuf[m_nCount] = (byte) b;
-    m_nCount = nNewCount;
+    m_nCount++;
   }
 
   /*
@@ -127,12 +169,24 @@ public class NonBlockingByteArrayOutputStream extends OutputStream implements IH
       ValueEnforcer.isArrayOfsLen (aBuf, nOfs, nLen);
     if (nLen > 0)
     {
-      final int nNewCount = m_nCount + nLen;
-      if (nNewCount > m_aBuf.length)
-        m_aBuf = _enlarge (m_aBuf, Math.max (m_aBuf.length << 1, nNewCount));
+      _ensureCapacity (m_nCount + nLen);
       System.arraycopy (aBuf, nOfs, m_aBuf, m_nCount, nLen);
-      m_nCount = nNewCount;
+      m_nCount += nLen;
     }
+  }
+
+  /**
+   * Writes the complete contents of the specified byte array to this output stream. This method is
+   * equivalent to {@link #write(byte[]) write(aBuf)} and exists for compatibility with
+   * {@link java.io.ByteArrayOutputStream#writeBytes(byte[])}.
+   *
+   * @param aBuf
+   *        the data. May not be <code>null</code>.
+   * @since 12.9.1
+   */
+  public void writeBytes (final byte @NonNull [] aBuf)
+  {
+    write (aBuf, 0, aBuf.length);
   }
 
   /**
@@ -163,11 +217,8 @@ public class NonBlockingByteArrayOutputStream extends OutputStream implements IH
   {
     while (true)
     {
-      if (m_nCount == m_aBuf.length)
-      {
-        // reallocate
-        m_aBuf = _enlarge (m_aBuf, Math.max (m_aBuf.length << 1, m_nCount + 1));
-      }
+      // reallocate if full
+      _ensureCapacity (m_nCount + 1);
 
       final int nBytesRead = aIS.read (m_aBuf, m_nCount, m_aBuf.length - m_nCount);
       if (nBytesRead < 0)
