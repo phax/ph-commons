@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringImplode;
@@ -212,14 +213,28 @@ public class Config implements IConfig
     return this;
   }
 
-  /** {@inheritDoc} */
+  /**
+   * {@inheritDoc}<br>
+   * Since 12.9.2 a warning is logged once per key if the key is not valid according to
+   * {@link ConfigKeyHelper#isValidKey(String)}.
+   */
+  @ChangeNextMajorRelease ("Reject invalid configuration keys")
   public boolean containsConfiguredValue (@Nullable final String sKey)
   {
-    return StringHelper.isEmpty (sKey) ? false : m_aValueProvider.containsConfigurationValue (sKey);
+    if (StringHelper.isEmpty (sKey))
+      return false;
+
+    ConfigKeyHelper.warnOnceOnInvalidKey (sKey, "looked up");
+    return m_aValueProvider.containsConfigurationValue (sKey);
   }
 
-  /** {@inheritDoc} */
+  /**
+   * {@inheritDoc}<br>
+   * Since 12.9.2 a warning is logged once per key if the key is not valid according to
+   * {@link ConfigKeyHelper#isValidKey(String)}.
+   */
   @Nullable
+  @ChangeNextMajorRelease ("Reject invalid configuration keys")
   public ConfiguredValue getConfiguredValue (@Nullable final String sKey)
   {
     // Resolve value
@@ -227,7 +242,10 @@ public class Config implements IConfig
     if (StringHelper.isEmpty (sKey))
       ret = null;
     else
+    {
+      ConfigKeyHelper.warnOnceOnInvalidKey (sKey, "looked up");
       ret = m_aValueProvider.getConfigurationValue (sKey);
+    }
 
     // Call consumers if configured
     if (ret != null)

@@ -19,14 +19,17 @@ package com.helger.config.source.resource;
 import java.io.File;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
+import com.helger.config.ConfigKeyHelper;
 import com.helger.config.source.AbstractConfigurationSource;
 import com.helger.config.source.EConfigSourceType;
 import com.helger.config.source.IConfigurationSource;
@@ -75,6 +78,20 @@ public abstract class AbstractConfigurationSourceResource extends AbstractConfig
   public final IReadableResource getResource ()
   {
     return m_aRes;
+  }
+
+  /**
+   * Log a warning if a key read from the underlying resource is not a valid configuration key. The
+   * warning is logged only once per key. See {@link ConfigKeyHelper#warnOnceOnInvalidKey(String, String)}.
+   *
+   * @param sKey
+   *        The key read from the resource. May be <code>null</code>.
+   * @since 12.9.2
+   */
+  @ChangeNextMajorRelease ("Reject invalid configuration keys")
+  protected final void warnOnceOnInvalidKey (@Nullable final String sKey)
+  {
+    ConfigKeyHelper.warnOnceOnInvalidKey (sKey, "read from '" + m_aRes.getPath () + "'");
   }
 
   @Override

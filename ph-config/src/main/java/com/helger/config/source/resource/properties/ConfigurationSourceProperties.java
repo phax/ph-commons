@@ -123,10 +123,13 @@ public class ConfigurationSourceProperties extends AbstractConfigurationSourceRe
     // Consistency check
     if (m_aProps != null)
       for (final Map.Entry <String, String> aEntry : m_aProps.entrySet ())
+      {
+        warnOnceOnInvalidKey (aEntry.getKey ());
         if (hasTrailingWhitespace (aEntry.getValue ()))
           LOGGER.warn ("The value of the configuration property '" +
                        aEntry.getKey () +
                        "' has a trailing whitespace. This may lead to unintended side effects.");
+      }
   }
 
   /**
@@ -150,6 +153,9 @@ public class ConfigurationSourceProperties extends AbstractConfigurationSourceRe
   {
     // Main load
     final NonBlockingProperties aProps = _load (getResource (), m_aCharset);
+    if (aProps != null)
+      for (final String sKey : aProps.keySet ())
+        warnOnceOnInvalidKey (sKey);
     // Replace in write-lock
     m_aRWLock.writeLocked (() -> m_aProps = aProps);
     return ESuccess.valueOf (aProps != null);
