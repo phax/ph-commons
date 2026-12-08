@@ -41,8 +41,12 @@ import com.helger.collection.commons.ICommonsSet;
  * <code>datatables.page-size</code>. See {@link #KEY_REGEX}.<br>
  * The unified version of a key is trimmed and lower cased, so that keys are case insensitive.
  * <p>
- * Currently invalid keys only lead to a warning (see {@link #warnOnceOnInvalidKey(String, String)}).
- * In the next major version they will be rejected.
+ * Configuration values may be at most {@link #VALUE_MAX_LENGTH} characters long.
+ * <p>
+ * Currently invalid keys and too long values only lead to a warning (see
+ * {@link #warnOnceOnInvalidKey(String, String)} and
+ * {@link #warnOnceOnTooLongValue(String, String, String)}). In the next major version invalid keys
+ * will be rejected and too long values will be ignored.
  *
  * @author Philip Helger
  * @since 12.9.2
@@ -60,11 +64,23 @@ public final class ConfigKeyHelper
    */
   public static final String KEY_REGEX = "[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)*";
 
+  /**
+   * The maximum length of a configuration value in characters: 4 Mi (4,194,304) characters. This is
+   * the same limit as for the ph-oton user settings, so that a configuration value can always be
+   * stored as a user setting and the other way round. In UTF-8 such a value takes at most 12 MiB, so
+   * it fits e.g. into a DB2 <code>CLOB(16M)</code> column.
+   *
+   * @since 12.9.2
+   */
+  public static final int VALUE_MAX_LENGTH = 4 * 1024 * 1024;
+
   private static final Logger LOGGER = LoggerFactory.getLogger (ConfigKeyHelper.class);
 
   private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
   @GuardedBy ("RW_LOCK")
   private static final ICommonsSet <String> WARNED_KEYS = new CommonsHashSet <> ();
+  @GuardedBy ("RW_LOCK")
+  private static final ICommonsSet <String> WARNED_VALUE_KEYS = new CommonsHashSet <> ();
 
   @PresentForCodeCoverage
   private static final ConfigKeyHelper INSTANCE = new ConfigKeyHelper ();
@@ -172,6 +188,29 @@ public final class ConfigKeyHelper
   }
 
   /**
+   * Check if the provided configuration value is not longer than {@link #VALUE_MAX_LENGTH}
+   * characters.
+   *
+   * @param sValue
+   *        The value to check. May be <code>null</code>.
+   * @return <code>true</code> if the value is <code>null</code> or at most {@link #VALUE_MAX_LENGTH}
+   *         characters long, <code>false</code> if it is longer.
+   * @since 12.9.2
+   */
+  public static boolean isValidValueLength (@Nullable final String sValue)
+  {
+    return sValue == null || sValue.length () <= VALUE_MAX_LENGTH;
+  }
+
+  private static boolean _addOnce (@NonNull final ICommonsSet <String> aSet, @NonNull final String sKey)
+  {
+    if (RW_LOCK.readLockedBoolean ( () -> aSet.contains (sKey)))
+      return false;
+    // false if another thread was quicker
+    return RW_LOCK.writeLockedBoolean ( () -> aSet.add (sKey));
+  }
+
+  /**
    * Log a warning if the provided configuration key is not valid according to
    * {@link #isValidKey(String)}. The warning is logged only once per key, so that the log is not
    * flooded. Keys that are only valid after trimming and lower casing are reported as well, because
@@ -192,13 +231,8 @@ public final class ConfigKeyHelper
     if (sKey == null || sKey.isEmpty () || isValidKey (sKey))
       return false;
 
-    if (RW_LOCK.readLockedBoolean ( () -> WARNED_KEYS.contains (sKey)))
+    if (!_addOnce (WARNED_KEYS, sKey))
       return false;
-    if (!RW_LOCK.writeLockedBoolean ( () -> WARNED_KEYS.add (sKey)))
-    {
-      // Another thread was quicker
-      return false;
-    }
 
     final String sUnifiedKey = getUnifiedKey (sKey);
     if (sUnifiedKey != null)
@@ -219,6 +253,48 @@ public final class ConfigKeyHelper
                    " and may not be longer than " +
                    KEY_MAX_LENGTH +
                    " characters. In the next major version invalid configuration keys will be rejected.");
+    return true;
+  }
+
+  /**
+   * Log a warning if the provided configuration value is longer than {@link #VALUE_MAX_LENGTH}
+   * characters. The warning is logged only once per key, so that the log is not flooded. The value
+   * itself is not logged, as it may be a secret.
+   *
+   * @param sKey
+   *        The configuration key of the value. May be <code>null</code>. For <code>null</code> and
+   *        empty keys no warning is logged.
+   * @param sValue
+   *        The configuration value to check. May be <code>null</code>.
+   * @param sOrigin
+   *        A description where the value comes from, to be used in the warning (e.g. a file name).
+   *        May not be <code>null</code>.
+   * @return <code>true</code> if a warning was logged by this call, <code>false</code> if the value
+   *         is not too long, the key is empty or if a warning for this key was already logged
+   *         before.
+   * @since 12.9.2
+   */
+  @ChangeNextMajorRelease ("Ignore configuration values that are too long")
+  public static boolean warnOnceOnTooLongValue (@Nullable final String sKey,
+                                                @Nullable final String sValue,
+                                                @NonNull final String sOrigin)
+  {
+    ValueEnforcer.notNull (sOrigin, "Origin");
+    if (sKey == null || sKey.isEmpty () || isValidValueLength (sValue))
+      return false;
+
+    if (!_addOnce (WARNED_VALUE_KEYS, sKey))
+      return false;
+
+    LOGGER.warn ("The value of the configuration key '" +
+                 sKey +
+                 "' (" +
+                 sOrigin +
+                 ") has " +
+                 sValue.length () +
+                 " characters, which is more than the maximum of " +
+                 VALUE_MAX_LENGTH +
+                 " characters. In the next major version such values will be ignored.");
     return true;
   }
 }

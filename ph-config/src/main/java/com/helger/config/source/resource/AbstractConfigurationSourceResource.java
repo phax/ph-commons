@@ -94,6 +94,23 @@ public abstract class AbstractConfigurationSourceResource extends AbstractConfig
     ConfigKeyHelper.warnOnceOnInvalidKey (sKey, "read from '" + m_aRes.getPath () + "'");
   }
 
+  /**
+   * Log a warning if a value read from the underlying resource is longer than
+   * {@link ConfigKeyHelper#VALUE_MAX_LENGTH} characters. The warning is logged only once per key.
+   * See {@link ConfigKeyHelper#warnOnceOnTooLongValue(String, String, String)}.
+   *
+   * @param sKey
+   *        The key read from the resource. May be <code>null</code>.
+   * @param sValue
+   *        The value read from the resource. May be <code>null</code>.
+   * @since 12.9.2
+   */
+  @ChangeNextMajorRelease ("Ignore configuration values that are too long")
+  protected final void warnOnceOnTooLongValue (@Nullable final String sKey, @Nullable final String sValue)
+  {
+    ConfigKeyHelper.warnOnceOnTooLongValue (sKey, sValue, "read from '" + m_aRes.getPath () + "'");
+  }
+
   @Override
   public boolean equals (final Object o)
   {

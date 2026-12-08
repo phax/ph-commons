@@ -231,10 +231,11 @@ public class Config implements IConfig
   /**
    * {@inheritDoc}<br>
    * Since 12.9.2 a warning is logged once per key if the key is not valid according to
-   * {@link ConfigKeyHelper#isValidKey(String)}.
+   * {@link ConfigKeyHelper#isValidKey(String)} or if the value is longer than
+   * {@link ConfigKeyHelper#VALUE_MAX_LENGTH} characters.
    */
   @Nullable
-  @ChangeNextMajorRelease ("Reject invalid configuration keys")
+  @ChangeNextMajorRelease ("Reject invalid configuration keys and ignore too long values")
   public ConfiguredValue getConfiguredValue (@Nullable final String sKey)
   {
     // Resolve value
@@ -245,6 +246,8 @@ public class Config implements IConfig
     {
       ConfigKeyHelper.warnOnceOnInvalidKey (sKey, "looked up");
       ret = m_aValueProvider.getConfigurationValue (sKey);
+      if (ret != null)
+        ConfigKeyHelper.warnOnceOnTooLongValue (sKey, ret.getValue (), "looked up");
     }
 
     // Call consumers if configured

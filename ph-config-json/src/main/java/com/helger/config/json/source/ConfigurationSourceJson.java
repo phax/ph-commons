@@ -113,16 +113,18 @@ public class ConfigurationSourceJson extends AbstractConfigurationSourceResource
     return ret;
   }
 
-  private void _warnOnceOnInvalidKeys (@NonNull final ICommonsOrderedMap <String, String> aProps)
+  private void _warnOnceOnInvalidEntries (@NonNull final ICommonsOrderedMap <String, String> aProps)
   {
     final String sCountSuffix = LEVEL_SEPARATOR + ARRAY_SUFFIX_COUNT;
-    for (final String sKey : aProps.keySet ())
+    for (final Map.Entry <String, String> aEntry : aProps.entrySet ())
     {
+      final String sKey = aEntry.getKey ();
       // The array count keys are created by this class, so only the array key itself is checked
       if (sKey.endsWith (sCountSuffix))
         warnOnceOnInvalidKey (sKey.substring (0, sKey.length () - sCountSuffix.length ()));
       else
         warnOnceOnInvalidKey (sKey);
+      warnOnceOnTooLongValue (sKey, aEntry.getValue ());
     }
   }
 
@@ -184,7 +186,7 @@ public class ConfigurationSourceJson extends AbstractConfigurationSourceResource
     // Consistency check
     if (m_aProps != null)
     {
-      _warnOnceOnInvalidKeys (m_aProps);
+      _warnOnceOnInvalidEntries (m_aProps);
       for (final Map.Entry <String, String> aEntry : m_aProps.entrySet ())
         if (hasTrailingWhitespace (aEntry.getValue ()))
           LOGGER.warn ("The value of the JSON configuration property '" +
@@ -215,7 +217,7 @@ public class ConfigurationSourceJson extends AbstractConfigurationSourceResource
     // Main load
     final ICommonsOrderedMap <String, String> aProps = _load (getResource (), m_aCharset);
     if (aProps != null)
-      _warnOnceOnInvalidKeys (aProps);
+      _warnOnceOnInvalidEntries (aProps);
     // Replace in write-lock
     m_aRWLock.writeLocked (() -> m_aProps = aProps);
     return ESuccess.valueOf (aProps != null);

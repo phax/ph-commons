@@ -125,6 +125,7 @@ public class ConfigurationSourceProperties extends AbstractConfigurationSourceRe
       for (final Map.Entry <String, String> aEntry : m_aProps.entrySet ())
       {
         warnOnceOnInvalidKey (aEntry.getKey ());
+        warnOnceOnTooLongValue (aEntry.getKey (), aEntry.getValue ());
         if (hasTrailingWhitespace (aEntry.getValue ()))
           LOGGER.warn ("The value of the configuration property '" +
                        aEntry.getKey () +
@@ -154,8 +155,11 @@ public class ConfigurationSourceProperties extends AbstractConfigurationSourceRe
     // Main load
     final NonBlockingProperties aProps = _load (getResource (), m_aCharset);
     if (aProps != null)
-      for (final String sKey : aProps.keySet ())
-        warnOnceOnInvalidKey (sKey);
+      for (final Map.Entry <String, String> aEntry : aProps.entrySet ())
+      {
+        warnOnceOnInvalidKey (aEntry.getKey ());
+        warnOnceOnTooLongValue (aEntry.getKey (), aEntry.getValue ());
+      }
     // Replace in write-lock
     m_aRWLock.writeLocked (() -> m_aProps = aProps);
     return ESuccess.valueOf (aProps != null);

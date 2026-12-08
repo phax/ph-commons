@@ -83,7 +83,7 @@ public final class FooHelper {
 - **Three-state logic**: `ETriState` instead of `Boolean`
 - **No `serialVersionUID`** — handled by Java runtime
 - **XML resolvers are secure by default** (`ph-xml`): `SimpleLSResourceResolver`, `DefaultEntityResolver` and `DefaultTransformURIResolver` block remote URL schemes unless `setAllowedRemoteSchemes` allows them, and `SimpleLSResourceResolver` answers external DTD requests (type `XMLConstants.XML_DTD_NS_URI`, e.g. a `DOCTYPE` in an XML Schema) with an empty DTD unless `setLoadExternalDtds (true)` (since 12.9.1). The checks are in the `final` `mainResolveResource`, so subclasses overriding `internalResolveResource` cannot bypass them
-- **Configuration keys** (`ph-config`): `ConfigKeyHelper` defines the key rule `[a-z][a-z0-9_-]*(\.[a-z0-9_-]+)*`, max 255 chars (same as ph-oton user settings). Since 12.9.2 `Config` lookups and keys read by the properties/JSON sources only log a warning once per key; rejection is planned for the next major version (`@ChangeNextMajorRelease ("Reject invalid configuration keys")`). Use lower case keys in new code and tests
+- **Configuration keys** (`ph-config`): `ConfigKeyHelper` defines the key rule `[a-z][a-z0-9_-]*(\.[a-z0-9_-]+)*`, max 255 chars (same as ph-oton user settings). Since 12.9.2 `Config` lookups and keys read by the properties/JSON sources only log a warning once per key; rejection is planned for the next major version (`@ChangeNextMajorRelease ("Reject invalid configuration keys")`). Use lower case keys in new code and tests. Values are limited to `ConfigKeyHelper.VALUE_MAX_LENGTH` (4 Mi chars); too long values also only warn once per key (to be ignored in the next major version)
 
 ### File Headers
 

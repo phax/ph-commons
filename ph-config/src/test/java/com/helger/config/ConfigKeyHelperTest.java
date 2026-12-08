@@ -138,4 +138,35 @@ public final class ConfigKeyHelperTest
     assertTrue (ConfigKeyHelper.warnOnceOnInvalidKey ("config-key-helper-test..invalid", "test"));
     assertFalse (ConfigKeyHelper.warnOnceOnInvalidKey ("config-key-helper-test..invalid", "other"));
   }
+
+  @Test
+  public void testIsValidValueLength ()
+  {
+    assertEquals (4_194_304, ConfigKeyHelper.VALUE_MAX_LENGTH);
+    assertTrue (ConfigKeyHelper.isValidValueLength (null));
+    assertTrue (ConfigKeyHelper.isValidValueLength (""));
+    assertTrue (ConfigKeyHelper.isValidValueLength ("x".repeat (ConfigKeyHelper.VALUE_MAX_LENGTH)));
+    assertFalse (ConfigKeyHelper.isValidValueLength ("x".repeat (ConfigKeyHelper.VALUE_MAX_LENGTH + 1)));
+  }
+
+  @Test
+  public void testWarnOnceOnTooLongValue ()
+  {
+    final String sMaxValue = "x".repeat (ConfigKeyHelper.VALUE_MAX_LENGTH);
+    final String sTooLongValue = sMaxValue + "x";
+
+    // Not too long or no key - never warns
+    assertFalse (ConfigKeyHelper.warnOnceOnTooLongValue ("config-key-helper-test.value", null, "test"));
+    assertFalse (ConfigKeyHelper.warnOnceOnTooLongValue ("config-key-helper-test.value", sMaxValue, "test"));
+    assertFalse (ConfigKeyHelper.warnOnceOnTooLongValue (null, sTooLongValue, "test"));
+    assertFalse (ConfigKeyHelper.warnOnceOnTooLongValue ("", sTooLongValue, "test"));
+
+    // Too long - only once per key
+    assertTrue (ConfigKeyHelper.warnOnceOnTooLongValue ("config-key-helper-test.value", sTooLongValue, "test"));
+    assertFalse (ConfigKeyHelper.warnOnceOnTooLongValue ("config-key-helper-test.value", sTooLongValue, "other"));
+
+    // Independent of the key warning
+    assertTrue (ConfigKeyHelper.warnOnceOnInvalidKey ("ConfigKeyHelperTest.LongValue", "test"));
+    assertTrue (ConfigKeyHelper.warnOnceOnTooLongValue ("ConfigKeyHelperTest.LongValue", sTooLongValue, "test"));
+  }
 }
