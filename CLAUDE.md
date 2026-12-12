@@ -6,6 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **ph-commons** is a multi-module Java 17+ utility library (`com.helger.*`) with 35 Maven modules. Core modules: `ph-base` → `ph-collection` → `ph-commons` (in dependency order). Testing uses JUnit 4.
 
+The library version is available at runtime via `com.helger.base.CCommonsVersion.BUILD_VERSION` (and `BUILD_TIMESTAMP`), read via `com.helger.base.version.BuildVersionInfo.readFromClassPath` from `ph-base/src/main/resources/ph-commons-version.properties`. `BuildVersionInfo` is the shared loader for the `C*Version` classes of the other phax libraries. That file is filtered by Maven (`${project.version}`, `${maven.build.timestamp}`), so `ph-base/pom.xml` filters `*.properties` resources only - do not add other `.properties` files to `ph-base` resources containing `${...}` that must stay literal.
+
 Property based tests use the in-house engine in `ph-unittest-property` (`PropertyChecker`, `Generators`), called from plain JUnit 4 `@Test` methods. It depends only on `ph-annotations`, so even `ph-base` can use it as a test dependency (`ph-unittest-support` cannot, as it depends on `ph-base`). The system properties `ph.property.tries` (default 200, overridden by `setTries` in code), `ph.property.tries.factor` (multiplies the tries of all properties, including those set in code - e.g. for nightly runs) and `ph.property.seed` (to reproduce a failure) apply to all properties.
 
 ## Build Commands
