@@ -78,7 +78,16 @@ public class HttpHeaderMap implements
   /** The separator between key and value */
   public static final String SEPARATOR_KEY_VALUE = ": ";
 
-  /** Default quote if necessary: false (since v10) */
+  /**
+   * Default quote if necessary: false (since v10)
+   *
+   * @deprecated Quoting the whole header value creates invalid HTTP header values for most structured
+   *             headers (see RFC 9110, section 5.6.4). Only parameter values may be quoted - use
+   *             {@link com.helger.mime.EMimeQuoting#QUOTED_STRING} or the parameters of
+   *             {@link com.helger.mime.MimeType} for that, and RFC 8187 for non-ASCII parameter
+   *             values.
+   */
+  @Deprecated (forRemoval = true, since = "12.9.3")
   public static final boolean DEFAULT_QUOTE_IF_NECESSARY = false;
 
   private static final Logger LOGGER = LoggerFactory.getLogger (HttpHeaderMap.class);
@@ -103,37 +112,8 @@ public class HttpHeaderMap implements
     m_aHeaders.putAll (aOther.m_aHeaders);
   }
 
-  /**
-   * Avoid having header values spanning multiple lines. This has been deprecated by RFC 7230 and
-   * Jetty 9.3 refuses to parse these requests with HTTP 400 by default. <br>
-   * Since v9.3.6 this method also takes care of quoting header values correctly. If the value does
-   * not correspond to a token according to RFC 2616 chapter 2.2, the value is enclosed in double
-   * quotes.
-   *
-   * @param sValue
-   *        The source header value. May be <code>null</code>.
-   * @return The unified header value without \r, \n and \t. Never <code>null</code>.
-   */
   @NonNull
-  public static String getUnifiedValue (@Nullable final String sValue)
-  {
-    return getUnifiedValue (sValue, DEFAULT_QUOTE_IF_NECESSARY);
-  }
-
-  /**
-   * Avoid having header values spanning multiple lines. This has been deprecated by RFC 7230 and
-   * Jetty 9.3 refuses to parse these requests with HTTP 400 by default.
-   *
-   * @param sValue
-   *        The source header value. May be <code>null</code>.
-   * @param bQuoteIfNecessary
-   *        <code>true</code> if automatic quoting according to RFC 2616, chapter 2.2 should be used
-   *        if necessary.
-   * @return The unified header value without \r, \n and \t. Never <code>null</code>.
-   * @since 9.3.6
-   */
-  @NonNull
-  public static String getUnifiedValue (@Nullable final String sValue, final boolean bQuoteIfNecessary)
+  private static String _getUnifiedValue (@Nullable final String sValue, final boolean bQuoteIfNecessary)
   {
     final char [] aOneLiner;
     int nLineLength = 0;
@@ -198,6 +178,46 @@ public class HttpHeaderMap implements
         LOGGER.debug ("getUnifiedValue('" + sValue + "'," + bQuoteIfNecessary + ") resulted in '" + ret + "'");
     }
     return ret;
+  }
+
+  /**
+   * Avoid having header values spanning multiple lines. This has been deprecated by RFC 7230 and
+   * Jetty 9.3 refuses to parse these requests with HTTP 400 by default. The value is never quoted.
+   * To quote parameter values use {@link com.helger.mime.EMimeQuoting#QUOTED_STRING} or the
+   * parameters of {@link com.helger.mime.MimeType}. For non-ASCII parameter values see RFC 8187.
+   *
+   * @param sValue
+   *        The source header value. May be <code>null</code>.
+   * @return The unified header value without \r, \n and \t. Never <code>null</code>.
+   */
+  @NonNull
+  public static String getUnifiedValue (@Nullable final String sValue)
+  {
+    return _getUnifiedValue (sValue, false);
+  }
+
+  /**
+   * Avoid having header values spanning multiple lines. This has been deprecated by RFC 7230 and
+   * Jetty 9.3 refuses to parse these requests with HTTP 400 by default.
+   *
+   * @param sValue
+   *        The source header value. May be <code>null</code>.
+   * @param bQuoteIfNecessary
+   *        <code>true</code> if automatic quoting according to RFC 2616, chapter 2.2 should be used
+   *        if necessary.
+   * @return The unified header value without \r, \n and \t. Never <code>null</code>.
+   * @since 9.3.6
+   * @deprecated Quoting the whole header value creates invalid HTTP header values for most structured
+   *             headers (see RFC 9110, section 5.6.4). Only parameter values may be quoted - use
+   *             {@link com.helger.mime.EMimeQuoting#QUOTED_STRING} or the parameters of
+   *             {@link com.helger.mime.MimeType} for that, and RFC 8187 for non-ASCII parameter
+   *             values. Use {@link #getUnifiedValue(String)} instead.
+   */
+  @NonNull
+  @Deprecated (forRemoval = true, since = "12.9.3")
+  public static String getUnifiedValue (@Nullable final String sValue, final boolean bQuoteIfNecessary)
+  {
+    return _getUnifiedValue (sValue, bQuoteIfNecessary);
   }
 
   /**
@@ -707,13 +727,13 @@ public class HttpHeaderMap implements
    *        Consumer with key and unified value to be invoked. May not be <code>null</code>.
    * @param bUnifyValue
    *        <code>true</code> to unify the values, <code>false</code> if not
-   * @see #getUnifiedValue(String,boolean)
+   * @see #getUnifiedValue(String)
    * @since 9.3.6
    */
   public void forEachSingleHeader (@NonNull final BiConsumer <? super String, ? super String> aConsumer,
                                    final boolean bUnifyValue)
   {
-    forEachSingleHeader (aConsumer, bUnifyValue, DEFAULT_QUOTE_IF_NECESSARY);
+    forEachSingleHeader (aConsumer, bUnifyValue, false);
   }
 
   /**
@@ -728,7 +748,11 @@ public class HttpHeaderMap implements
    *        to not do it. This is only used, if "unify values" is <code>true</code>.
    * @see #getUnifiedValue(String, boolean)
    * @since 9.3.7
+   * @deprecated Quoting the whole header value creates invalid HTTP header values (see
+   *             {@link #getUnifiedValue(String, boolean)}). Use
+   *             {@link #forEachSingleHeader(BiConsumer, boolean)} instead.
    */
+  @Deprecated (forRemoval = true, since = "12.9.3")
   public void forEachSingleHeader (@NonNull final BiConsumer <? super String, ? super String> aConsumer,
                                    final boolean bUnifyValue,
                                    final boolean bQuoteIfNecessary)
@@ -738,7 +762,7 @@ public class HttpHeaderMap implements
       final String sKey = aEntry.getKey ();
       for (final String sValue : aEntry.getValue ())
       {
-        final String sUnifiedValue = bUnifyValue ? getUnifiedValue (sValue, bQuoteIfNecessary) : sValue;
+        final String sUnifiedValue = bUnifyValue ? _getUnifiedValue (sValue, bQuoteIfNecessary) : sValue;
         aConsumer.accept (sKey, sUnifiedValue);
       }
     }
@@ -751,12 +775,12 @@ public class HttpHeaderMap implements
    *        Consumer with the assembled line to be invoked. May not be <code>null</code>.
    * @param bUnifyValue
    *        <code>true</code> to unify the values, <code>false</code> if not
-   * @see #getUnifiedValue(String,boolean)
+   * @see #getUnifiedValue(String)
    * @since 9.3.6
    */
   public void forEachHeaderLine (@NonNull final Consumer <? super String> aConsumer, final boolean bUnifyValue)
   {
-    forEachHeaderLine (aConsumer, bUnifyValue, DEFAULT_QUOTE_IF_NECESSARY);
+    forEachHeaderLine (aConsumer, bUnifyValue, false);
   }
 
   /**
@@ -771,7 +795,11 @@ public class HttpHeaderMap implements
    *        to not do it. This is only used, if "unify values" is <code>true</code>.
    * @see #getUnifiedValue(String,boolean)
    * @since 9.3.7
+   * @deprecated Quoting the whole header value creates invalid HTTP header values (see
+   *             {@link #getUnifiedValue(String, boolean)}). Use
+   *             {@link #forEachHeaderLine(Consumer, boolean)} instead.
    */
+  @Deprecated (forRemoval = true, since = "12.9.3")
   public void forEachHeaderLine (@NonNull final Consumer <? super String> aConsumer,
                                  final boolean bUnifyValue,
                                  final boolean bQuoteIfNecessary)
@@ -783,7 +811,7 @@ public class HttpHeaderMap implements
       {
         final String sHeaderLine = sKey +
                                    SEPARATOR_KEY_VALUE +
-                                   (bUnifyValue ? getUnifiedValue (sValue, bQuoteIfNecessary) : sValue);
+                                   (bUnifyValue ? _getUnifiedValue (sValue, bQuoteIfNecessary) : sValue);
         aConsumer.accept (sHeaderLine);
       }
     }
@@ -800,7 +828,7 @@ public class HttpHeaderMap implements
   @ReturnsMutableCopy
   public ICommonsList <String> getAllHeaderLines (final boolean bUnifyValue)
   {
-    return getAllHeaderLines (bUnifyValue, DEFAULT_QUOTE_IF_NECESSARY);
+    return getAllHeaderLines (bUnifyValue, false);
   }
 
   /**
@@ -813,7 +841,11 @@ public class HttpHeaderMap implements
    *        to not do it. This is only used, if "unify values" is <code>true</code>.
    * @return Never <code>null</code> but maybe an empty list.
    * @since 9.3.7
+   * @deprecated Quoting the whole header value creates invalid HTTP header values (see
+   *             {@link #getUnifiedValue(String, boolean)}). Use
+   *             {@link #getAllHeaderLines(boolean)} instead.
    */
+  @Deprecated (forRemoval = true, since = "12.9.3")
   @NonNull
   @ReturnsMutableCopy
   public ICommonsList <String> getAllHeaderLines (final boolean bUnifyValue, final boolean bQuoteIfNecessary)

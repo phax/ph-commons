@@ -157,6 +157,7 @@ public final class HttpHeaderMapExtTest
   }
 
   @Test
+  @SuppressWarnings ("removal")
   public void testForEach ()
   {
     final HttpHeaderMap aMap = new HttpHeaderMap ();

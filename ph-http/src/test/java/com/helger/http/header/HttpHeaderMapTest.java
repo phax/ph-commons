@@ -324,6 +324,24 @@ public final class HttpHeaderMapTest
   }
 
   @Test
+  public void testGetUnifiedValue ()
+  {
+    assertEquals ("", HttpHeaderMap.getUnifiedValue (null));
+    assertEquals ("", HttpHeaderMap.getUnifiedValue (""));
+    assertEquals ("abc", HttpHeaderMap.getUnifiedValue ("abc"));
+    assertEquals (" ", HttpHeaderMap.getUnifiedValue (" "));
+    assertEquals ("line1 line2", HttpHeaderMap.getUnifiedValue ("line1\tline2"));
+    assertEquals ("line1 line2", HttpHeaderMap.getUnifiedValue ("line1\r\n\r\r\n\n\n\t\t\tline2"));
+
+    // Structured header values must never be quoted as a whole
+    assertEquals ("multipart/related; boundary=abc", HttpHeaderMap.getUnifiedValue ("multipart/related; boundary=abc"));
+    assertEquals ("text/plain; charset=\"UTF-8\"", HttpHeaderMap.getUnifiedValue ("text/plain; charset=\"UTF-8\""));
+    assertEquals ("attachment; filename*=UTF-8''%E2%82%AC.txt",
+                  HttpHeaderMap.getUnifiedValue ("attachment; filename*=UTF-8''%E2%82%AC.txt"));
+  }
+
+  @Test
+  @SuppressWarnings ("removal")
   public void testGetUnifiedValues ()
   {
     assertEquals ("", HttpHeaderMap.getUnifiedValue ("", false));
