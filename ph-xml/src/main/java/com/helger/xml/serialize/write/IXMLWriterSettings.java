@@ -195,4 +195,20 @@ public interface IXMLWriterSettings
    * @since 12.2.2
    */
   boolean isUseExistingNamespaceDeclarations ();
+
+  /**
+   * Determine if line breaks in attribute values are written as character references (e.g.
+   * <code>&amp;#xA;</code>) or literally. Writing them literally is lossy, because an XML parser
+   * normalises a literal line break in an attribute value to a single space, but it keeps e.g.
+   * long XPath expressions readable.
+   *
+   * @return <code>true</code> to write line breaks in attribute values as character references
+   *         (default), <code>false</code> to write <code>\n</code> and <code>\r\n</code>
+   *         literally.
+   * @since 12.9.3
+   */
+  default boolean isMaskLineBreaksInAttributeValues ()
+  {
+    return XMLWriterSettings.DEFAULT_MASK_LINE_BREAKS_IN_ATTRIBUTE_VALUES;
+  }
 }

@@ -61,6 +61,7 @@ public final class XMLWriterSettingsTest
     assertEquals ("  ", mws.getIndentationString ());
     assertTrue (mws.isEmitNamespaces ());
     assertFalse (mws.isPutNamespaceContextPrefixesInRoot ());
+    assertTrue (mws.isMaskLineBreaksInAttributeValues ());
 
     mws = new XMLWriterSettings ();
     assertEquals (EXMLSerializeXMLDeclaration.EMIT, mws.getSerializeXMLDeclaration ());
@@ -103,6 +104,9 @@ public final class XMLWriterSettingsTest
                                                                     new XMLWriterSettings ().setEmitNamespaces (false));
     TestHelper.testDefaultImplementationWithDifferentContentObject (mws,
                                                                     new XMLWriterSettings ().setPutNamespaceContextPrefixesInRoot (true));
+    TestHelper.testDefaultImplementationWithDifferentContentObject (mws,
+                                                                    new XMLWriterSettings ().setMaskLineBreaksInAttributeValues (false));
+    assertFalse (new XMLWriterSettings (new XMLWriterSettings ().setMaskLineBreaksInAttributeValues (false)).isMaskLineBreaksInAttributeValues ());
   }
 
   @Test

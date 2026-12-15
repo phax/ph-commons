@@ -1211,4 +1211,41 @@ public final class XMLWriterTest
     assertTrue (sResult.contains ("xmlns:unused=\"urn:unused\""));
     assertTrue (sResult.contains ("attr=\"unused:ref\""));
   }
+
+  @Test
+  public void testMaskLineBreaksInAttributeValues ()
+  {
+    final Document aDoc = XMLFactory.newDocument ();
+    final Element eRoot = aDoc.createElement ("a");
+    eRoot.setAttribute ("lf", "x\n  y\n");
+    eRoot.setAttribute ("crlf", "x\r\ny");
+    eRoot.setAttribute ("cr", "x\ry");
+    eRoot.setAttribute ("tab", "x\ty");
+    eRoot.setAttribute ("mixed", "\n<\r\r\n\"");
+
+    // Default: line breaks are masked
+    final XMLWriterSettings aXWS = new XMLWriterSettings ().setIndent (EXMLSerializeIndent.NONE);
+    assertEquals ("<a cr=\"x&#xD;y\" crlf=\"x&#xD;&#xA;y\" lf=\"x&#xA;  y&#xA;\" mixed=\"&#xA;&lt;&#xD;&#xD;&#xA;&quot;\" tab=\"x&#x9;y\" />",
+                  XMLWriter.getNodeAsString (eRoot, aXWS));
+
+    // Literal line breaks - CR alone and tab are still masked
+    aXWS.setMaskLineBreaksInAttributeValues (false);
+    final String sXML = XMLWriter.getNodeAsString (eRoot, aXWS);
+    assertEquals ("<a cr=\"x&#xD;y\" crlf=\"x\r\ny\" lf=\"x\n  y\n\" mixed=\"\n&lt;&#xD;\r\n&quot;\" tab=\"x&#x9;y\" />",
+                  sXML);
+
+    // Single quotes
+    aXWS.setUseDoubleQuotesForAttributes (false);
+    assertEquals ("<a cr='x&#xD;y' crlf='x\r\ny' lf='x\n  y\n' mixed='\n&lt;&#xD;\r\n\"' tab='x&#x9;y' />",
+                  XMLWriter.getNodeAsString (eRoot, aXWS));
+
+    // Still well-formed, but the literal line breaks are normalised to spaces when reading
+    final Document aDoc2 = DOMReader.readXMLDOM (sXML);
+    assertNotNull (aDoc2);
+    final Element eRoot2 = aDoc2.getDocumentElement ();
+    assertEquals ("x   y ", eRoot2.getAttribute ("lf"));
+    assertEquals ("x y", eRoot2.getAttribute ("crlf"));
+    assertEquals ("x\ry", eRoot2.getAttribute ("cr"));
+    assertEquals ("x\ty", eRoot2.getAttribute ("tab"));
+  }
 }

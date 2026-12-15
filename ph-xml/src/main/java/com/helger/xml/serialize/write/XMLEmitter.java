@@ -69,6 +69,7 @@ public class XMLEmitter implements AutoCloseable, Flushable
   private final char m_cAttrValueBoundary;
   private final EXMLCharMode m_eAttrValueCharMode;
   private final boolean m_bOrderAttributesAndNamespaces;
+  private final boolean m_bMaskLineBreaksInAttributeValues;
 
   /**
    * Define whether nested XML comments throw an exception or not.
@@ -110,6 +111,7 @@ public class XMLEmitter implements AutoCloseable, Flushable
     m_eAttrValueCharMode = aSettings.isUseDoubleQuotesForAttributes () ? EXMLCharMode.ATTRIBUTE_VALUE_DOUBLE_QUOTES
                                                                        : EXMLCharMode.ATTRIBUTE_VALUE_SINGLE_QUOTES;
     m_bOrderAttributesAndNamespaces = aSettings.isOrderAttributesAndNamespaces ();
+    m_bMaskLineBreaksInAttributeValues = aSettings.isMaskLineBreaksInAttributeValues ();
   }
 
   /**
@@ -204,10 +206,36 @@ public class XMLEmitter implements AutoCloseable, Flushable
     }
   }
 
+  private void _appendMaskedWithLiteralLineBreaks (@NonNull final EXMLCharMode eXMLCharMode,
+                                                  @NonNull final String sValue)
+  {
+    final char [] aChars = sValue.toCharArray ();
+    int nStart = 0;
+    for (int i = 0; i < aChars.length; ++i)
+      if (aChars[i] == '\n')
+      {
+        // A carriage return directly before the line feed is part of the line break
+        int nBreakStart = i;
+        if (nBreakStart > nStart && aChars[nBreakStart - 1] == '\r')
+          nBreakStart--;
+        if (nBreakStart > nStart)
+          _appendMasked (eXMLCharMode, aChars, nStart, nBreakStart - nStart);
+        _append (aChars, nBreakStart, i + 1 - nBreakStart);
+        nStart = i + 1;
+      }
+    if (nStart < aChars.length)
+      _appendMasked (eXMLCharMode, aChars, nStart, aChars.length - nStart);
+  }
+
   @NonNull
   private XMLEmitter _appendAttrValue (@Nullable final String sValue)
   {
-    return _append (m_cAttrValueBoundary)._appendMasked (m_eAttrValueCharMode, sValue)._append (m_cAttrValueBoundary);
+    _append (m_cAttrValueBoundary);
+    if (!m_bMaskLineBreaksInAttributeValues && sValue != null && sValue.indexOf ('\n') >= 0)
+      _appendMaskedWithLiteralLineBreaks (m_eAttrValueCharMode, sValue);
+    else
+      _appendMasked (m_eAttrValueCharMode, sValue);
+    return _append (m_cAttrValueBoundary);
   }
 
   /**

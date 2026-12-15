@@ -94,6 +94,13 @@ public class XMLWriterSettings implements IXMLWriterSettings, ICloneable <XMLWri
    * stack.
    */
   public static final boolean DEFAULT_USE_EXISTING_NAMESPACE_DECLARATIONS = false;
+  /**
+   * By default line breaks in attribute values are written as character references, so that they
+   * survive a round trip.
+   *
+   * @since 12.9.3
+   */
+  public static final boolean DEFAULT_MASK_LINE_BREAKS_IN_ATTRIBUTE_VALUES = true;
 
   /** The default settings to use - last constant */
   public static final IXMLWriterSettings DEFAULT_XML_SETTINGS = new XMLWriterSettings ();
@@ -118,6 +125,7 @@ public class XMLWriterSettings implements IXMLWriterSettings, ICloneable <XMLWri
   private boolean m_bWriteCDATAAsText = DEFAULT_WRITE_CDATA_AS_TEXT;
   private boolean m_bOrderAttributesAndNamespaces = DEFAULT_ORDER_ATTRIBUTES_AND_NAMESPACES;
   private boolean m_bUseExistingNamespaceDeclarations = DEFAULT_USE_EXISTING_NAMESPACE_DECLARATIONS;
+  private boolean m_bMaskLineBreaksInAttributeValues = DEFAULT_MASK_LINE_BREAKS_IN_ATTRIBUTE_VALUES;
 
   // Status vars
   private String m_sIndentationStringToString;
@@ -168,6 +176,7 @@ public class XMLWriterSettings implements IXMLWriterSettings, ICloneable <XMLWri
     setWriteCDATAAsText (aOther.isWriteCDATAAsText ());
     setOrderAttributesAndNamespaces (aOther.isOrderAttributesAndNamespaces ());
     setUseExistingNamespaceDeclarations (aOther.isUseExistingNamespaceDeclarations ());
+    setMaskLineBreaksInAttributeValues (aOther.isMaskLineBreaksInAttributeValues ());
   }
 
   /**
@@ -701,6 +710,45 @@ public class XMLWriterSettings implements IXMLWriterSettings, ICloneable <XMLWri
   }
 
   /**
+   * Check whether line breaks in attribute values are written as character references or literally.
+   *
+   * @return <code>true</code> if line breaks are written as character references (default),
+   *         <code>false</code> if they are written literally.
+   * @since 12.9.3
+   */
+  public boolean isMaskLineBreaksInAttributeValues ()
+  {
+    return m_bMaskLineBreaksInAttributeValues;
+  }
+
+  /**
+   * Set whether line breaks in attribute values are written as character references or literally.
+   * <p>
+   * If enabled (the default), a line feed is written as <code>&amp;#xA;</code> and a carriage
+   * return as <code>&amp;#xD;</code>. This is required for a lossless round trip, because an XML
+   * parser normalises a literal line break in an attribute value to a single space.
+   * <p>
+   * If disabled, a line feed (<code>\n</code>) and a carriage return directly followed by a line
+   * feed (<code>\r\n</code>) are written literally, which keeps e.g. long XPath expressions in
+   * attribute values readable. A carriage return on its own and a tab keep their character
+   * references. <b>Note:</b> this is lossy - after parsing, the line breaks have become spaces. Only
+   * disable it if white space in all written attribute values is insignificant. HTML serialization
+   * is not affected, as it always writes line breaks in attribute values literally.
+   *
+   * @param bMaskLineBreaksInAttributeValues
+   *        <code>true</code> to write line breaks in attribute values as character references,
+   *        <code>false</code> to write them literally.
+   * @return this for chaining
+   * @since 12.9.3
+   */
+  @NonNull
+  public final XMLWriterSettings setMaskLineBreaksInAttributeValues (final boolean bMaskLineBreaksInAttributeValues)
+  {
+    m_bMaskLineBreaksInAttributeValues = bMaskLineBreaksInAttributeValues;
+    return this;
+  }
+
+  /**
    * Create a clone of this settings object.
    *
    * @return A new {@link XMLWriterSettings} object with the same settings. Never <code>null</code>.
@@ -740,7 +788,8 @@ public class XMLWriterSettings implements IXMLWriterSettings, ICloneable <XMLWri
            m_bPutNamespaceContextPrefixesInRoot == rhs.m_bPutNamespaceContextPrefixesInRoot &&
            m_bWriteCDATAAsText == rhs.m_bWriteCDATAAsText &&
            m_bOrderAttributesAndNamespaces == rhs.m_bOrderAttributesAndNamespaces &&
-           m_bUseExistingNamespaceDeclarations == rhs.m_bUseExistingNamespaceDeclarations;
+           m_bUseExistingNamespaceDeclarations == rhs.m_bUseExistingNamespaceDeclarations &&
+           m_bMaskLineBreaksInAttributeValues == rhs.m_bMaskLineBreaksInAttributeValues;
   }
 
   @Override
@@ -767,6 +816,7 @@ public class XMLWriterSettings implements IXMLWriterSettings, ICloneable <XMLWri
                                        .append (m_bWriteCDATAAsText)
                                        .append (m_bOrderAttributesAndNamespaces)
                                        .append (m_bUseExistingNamespaceDeclarations)
+                                       .append (m_bMaskLineBreaksInAttributeValues)
                                        .getHashCode ();
   }
 
@@ -796,6 +846,7 @@ public class XMLWriterSettings implements IXMLWriterSettings, ICloneable <XMLWri
                                        .append ("WriteCDATAAsText", m_bWriteCDATAAsText)
                                        .append ("OrderAttributesAndNamespaces", m_bOrderAttributesAndNamespaces)
                                        .append ("UseExistingNamespaceDeclarations", m_bUseExistingNamespaceDeclarations)
+                                       .append ("MaskLineBreaksInAttributeValues", m_bMaskLineBreaksInAttributeValues)
                                        .getToString ();
   }
 
