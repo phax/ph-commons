@@ -213,8 +213,10 @@ public final class ConfigKeyHelper
   /**
    * Log a warning if the provided configuration key is not valid according to
    * {@link #isValidKey(String)}. The warning is logged only once per key, so that the log is not
-   * flooded. Keys that are only valid after trimming and lower casing are reported as well, because
-   * lookups will be trimmed and case insensitive in the next major version.
+   * flooded. Keys that are only valid after trimming are reported as well, because lookups will be
+   * trimmed in the next major version. Keys that only differ in case from a valid key (e.g.
+   * <code>http.useDNSClientCache</code>) are not reported, because lookups will be case insensitive
+   * in the next major version, so that they keep working.
    *
    * @param sKey
    *        The key to check. May be <code>null</code>. <code>null</code> and empty keys are ignored.
@@ -222,13 +224,18 @@ public final class ConfigKeyHelper
    *        A description where the key comes from, to be used in the warning (e.g. a file name). May
    *        not be <code>null</code>.
    * @return <code>true</code> if a warning was logged by this call, <code>false</code> if the key is
-   *         valid, empty or if a warning for this key was already logged before.
+   *         valid, only differs in case from a valid key, is empty or if a warning for this key was
+   *         already logged before.
    */
   @ChangeNextMajorRelease ("Reject invalid configuration keys")
   public static boolean warnOnceOnInvalidKey (@Nullable final String sKey, @NonNull final String sOrigin)
   {
     ValueEnforcer.notNull (sOrigin, "Origin");
     if (sKey == null || sKey.isEmpty () || isValidKey (sKey))
+      return false;
+
+    // Keys that only differ in case are fine, as lookups will be case insensitive
+    if (isValidKey (sKey.toLowerCase (Locale.ROOT)))
       return false;
 
     if (!_addOnce (WARNED_KEYS, sKey))
@@ -240,9 +247,9 @@ public final class ConfigKeyHelper
                    sKey +
                    "' (" +
                    sOrigin +
-                   ") is not in its unified form '" +
+                   ") has leading or trailing whitespace. In the next major version configuration keys will be trimmed to '" +
                    sUnifiedKey +
-                   "'. In the next major version configuration keys will be trimmed and lower cased.");
+                   "'.");
     else
       LOGGER.warn ("The configuration key '" +
                    sKey +

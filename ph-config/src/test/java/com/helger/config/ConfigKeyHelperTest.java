@@ -130,9 +130,13 @@ public final class ConfigKeyHelperTest
     assertFalse (ConfigKeyHelper.warnOnceOnInvalidKey (null, "test"));
     assertFalse (ConfigKeyHelper.warnOnceOnInvalidKey ("", "test"));
 
-    // Not lower case - only once
-    assertTrue (ConfigKeyHelper.warnOnceOnInvalidKey ("ConfigKeyHelperTest.Mixed", "test"));
+    // Only differs in case - never warns
     assertFalse (ConfigKeyHelper.warnOnceOnInvalidKey ("ConfigKeyHelperTest.Mixed", "test"));
+    assertFalse (ConfigKeyHelper.warnOnceOnInvalidKey ("http.useDNSClientCache", "test"));
+
+    // Not trimmed - only once
+    assertTrue (ConfigKeyHelper.warnOnceOnInvalidKey (" config-key-helper-test.untrimmed ", "test"));
+    assertFalse (ConfigKeyHelper.warnOnceOnInvalidKey (" config-key-helper-test.untrimmed ", "test"));
 
     // Invalid - only once
     assertTrue (ConfigKeyHelper.warnOnceOnInvalidKey ("config-key-helper-test..invalid", "test"));
@@ -166,7 +170,7 @@ public final class ConfigKeyHelperTest
     assertFalse (ConfigKeyHelper.warnOnceOnTooLongValue ("config-key-helper-test.value", sTooLongValue, "other"));
 
     // Independent of the key warning
-    assertTrue (ConfigKeyHelper.warnOnceOnInvalidKey ("ConfigKeyHelperTest.LongValue", "test"));
-    assertTrue (ConfigKeyHelper.warnOnceOnTooLongValue ("ConfigKeyHelperTest.LongValue", sTooLongValue, "test"));
+    assertTrue (ConfigKeyHelper.warnOnceOnInvalidKey ("config-key-helper-test..long-value", "test"));
+    assertTrue (ConfigKeyHelper.warnOnceOnTooLongValue ("config-key-helper-test..long-value", sTooLongValue, "test"));
   }
 }
