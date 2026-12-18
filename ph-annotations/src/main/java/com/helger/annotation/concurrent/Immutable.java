@@ -43,5 +43,10 @@ import java.lang.annotation.Target;
 @Retention (RetentionPolicy.CLASS)
 public @interface Immutable
 {
-  /* empty */
+  /**
+   * @return developer comment to explain why the class is immutable, e.g. that internally used
+   *         mutable objects are never handed out. May be empty.
+   * @since 12.9.4
+   */
+  String value() default "";
 }

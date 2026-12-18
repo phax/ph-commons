@@ -38,5 +38,10 @@ import java.lang.annotation.Target;
 @Retention (RetentionPolicy.CLASS)
 public @interface NotThreadSafe
 {
-  /* empty */
+  /**
+   * @return developer comment to explain why the class is not thread-safe, e.g. a class with only
+   *         final fields that hands out mutable objects. May be empty.
+   * @since 12.9.4
+   */
+  String value() default "";
 }

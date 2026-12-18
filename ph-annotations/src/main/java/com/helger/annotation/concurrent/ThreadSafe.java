@@ -38,5 +38,10 @@ import java.lang.annotation.Target;
 @Retention (RetentionPolicy.CLASS)
 public @interface ThreadSafe
 {
-  /* empty */
+  /**
+   * @return developer comment to explain how the class achieves thread-safety, e.g. which lock
+   *         guards which state. May be empty.
+   * @since 12.9.4
+   */
+  String value() default "";
 }
