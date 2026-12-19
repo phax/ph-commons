@@ -119,10 +119,4 @@ public class ConfigSubsetWithFallback extends ConfigSubset implements IConfigWit
   {
     return m_aFallbackParent.getAsLongOrFallback (getPrefixed (sPrimary), nDefault, _getAllPrefixed (aOldOnes));
   }
-
-  @Override
-  public String toString ()
-  {
-    return super.toString ();
-  }
 }

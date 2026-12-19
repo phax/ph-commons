@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillNotClose;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
@@ -129,7 +130,7 @@ public class NonBlockingStringWriter extends Writer implements IHasSize, IWriteT
    * @throws IOException
    *         If an I/O error occurs.
    */
-  public void writeTo (@NonNull final Writer aWriter) throws IOException
+  public void writeTo (@NonNull @WillNotClose final Writer aWriter) throws IOException
   {
     aWriter.write (m_aSB.toString ());
   }

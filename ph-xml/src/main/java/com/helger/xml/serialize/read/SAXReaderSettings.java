@@ -34,6 +34,7 @@ import org.xml.sax.ext.DeclHandler;
 import org.xml.sax.ext.LexicalHandler;
 
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.callback.CallbackList;
@@ -52,6 +53,7 @@ import com.helger.xml.EXMLParserProperty;
  * @author Philip Helger
  */
 @NotThreadSafe
+@ChangeNextMajorRelease ("Setters return IMPLTYPE via IGenericImplTrait, so that chaining works in subclasses")
 public class SAXReaderSettings implements ISAXReaderSettings, ICloneable <SAXReaderSettings>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (SAXReaderSettings.class);

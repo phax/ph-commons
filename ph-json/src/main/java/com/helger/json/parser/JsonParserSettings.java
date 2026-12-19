@@ -20,6 +20,8 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.base.clone.ICloneable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -31,7 +33,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @since v12.0.0
  */
 @NotThreadSafe
-public final class JsonParserSettings implements IJsonParserSettings
+public final class JsonParserSettings implements IJsonParserSettings, ICloneable <JsonParserSettings>
 {
   // Default values
   /** By default the parse position (line and column) is not tracked. */
@@ -293,6 +295,17 @@ public final class JsonParserSettings implements IJsonParserSettings
     setCheckForEOI (rhs.isCheckForEOI ());
     setMaxNestingDepth (rhs.getMaxNestingDepth ());
     setMaxExponent (rhs.getMaxExponent ());
+  }
+
+  /**
+   * @return A clone of this settings object. Never <code>null</code>.
+   * @since 12.9.4
+   */
+  @NonNull
+  @ReturnsMutableCopy
+  public JsonParserSettings getClone ()
+  {
+    return new JsonParserSettings (this);
   }
 
   @Override

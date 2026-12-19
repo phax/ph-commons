@@ -21,6 +21,7 @@ import java.io.InputStream;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -36,7 +37,7 @@ public class WrappedInputStream extends FilterInputStream
    * @param aWrappedIS
    *        The input stream to be wrapped. May not be <code>null</code>.
    */
-  public WrappedInputStream (@NonNull final InputStream aWrappedIS)
+  public WrappedInputStream (@NonNull @WillCloseWhenClosed final InputStream aWrappedIS)
   {
     super (ValueEnforcer.notNull (aWrappedIS, "WrappedInputStream"));
   }

@@ -208,7 +208,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addChild(IMicroNode)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @Nullable
   default <NODETYPE extends IMicroNode> NODETYPE appendChild (@Nullable final NODETYPE aChildNode)
   {
@@ -240,7 +240,7 @@ public interface IMicroNode extends
    * @since 9.0.3
    * @deprecated Use {@link #addChildren(IMicroNode...)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   default void appendChildren (@Nullable final IMicroNode... aChildren)
   {
     addChildren (aChildren);
@@ -274,7 +274,7 @@ public interface IMicroNode extends
    * @since 9.0.3
    * @deprecated Use {@link #addChildren(Iterable)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   default void appendChildren (@Nullable final Iterable <? extends IMicroNode> aChildren)
   {
     addChildren (aChildren);
@@ -356,7 +356,7 @@ public interface IMicroNode extends
    * @since 11.1.11
    * @deprecated Use {@link #addText(boolean)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroText appendText (final boolean bValue)
   {
@@ -390,7 +390,7 @@ public interface IMicroNode extends
    * @since 11.1.11
    * @deprecated Use {@link #addText(int)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroText appendText (final int nValue)
   {
@@ -424,7 +424,7 @@ public interface IMicroNode extends
    * @since 11.1.11
    * @deprecated Use {@link #addText(long)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroText appendText (final long nValue)
   {
@@ -457,7 +457,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addText(CharSequence)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroText appendText (@Nullable final CharSequence sText)
   {
@@ -489,7 +489,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addText(char[])} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroText appendText (final char @NonNull [] aChars)
   {
@@ -525,7 +525,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addText(char[],int,int)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroText appendText (final char @NonNull [] aChars,
                                  @Nonnegative final int nOfs,
@@ -565,7 +565,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addTextWithConversion(Object)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroText appendTextWithConversion (@Nullable final Object aValue)
   {
@@ -601,7 +601,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addIgnorableWhitespaceText(CharSequence)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroText appendIgnorableWhitespaceText (@Nullable final CharSequence sText)
   {
@@ -633,7 +633,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addIgnorableWhitespaceText(char[])} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroText appendIgnorableWhitespaceText (final char @NonNull [] aChars)
   {
@@ -669,7 +669,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addIgnorableWhitespaceText(char[],int,int)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroText appendIgnorableWhitespaceText (final char @NonNull [] aChars,
                                                     @Nonnegative final int nOfs,
@@ -709,7 +709,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addCDATA(CharSequence)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroCDATA appendCDATA (@Nullable final CharSequence sText)
   {
@@ -741,7 +741,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addCDATA(char[])} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroCDATA appendCDATA (final char @NonNull [] aChars)
   {
@@ -777,7 +777,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addCDATA(char[],int,int)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroCDATA appendCDATA (final char @NonNull [] aChars,
                                    @Nonnegative final int nOfs,
@@ -817,7 +817,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addCDATAWithConversion(Object)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroCDATA appendCDATAWithConversion (@Nullable final Object aValue)
   {
@@ -853,7 +853,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addComment(CharSequence)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroComment appendComment (@Nullable final CharSequence sText)
   {
@@ -885,7 +885,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addComment(char[])} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroComment appendComment (final char @NonNull [] aChars)
   {
@@ -921,7 +921,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addComment(char[],int,int)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroComment appendComment (final char @NonNull [] aChars,
                                        @Nonnegative final int nOfs,
@@ -963,7 +963,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addCommentWithConversion(Object)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroComment appendCommentWithConversion (@Nullable final Object aValue)
   {
@@ -999,7 +999,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addEntityReference(String)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroEntityReference appendEntityReference (@NonNull final String sName)
   {
@@ -1031,7 +1031,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addElement(String)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroElement appendElement (@NonNull @Nonempty final String sTagName)
   {
@@ -1065,7 +1065,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addElementNS(String,String)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroElement appendElement (@Nullable final String sNamespaceURI, @NonNull @Nonempty final String sTagName)
   {
@@ -1101,7 +1101,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addProcessingInstruction(String,String)} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroProcessingInstruction appendProcessingInstruction (@NonNull @Nonempty final String sTarget,
                                                                    @Nullable final String sData)
@@ -1135,7 +1135,7 @@ public interface IMicroNode extends
    *         if this node cannot have children
    * @deprecated Use {@link #addContainer()} instead
    */
-  @Deprecated
+  @Deprecated (forRemoval = true, since = "12.0.0")
   @NonNull
   default IMicroContainer appendContainer ()
   {

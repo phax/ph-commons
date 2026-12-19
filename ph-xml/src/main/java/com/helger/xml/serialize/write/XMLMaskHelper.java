@@ -25,6 +25,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillNotClose;
 import com.helger.annotation.misc.DevelopersNote;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -960,7 +961,7 @@ public final class XMLMaskHelper
                                     @NonNull final EXMLCharMode eXMLCharMode,
                                     @NonNull final EXMLIncorrectCharacterHandling eIncorrectCharHandling,
                                     @Nullable final String s,
-                                    @NonNull final Writer aWriter) throws IOException
+                                    @NonNull @WillNotClose final Writer aWriter) throws IOException
   {
     if (StringHelper.isEmpty (s))
       return;
@@ -998,7 +999,7 @@ public final class XMLMaskHelper
                                     final char @NonNull [] aSrcText,
                                     @Nonnegative final int nOfs,
                                     @Nonnegative final int nLen,
-                                    @NonNull final Writer aWriter) throws IOException
+                                    @NonNull @WillNotClose final Writer aWriter) throws IOException
   {
     if (nLen == 0)
       return;

@@ -35,6 +35,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.annotation.WillNotClose;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.CodingStyleguideUnaware;
@@ -276,7 +277,7 @@ public final class CharsetHelper
      * @param aCharset
      *        The detected charset. May be <code>null</code>.
      */
-    public InputStreamAndCharset (@NonNull final InputStream aIS,
+    public InputStreamAndCharset (@NonNull @WillNotClose final InputStream aIS,
                                   @Nullable final EUnicodeBOM eBOM,
                                   @Nullable final Charset aCharset)
     {
@@ -426,7 +427,7 @@ public final class CharsetHelper
    *         charset.
    */
   @NonNull
-  public static InputStreamReader getReaderByBOM (@NonNull final InputStream aIS,
+  public static InputStreamReader getReaderByBOM (@NonNull @WillCloseWhenClosed final InputStream aIS,
                                                   @NonNull final Charset aFallbackCharset)
   {
     ValueEnforcer.notNull (aIS, "InputStream");

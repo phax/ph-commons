@@ -46,6 +46,7 @@ import com.helger.config.value.IConfigurationValueProviderWithPriorityCallback;
  *
  * @author Philip Helger
  */
+@ChangeNextMajorRelease ("Setters return IMPLTYPE via IGenericImplTrait, so that chaining works in subclasses")
 public class Config implements IConfig
 {
   /**

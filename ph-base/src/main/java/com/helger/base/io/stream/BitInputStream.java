@@ -22,6 +22,7 @@ import java.nio.ByteOrder;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.concurrent.SimpleLock;
 import com.helger.base.io.nonblocking.NonBlockingBitInputStream;
 
@@ -47,7 +48,7 @@ public class BitInputStream extends NonBlockingBitInputStream
    * @param aByteOrder
    *        The non-<code>null</code> byte order to use.
    */
-  public BitInputStream (@NonNull final InputStream aIS, @NonNull final ByteOrder aByteOrder)
+  public BitInputStream (@NonNull @WillCloseWhenClosed final InputStream aIS, @NonNull final ByteOrder aByteOrder)
   {
     super (aIS, aByteOrder);
   }

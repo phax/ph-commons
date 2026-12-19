@@ -21,6 +21,7 @@ import java.io.Reader;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -35,7 +36,7 @@ public class WrappedReader extends FilterReader
    * @param aWrappedReader
    *        The reader to be wrapped. May not be <code>null</code>.
    */
-  public WrappedReader (@NonNull final Reader aWrappedReader)
+  public WrappedReader (@NonNull @WillCloseWhenClosed final Reader aWrappedReader)
   {
     super (ValueEnforcer.notNull (aWrappedReader, "WrappedReader"));
   }

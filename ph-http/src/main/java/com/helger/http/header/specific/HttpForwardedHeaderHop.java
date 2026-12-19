@@ -28,6 +28,7 @@ import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.state.EChange;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.CommonsLinkedHashMap;
@@ -93,7 +94,7 @@ public class HttpForwardedHeaderHop
 
     final String sUnifiedToken = _getUnifiedToken (sToken);
     if (m_aPairs.containsKey (sUnifiedToken))
-      LOGGER.warn ("Overwriting value of token '" + sUnifiedToken + "'");
+      LOGGER.warn ("Overwriting value of token '" + LogEscapeHelper.getEscaped (sUnifiedToken) + "'");
     m_aPairs.put (sUnifiedToken, sValue);
     return this;
   }

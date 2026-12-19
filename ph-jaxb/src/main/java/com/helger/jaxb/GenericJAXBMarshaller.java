@@ -35,6 +35,7 @@ import org.xml.sax.helpers.DefaultHandler;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsImmutableObject;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -74,6 +75,7 @@ import jakarta.xml.bind.ValidationEventHandler;
  *        The JAXB type to be marshaled
  */
 @NotThreadSafe
+@ChangeNextMajorRelease ("Setters return IMPLTYPE via IGenericImplTrait, so that chaining works in subclasses")
 public class GenericJAXBMarshaller <JAXBTYPE> implements
                                    IHasClassLoader,
                                    IJAXBReader <JAXBTYPE>,

@@ -34,6 +34,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.classloader.ClassLoaderHelper;
@@ -57,6 +58,7 @@ import jakarta.xml.ws.handler.MessageContext;
  * @author Philip Helger
  */
 @NotThreadSafe
+@ChangeNextMajorRelease ("Setters return IMPLTYPE via IGenericImplTrait, so that chaining works in subclasses")
 public class WSClientConfig
 {
   public static final int DEFAULT_CONNECTION_TIMEOUT_MS = 5000;

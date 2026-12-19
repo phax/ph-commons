@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -42,7 +43,7 @@ public class LoggingOutputStream extends WrappedOutputStream
    * @param aSourceOS
    *        The output stream that should be logged. May not be <code>null</code>.
    */
-  public LoggingOutputStream (@NonNull final OutputStream aSourceOS)
+  public LoggingOutputStream (@NonNull @WillCloseWhenClosed final OutputStream aSourceOS)
   {
     super (aSourceOS);
   }

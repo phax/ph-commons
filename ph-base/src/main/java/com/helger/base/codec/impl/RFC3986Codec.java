@@ -120,7 +120,7 @@ public class RFC3986Codec implements IByteArrayCodec
    * @throws IOException
    *         In case writing to the OutputStream failed
    */
-  public static final void writeEncodedURLByte (final int b, @NonNull final OutputStream aOS) throws IOException
+  public static final void writeEncodedURLByte (final int b, @NonNull @WillNotClose final OutputStream aOS) throws IOException
   {
     // Hex chars should be upper case as defined in RFC 3986 section 2.1
     final char cHigh = StringHex.getHexCharUpperCase ((b >> 4) & 0xF);

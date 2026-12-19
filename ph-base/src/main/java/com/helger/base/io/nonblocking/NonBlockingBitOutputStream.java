@@ -27,6 +27,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.CGlobal;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
@@ -73,7 +74,7 @@ public class NonBlockingBitOutputStream implements Closeable, Flushable
    * @param aByteOrder
    *        The non-<code>null</code> byte order to use.
    */
-  public NonBlockingBitOutputStream (@NonNull final OutputStream aOS, @NonNull final ByteOrder aByteOrder)
+  public NonBlockingBitOutputStream (@NonNull @WillCloseWhenClosed final OutputStream aOS, @NonNull final ByteOrder aByteOrder)
   {
     ValueEnforcer.notNull (aOS, "OutputStream");
     ValueEnforcer.notNull (aByteOrder, "ByteOrder");

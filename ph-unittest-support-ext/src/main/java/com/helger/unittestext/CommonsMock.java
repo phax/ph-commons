@@ -42,8 +42,8 @@ import com.helger.base.CGlobal;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
-import com.helger.base.lang.clazz.ClassHelper;
 import com.helger.base.reflection.GenericReflection;
+import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.CommonsHashSet;
 import com.helger.collection.commons.CommonsWeakHashMap;
@@ -135,7 +135,9 @@ public final class CommonsMock
     @Override
     public String toString ()
     {
-      return ClassHelper.getClassLocalName (m_aParamClass) + ":" + m_sParamName;
+      return new ToStringGenerator (this).append ("ParamName", m_sParamName)
+                                       .append ("ParamClass", m_aParamClass)
+                                       .getToString ();
     }
 
     /**

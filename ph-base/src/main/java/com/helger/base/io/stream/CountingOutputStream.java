@@ -22,6 +22,7 @@ import java.io.OutputStream;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.tostring.ToStringGenerator;
 
 /**
@@ -39,7 +40,7 @@ public class CountingOutputStream extends WrappedOutputStream
    * @param aSourceOS
    *        The output stream to be wrapped. May not be <code>null</code>.
    */
-  public CountingOutputStream (@NonNull final OutputStream aSourceOS)
+  public CountingOutputStream (@NonNull @WillCloseWhenClosed final OutputStream aSourceOS)
   {
     super (aSourceOS);
   }

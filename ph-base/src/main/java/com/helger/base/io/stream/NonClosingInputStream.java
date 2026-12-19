@@ -20,6 +20,8 @@ import java.io.InputStream;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.WillNotClose;
+
 /**
  * A special {@link InputStream} that does not close the stream. This is e.g. helpful for reading
  * from streams within a ZIP file.
@@ -32,7 +34,7 @@ public class NonClosingInputStream extends WrappedInputStream
    * @param aSourceIS
    *        The input stream to be wrapped. May not be <code>null</code>.
    */
-  public NonClosingInputStream (@NonNull final InputStream aSourceIS)
+  public NonClosingInputStream (@NonNull @WillNotClose final InputStream aSourceIS)
   {
     super (aSourceIS);
   }

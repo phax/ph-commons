@@ -26,6 +26,7 @@ import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.codec.RFC5234Helper;
 import com.helger.base.debug.GlobalDebug;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -88,11 +89,11 @@ public final class HttpForwardedHeaderParser
       return "The problem is at index " +
              m_nPos +
              " (char '" +
-             c +
+             LogEscapeHelper.getEscaped (String.valueOf (c)) +
              "' / " +
              (int) c +
              ") of text '" +
-             new String (m_aInput) +
+             LogEscapeHelper.getEscaped (new String (m_aInput)) +
              "'";
     }
   }
@@ -157,7 +158,9 @@ public final class HttpForwardedHeaderParser
       // Validate the complete token again
       if (!RFC7230Helper.isValidToken (sToken))
       {
-        LOGGER.warn ("Found internal inconsistency parsing '" + sToken + "' as an RFC 7230 token");
+        LOGGER.warn ("Found internal inconsistency parsing '" +
+                     LogEscapeHelper.getEscaped (sToken) +
+                     "' as an RFC 7230 token");
         return null;
       }
     }
@@ -371,11 +374,11 @@ public final class HttpForwardedHeaderParser
     {
       // Invalid token according to RFC 7230
       LOGGER.error ("Failed to store HTTP 'Forwarded' pair '" +
-                    sToken +
+                    LogEscapeHelper.getEscaped (sToken) +
                     "' and '" +
-                    sValue +
+                    LogEscapeHelper.getEscaped (sValue) +
                     "'. Technical details: " +
-                    ex.getMessage ());
+                    LogEscapeHelper.getEscaped (ex.getMessage ()));
       return EPairParsingResult.ERROR;
     }
   }
@@ -435,7 +438,7 @@ public final class HttpForwardedHeaderParser
     catch (final Exception ex)
     {
       // Any parsing error results in null return
-      LOGGER.error ("Failed to parse HTTP 'Forwarded' header value '" + sTrimmed + "'", ex);
+      LOGGER.error ("Failed to parse HTTP 'Forwarded' header value '" + LogEscapeHelper.getEscaped (sTrimmed) + "'", ex);
       return null;
     }
   }
@@ -555,7 +558,9 @@ public final class HttpForwardedHeaderParser
         if (aParsedHop == null)
         {
           // Parsing failed for one element
-          LOGGER.warn ("Failed to parse single hop of HTTP 'Forwarded' header value: '" + sHop + "'");
+          LOGGER.warn ("Failed to parse single hop of HTTP 'Forwarded' header value: '" +
+                       LogEscapeHelper.getEscaped (sHop) +
+                       "'");
           return null;
         }
         if (aParsedHop.isNotEmpty ())
@@ -567,7 +572,7 @@ public final class HttpForwardedHeaderParser
     catch (final Exception ex)
     {
       // Any parsing error results in null return
-      LOGGER.error ("Failed to parse HTTP 'Forwarded' header value '" + sTrimmed + "'", ex);
+      LOGGER.error ("Failed to parse HTTP 'Forwarded' header value '" + LogEscapeHelper.getEscaped (sTrimmed) + "'", ex);
       return null;
     }
   }

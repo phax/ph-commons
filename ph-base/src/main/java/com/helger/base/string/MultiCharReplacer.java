@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillNotClose;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.CGlobal;
 import com.helger.base.array.ArrayHelper;
@@ -364,7 +365,7 @@ public final class MultiCharReplacer
    *         In case writing to the Writer fails
    */
   @Nonnegative
-  public int replaceTo (@Nullable final String sInput, @NonNull final Writer aTarget) throws IOException
+  public int replaceTo (@Nullable final String sInput, @NonNull @WillNotClose final Writer aTarget) throws IOException
   {
     ValueEnforcer.notNull (aTarget, "Target");
     if (sInput == null)
@@ -410,7 +411,7 @@ public final class MultiCharReplacer
   public int replaceTo (final char @Nullable [] aInput,
                         @Nonnegative final int nOfs,
                         @Nonnegative final int nLen,
-                        @NonNull final Writer aTarget) throws IOException
+                        @NonNull @WillNotClose final Writer aTarget) throws IOException
   {
     ValueEnforcer.notNull (aTarget, "Target");
     if (aInput == null)
@@ -450,7 +451,7 @@ public final class MultiCharReplacer
    *         In case writing to the Writer fails
    */
   @Nonnegative
-  public int replaceTo (final char @Nullable [] aInput, @NonNull final Writer aTarget) throws IOException
+  public int replaceTo (final char @Nullable [] aInput, @NonNull @WillNotClose final Writer aTarget) throws IOException
   {
     return aInput == null ? 0 : replaceTo (aInput, 0, aInput.length, aTarget);
   }

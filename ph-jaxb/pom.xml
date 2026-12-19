@@ -81,10 +81,8 @@
               <bundledSignature>jdk-unsafe</bundledSignature>
               <bundledSignature>jdk-deprecated</bundledSignature>
               <bundledSignature>jdk-reflection</bundledSignature>
-              <!-- 
               <bundledSignature>jdk-internal</bundledSignature>
               <bundledSignature>jdk-non-portable</bundledSignature>
-              -->
               <bundledSignature>jdk-system-out</bundledSignature>
             </bundledSignatures>
           </configuration>

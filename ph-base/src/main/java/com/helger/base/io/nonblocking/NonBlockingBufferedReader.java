@@ -30,6 +30,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 
@@ -68,7 +69,7 @@ public class NonBlockingBufferedReader extends Reader
    * @param aReader
    *        A Reader
    */
-  public NonBlockingBufferedReader (@NonNull final Reader aReader)
+  public NonBlockingBufferedReader (@NonNull @WillCloseWhenClosed final Reader aReader)
   {
     this (aReader, DEFAULT_CHAR_BUFFER_SIZE);
   }

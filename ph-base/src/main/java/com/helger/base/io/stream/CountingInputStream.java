@@ -22,6 +22,7 @@ import java.io.InputStream;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.tostring.ToStringGenerator;
 
 /**
@@ -41,7 +42,7 @@ public class CountingInputStream extends WrappedInputStream
    * @param aSourceIS
    *        The input stream to be wrapped. May not be <code>null</code>.
    */
-  public CountingInputStream (@NonNull final InputStream aSourceIS)
+  public CountingInputStream (@NonNull @WillCloseWhenClosed final InputStream aSourceIS)
   {
     super (aSourceIS);
   }

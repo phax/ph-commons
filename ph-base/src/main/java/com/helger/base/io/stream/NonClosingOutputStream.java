@@ -20,6 +20,8 @@ import java.io.OutputStream;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.WillNotClose;
+
 /**
  * A special {@link OutputStream} that does not close the stream.
  *
@@ -31,7 +33,7 @@ public class NonClosingOutputStream extends WrappedOutputStream
    * @param aSourceOS
    *        The output stream to be wrapped. May not be <code>null</code>.
    */
-  public NonClosingOutputStream (@NonNull final OutputStream aSourceOS)
+  public NonClosingOutputStream (@NonNull @WillNotClose final OutputStream aSourceOS)
   {
     super (aSourceOS);
   }

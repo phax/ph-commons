@@ -27,7 +27,9 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillClose;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingPushbackInputStream;
@@ -275,7 +277,8 @@ public final class ZipWalker
    * @return The result of the walk. Never <code>null</code>.
    */
   @NonNull
-  public static ZipWalkResult walk (@NonNull final InputStream aIS,
+  @ChangeNextMajorRelease ("Take IZipWalkerSettings instead of ZipWalkerSettings")
+  public static ZipWalkResult walk (@NonNull @WillClose final InputStream aIS,
                                     @NonNull final ZipWalkerSettings aSettings,
                                     @NonNull final IZipWalkerCallback aCallback)
   {

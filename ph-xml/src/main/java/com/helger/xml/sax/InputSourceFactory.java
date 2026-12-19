@@ -29,6 +29,7 @@ import org.jspecify.annotations.Nullable;
 import org.xml.sax.InputSource;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillNotClose;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.enforce.ValueEnforcer;
@@ -277,7 +278,7 @@ public final class InputSourceFactory
    * @return <code>null</code> if the input stream is <code>null</code>.
    */
   @Nullable
-  public static InputSource create (@Nullable final InputStream aIS)
+  public static InputSource create (@Nullable @WillNotClose final InputStream aIS)
   {
     return aIS == null ? null : new InputSource (aIS);
   }
@@ -290,7 +291,7 @@ public final class InputSourceFactory
    * @return <code>null</code> if the reader is <code>null</code>.
    */
   @Nullable
-  public static InputSource create (@Nullable final Reader aReader)
+  public static InputSource create (@Nullable @WillNotClose final Reader aReader)
   {
     return aReader == null ? null : new InputSource (aReader);
   }

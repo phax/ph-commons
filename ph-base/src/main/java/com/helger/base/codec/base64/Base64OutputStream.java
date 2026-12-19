@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.enforce.ValueEnforcer;
@@ -62,7 +63,7 @@ public class Base64OutputStream extends WrappedOutputStream
    *        the <code>OutputStream</code> to which data will be written.
    * @since 1.3
    */
-  public Base64OutputStream (@NonNull final OutputStream aOS)
+  public Base64OutputStream (@NonNull @WillCloseWhenClosed final OutputStream aOS)
   {
     this (aOS, Base64.ENCODE);
   }
@@ -89,7 +90,7 @@ public class Base64OutputStream extends WrappedOutputStream
    * @see Base64#DO_BREAK_LINES
    * @since 1.3
    */
-  public Base64OutputStream (@NonNull final OutputStream aOS, final int nOptions)
+  public Base64OutputStream (@NonNull @WillCloseWhenClosed final OutputStream aOS, final int nOptions)
   {
     super (aOS);
     m_bBreakLines = (nOptions & Base64.DO_BREAK_LINES) != 0;

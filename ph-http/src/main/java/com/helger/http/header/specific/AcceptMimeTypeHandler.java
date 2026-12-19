@@ -23,6 +23,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringParser;
 import com.helger.http.header.QValue;
@@ -86,7 +87,9 @@ public final class AcceptMimeTypeHandler
         {
           if (aMimeType.hasAnyParameters ())
           {
-            LOGGER.warn ("Ignoring all contained MIME type parameter from '" + sMimeType + "'!");
+            LOGGER.warn ("Ignoring all contained MIME type parameter from '" +
+                         LogEscapeHelper.getEscaped (sMimeType) +
+                         "'!");
             aMimeType = aMimeType.getCopyWithoutParameters ();
           }
           ret.addMimeType (aMimeType, dQuality);
@@ -100,7 +103,11 @@ public final class AcceptMimeTypeHandler
             // ignored
             if (!"xml/xml".equals (sMimeType))
             {
-              LOGGER.warn ("Failed to parse Mime type '" + sMimeType + "' as part of '" + sAcceptMimeTypes + "'!");
+              LOGGER.warn ("Failed to parse Mime type '" +
+                           LogEscapeHelper.getEscaped (sMimeType) +
+                           "' as part of '" +
+                           LogEscapeHelper.getEscaped (sAcceptMimeTypes) +
+                           "'!");
             }
           }
       }

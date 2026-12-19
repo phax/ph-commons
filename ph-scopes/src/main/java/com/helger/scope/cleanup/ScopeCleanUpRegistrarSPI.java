@@ -19,6 +19,7 @@ package com.helger.scope.cleanup;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.base.cleanup.ICleanUpRegistrarSPI;
 import com.helger.base.cleanup.ICleanUpRegistry;
 import com.helger.scope.spi.ScopeSPIManager;
@@ -29,6 +30,7 @@ import com.helger.scope.spi.ScopeSPIManager;
  * @author Philip Helger
  */
 @Immutable
+@IsSPIImplementation
 public final class ScopeCleanUpRegistrarSPI implements ICleanUpRegistrarSPI
 {
   /**

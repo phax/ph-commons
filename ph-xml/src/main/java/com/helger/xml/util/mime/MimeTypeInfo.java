@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
@@ -43,7 +44,7 @@ import com.helger.mime.parse.MimeTypeParserException;
  *
  * @author Philip Helger
  */
-@Immutable
+@NotThreadSafe ("The package private addExtension and addMimeType modify it after construction")
 public final class MimeTypeInfo
 {
   /**

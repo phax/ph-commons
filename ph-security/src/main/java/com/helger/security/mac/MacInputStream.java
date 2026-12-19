@@ -24,6 +24,7 @@ import javax.crypto.Mac;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.WrappedInputStream;
 import com.helger.base.tostring.ToStringGenerator;
@@ -64,7 +65,7 @@ public class MacInputStream extends WrappedInputStream
    * @param aMac
    *        the Mac to associate with this stream.
    */
-  public MacInputStream (@NonNull final InputStream aIS, @NonNull final Mac aMac)
+  public MacInputStream (@NonNull @WillCloseWhenClosed final InputStream aIS, @NonNull final Mac aMac)
   {
     super (aIS);
     setMac (aMac);

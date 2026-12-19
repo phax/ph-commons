@@ -32,6 +32,7 @@ import org.jspecify.annotations.Nullable;
 import org.w3c.dom.Node;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillNotClose;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.enforce.ValueEnforcer;
@@ -263,7 +264,7 @@ public final class TransformSourceFactory
    * @return Never <code>null</code>.
    */
   @NonNull
-  public static StreamSource create (@Nullable final InputStream aIS)
+  public static StreamSource create (@Nullable @WillNotClose final InputStream aIS)
   {
     return new StreamSource (aIS);
   }
@@ -276,7 +277,7 @@ public final class TransformSourceFactory
    * @return Never <code>null</code>.
    */
   @NonNull
-  public static StreamSource create (@Nullable final Reader aReader)
+  public static StreamSource create (@Nullable @WillNotClose final Reader aReader)
   {
     return new StreamSource (aReader);
   }

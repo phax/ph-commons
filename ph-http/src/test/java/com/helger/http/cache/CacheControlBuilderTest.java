@@ -160,6 +160,7 @@ public final class CacheControlBuilderTest
     aCC.addExtension ("stale-if-error=60");
     assertEquals (new CommonsArrayList <> ("immutable", "stale-if-error=60"), aCC.getAllExtensions ());
     assertEquals ("immutable, stale-if-error=60", aCC.getAsHTTPHeaderValue ());
+    assertEquals ("immutable, stale-if-error=60", aCC.build ());
 
     try
     {

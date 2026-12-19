@@ -23,6 +23,7 @@ import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.WrappedInputStream;
 
@@ -139,7 +140,7 @@ public class NonBlockingBufferedInputStream extends WrappedInputStream
    * @param aIS
    *        the underlying input stream.
    */
-  public NonBlockingBufferedInputStream (@NonNull final InputStream aIS)
+  public NonBlockingBufferedInputStream (@NonNull @WillCloseWhenClosed final InputStream aIS)
   {
     this (aIS, DEFAULT_BUFFER_SIZE);
   }

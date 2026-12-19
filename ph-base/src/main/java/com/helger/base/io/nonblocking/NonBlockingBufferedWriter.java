@@ -22,6 +22,7 @@ import java.io.Writer;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
@@ -55,7 +56,7 @@ public class NonBlockingBufferedWriter extends Writer
    * @param aWriter
    *        A Writer
    */
-  public NonBlockingBufferedWriter (@NonNull final Writer aWriter)
+  public NonBlockingBufferedWriter (@NonNull @WillCloseWhenClosed final Writer aWriter)
   {
     this (aWriter, DEFAULT_CHAR_BUFFER_SIZE);
   }

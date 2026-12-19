@@ -25,6 +25,7 @@ import java.nio.ByteOrder;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.CGlobal;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
@@ -68,7 +69,7 @@ public class NonBlockingBitInputStream implements Closeable
    * @param aByteOrder
    *        The non-<code>null</code> byte order to use.
    */
-  public NonBlockingBitInputStream (@NonNull final InputStream aIS, @NonNull final ByteOrder aByteOrder)
+  public NonBlockingBitInputStream (@NonNull @WillCloseWhenClosed final InputStream aIS, @NonNull final ByteOrder aByteOrder)
   {
     ValueEnforcer.notNull (aIS, "InputStream");
     ValueEnforcer.notNull (aByteOrder, "ByteOrder");

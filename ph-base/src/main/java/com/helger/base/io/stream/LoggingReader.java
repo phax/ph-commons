@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -43,7 +44,7 @@ public class LoggingReader extends WrappedReader
    * @param aSourceReader
    *        The reader that should be logged. May not be <code>null</code>.
    */
-  public LoggingReader (@NonNull final Reader aSourceReader)
+  public LoggingReader (@NonNull @WillCloseWhenClosed final Reader aSourceReader)
   {
     super (aSourceReader);
   }

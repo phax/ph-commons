@@ -362,7 +362,7 @@ public class NonBlockingProperties extends LinkedHashMap <String, String>
      * @param aIS
      *        The input stream to read from. May not be <code>null</code>.
      */
-    public LineReader (final InputStream aIS)
+    public LineReader (@WillNotClose final InputStream aIS)
     {
       m_aIS = aIS;
       m_aInByteBuf = new byte [8192];
@@ -374,7 +374,7 @@ public class NonBlockingProperties extends LinkedHashMap <String, String>
      * @param aReader
      *        The reader to read from. May not be <code>null</code>.
      */
-    public LineReader (final Reader aReader)
+    public LineReader (@WillNotClose final Reader aReader)
     {
       m_aReader = aReader;
       m_aInCharBuf = new char [8192];

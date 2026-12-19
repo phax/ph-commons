@@ -30,7 +30,6 @@ import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.codec.base64.Base64;
 import com.helger.base.string.StringHelper;
 import com.helger.cache.regex.RegExHelper;
-import com.helger.http.digestauth.HttpDigestAuth;
 
 /**
  * Handling for HTTP Basic Authentication
@@ -44,7 +43,7 @@ public final class HttpBasicAuth
   public static final char USERNAME_PASSWORD_SEPARATOR = ':';
   public static final Charset CHARSET = StandardCharsets.ISO_8859_1;
 
-  private static final Logger LOGGER = LoggerFactory.getLogger (HttpDigestAuth.class);
+  private static final Logger LOGGER = LoggerFactory.getLogger (HttpBasicAuth.class);
 
   @PresentForCodeCoverage
   private static final HttpBasicAuth INSTANCE = new HttpBasicAuth ();
@@ -70,12 +69,12 @@ public final class HttpBasicAuth
     final String [] aElements = RegExHelper.getSplitToArray (sRealHeader, "\\s+", 2);
     if (aElements.length != 2)
     {
-      LOGGER.error ("String is not Basic Auth: " + sRealHeader);
+      LOGGER.error ("String is not Basic Auth");
       return null;
     }
     if (!aElements[0].equals (HEADER_VALUE_PREFIX_BASIC))
     {
-      LOGGER.error ("String does not start with 'Basic': " + sRealHeader);
+      LOGGER.error ("String does not start with 'Basic'");
       return null;
     }
     // Apply Base64 decoding
@@ -83,7 +82,7 @@ public final class HttpBasicAuth
     final String sUsernamePassword = Base64.safeDecodeAsString (sEncodedCredentials, CHARSET);
     if (sUsernamePassword == null)
     {
-      LOGGER.error ("Illegal Base64 encoded value '" + sEncodedCredentials + "'");
+      LOGGER.error ("Illegal Base64 encoded credentials value");
       return null;
     }
     // Do we have a username/password separator?

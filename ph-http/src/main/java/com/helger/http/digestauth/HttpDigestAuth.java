@@ -29,6 +29,7 @@ import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.enforce.ValueEnforcer;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringHex;
 import com.helger.collection.commons.CommonsLinkedHashMap;
@@ -113,7 +114,9 @@ public final class HttpDigestAuth
         nIndex++;
       if (nStartIndex == nIndex)
       {
-        LOGGER.error ("No token and no whitespace found for auth-param name: '" + sRealHeader.charAt (nIndex) + "'");
+        LOGGER.error ("No token and no whitespace found for auth-param name: '" +
+                      LogEscapeHelper.getEscaped (String.valueOf (sRealHeader.charAt (nIndex))) +
+                      "'");
         return null;
       }
       final String sToken = sRealHeader.substring (nStartIndex, nIndex);
@@ -123,7 +126,7 @@ public final class HttpDigestAuth
         nIndex++;
       if (nIndex >= nLen || sRealHeader.charAt (nIndex) != '=')
       {
-        LOGGER.error ("No separator char '=' found after '" + sToken + "'");
+        LOGGER.error ("No separator char '=' found after '" + LogEscapeHelper.getEscaped (sToken) + "'");
         return null;
       }
       nIndex++;
@@ -133,7 +136,7 @@ public final class HttpDigestAuth
         nIndex++;
       if (nIndex >= nLen)
       {
-        LOGGER.error ("Found nothing after '=' of '" + sToken + "'");
+        LOGGER.error ("Found nothing after '=' of '" + LogEscapeHelper.getEscaped (sToken) + "'");
         return null;
       }
       String sValue;
@@ -146,15 +149,15 @@ public final class HttpDigestAuth
           nIndex++;
         if (nIndex >= nLen)
         {
-          LOGGER.error ("Unexpected EOF in quoted text for '" + sToken + "'");
+          LOGGER.error ("Unexpected EOF in quoted text for '" + LogEscapeHelper.getEscaped (sToken) + "'");
           return null;
         }
         if (sRealHeader.charAt (nIndex) != RFC1945Helper.QUOTEDTEXT_END)
         {
           LOGGER.error ("Quoted string of token '" +
-                        sToken +
+                        LogEscapeHelper.getEscaped (sToken) +
                         "' is not terminated correctly: '" +
-                        sRealHeader.charAt (nIndex) +
+                        LogEscapeHelper.getEscaped (String.valueOf (sRealHeader.charAt (nIndex))) +
                         "'");
           return null;
         }
@@ -172,9 +175,9 @@ public final class HttpDigestAuth
         if (nStartIndex == nIndex)
         {
           LOGGER.error ("No token and no whitespace found for auth-param value of '" +
-                        sToken +
+                        LogEscapeHelper.getEscaped (sToken) +
                         "': '" +
-                        sRealHeader.charAt (nIndex) +
+                        LogEscapeHelper.getEscaped (String.valueOf (sRealHeader.charAt (nIndex))) +
                         "'");
           return null;
         }
@@ -196,13 +199,17 @@ public final class HttpDigestAuth
       // If there is a comma, another parameter is expected
       if (sRealHeader.charAt (nIndex) != ',')
       {
-        LOGGER.error ("Illegal character after auth-param '" + sToken + "': '" + sRealHeader.charAt (nIndex) + "'");
+        LOGGER.error ("Illegal character after auth-param '" +
+                      LogEscapeHelper.getEscaped (sToken) +
+                      "': '" +
+                      LogEscapeHelper.getEscaped (String.valueOf (sRealHeader.charAt (nIndex))) +
+                      "'");
         return null;
       }
       ++nIndex;
       if (nIndex >= nLen)
       {
-        LOGGER.error ("Found nothing after continuation of auth-param '" + sToken + "'");
+        LOGGER.error ("Found nothing after continuation of auth-param '" + LogEscapeHelper.getEscaped (sToken) + "'");
         return null;
       }
     }
@@ -260,7 +267,7 @@ public final class HttpDigestAuth
     final String sMessageQOP = aParams.remove ("qop");
     final String sNonceCount = aParams.remove ("nc");
     if (aParams.isNotEmpty ())
-      LOGGER.warn ("Digest Auth contains unhandled parameters: " + aParams.toString ());
+      LOGGER.warn ("Digest Auth contains unhandled parameters: " + LogEscapeHelper.getEscaped (aParams.toString ()));
 
     return new DigestAuthClientCredentials (sUserName,
                                             sRealm,

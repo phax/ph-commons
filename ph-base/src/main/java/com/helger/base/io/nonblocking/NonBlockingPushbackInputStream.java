@@ -22,6 +22,7 @@ import java.io.InputStream;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.WrappedInputStream;
 
@@ -79,7 +80,7 @@ public class NonBlockingPushbackInputStream extends WrappedInputStream
    * @param aIS
    *        the input stream from which bytes will be read.
    */
-  public NonBlockingPushbackInputStream (@NonNull final InputStream aIS)
+  public NonBlockingPushbackInputStream (@NonNull @WillCloseWhenClosed final InputStream aIS)
   {
     this (aIS, 1);
   }

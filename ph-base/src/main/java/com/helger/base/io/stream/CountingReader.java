@@ -22,6 +22,7 @@ import java.io.Reader;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.tostring.ToStringGenerator;
 
 /**
@@ -42,7 +43,7 @@ public class CountingReader extends WrappedReader
    * @param aSourceReader
    *        The reader to be wrapped. May not be <code>null</code>.
    */
-  public CountingReader (@NonNull final Reader aSourceReader)
+  public CountingReader (@NonNull @WillCloseWhenClosed final Reader aSourceReader)
   {
     super (aSourceReader);
   }

@@ -22,6 +22,7 @@ import java.io.InputStream;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.io.stream.WrappedInputStream;
 
@@ -87,7 +88,7 @@ public class Base64InputStream extends WrappedInputStream
    * @see Base64#DO_BREAK_LINES
    * @since 2.0
    */
-  public Base64InputStream (@NonNull final InputStream aIS, final int nOptions)
+  public Base64InputStream (@NonNull @WillCloseWhenClosed final InputStream aIS, final int nOptions)
   {
     super (aIS);
     m_nOptions = nOptions;

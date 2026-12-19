@@ -23,6 +23,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
+import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringParser;
 import com.helger.http.header.QValue;
@@ -86,7 +87,7 @@ public final class AcceptEncodingHandler
         final String sEncoding = aParts[0];
         if (StringHelper.isEmpty (sEncoding))
         {
-          LOGGER.warn ("Accept-Encoding item '" + sItem + "' has no encoding!");
+          LOGGER.warn ("Accept-Encoding item '" + LogEscapeHelper.getEscaped (sItem) + "' has no encoding!");
           continue;
         }
         // Default quality is 1

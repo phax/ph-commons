@@ -23,6 +23,7 @@ import java.io.Reader;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -63,7 +64,7 @@ public class NonBlockingPushbackReader extends FilterReader
    * @param aReader
    *        The reader from which characters will be read
    */
-  public NonBlockingPushbackReader (@NonNull final Reader aReader)
+  public NonBlockingPushbackReader (@NonNull @WillCloseWhenClosed final Reader aReader)
   {
     this (aReader, 1);
   }

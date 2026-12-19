@@ -22,6 +22,7 @@ import java.io.OutputStream;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.WrappedOutputStream;
 
@@ -51,7 +52,7 @@ public class NonBlockingBufferedOutputStream extends WrappedOutputStream
    * @param aOS
    *        the underlying output stream.
    */
-  public NonBlockingBufferedOutputStream (@NonNull final OutputStream aOS)
+  public NonBlockingBufferedOutputStream (@NonNull @WillCloseWhenClosed final OutputStream aOS)
   {
     this (aOS, 8192);
   }

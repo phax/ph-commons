@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.base.builder.IBuilder;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.http.RFC1945Helper;
@@ -31,7 +32,7 @@ import com.helger.http.RFC1945Helper;
  * @author Philip Helger
  */
 @NotThreadSafe
-public class BasicAuthServerBuilder
+public class BasicAuthServerBuilder implements IBuilder <String>
 {
   private String m_sRealm;
 

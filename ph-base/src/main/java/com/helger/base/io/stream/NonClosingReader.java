@@ -20,6 +20,8 @@ import java.io.Reader;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.WillNotClose;
+
 /**
  * A special {@link Reader} that does not close the stream. This is e.g. helpful for reading from
  * streams within a ZIP file.
@@ -32,7 +34,7 @@ public class NonClosingReader extends WrappedReader
    * @param aSourceReader
    *        The reader to be wrapped. May not be <code>null</code>.
    */
-  public NonClosingReader (@NonNull final Reader aSourceReader)
+  public NonClosingReader (@NonNull @WillNotClose final Reader aSourceReader)
   {
     super (aSourceReader);
   }

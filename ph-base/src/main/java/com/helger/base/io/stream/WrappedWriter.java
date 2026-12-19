@@ -21,6 +21,7 @@ import java.io.Writer;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -35,7 +36,7 @@ public class WrappedWriter extends FilterWriter
    * @param aWrappedWriter
    *        The wrapped writer to use. May not be <code>null</code>.
    */
-  public WrappedWriter (@NonNull final Writer aWrappedWriter)
+  public WrappedWriter (@NonNull @WillCloseWhenClosed final Writer aWrappedWriter)
   {
     super (ValueEnforcer.notNull (aWrappedWriter, "WrappedWriter"));
   }

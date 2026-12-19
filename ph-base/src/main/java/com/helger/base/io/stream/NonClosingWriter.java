@@ -20,6 +20,8 @@ import java.io.Writer;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.WillNotClose;
+
 /**
  * A special {@link Writer} that does not close the stream.
  *
@@ -31,7 +33,7 @@ public class NonClosingWriter extends WrappedWriter
    * @param aSourceWriter
    *        The writer to be wrapped. May not be <code>null</code>.
    */
-  public NonClosingWriter (@NonNull final Writer aSourceWriter)
+  public NonClosingWriter (@NonNull @WillNotClose final Writer aSourceWriter)
   {
     super (aSourceWriter);
   }

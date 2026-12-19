@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -43,7 +44,7 @@ public class LoggingWriter extends WrappedWriter
    * @param aSourceReader
    *        The writer that should be logged. May not be <code>null</code>.
    */
-  public LoggingWriter (@NonNull final Writer aSourceReader)
+  public LoggingWriter (@NonNull @WillCloseWhenClosed final Writer aSourceReader)
   {
     super (aSourceReader);
   }

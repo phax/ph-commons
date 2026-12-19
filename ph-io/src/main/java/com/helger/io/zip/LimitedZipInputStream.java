@@ -26,7 +26,9 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingPushbackInputStream;
 
@@ -68,7 +70,7 @@ public class LimitedZipInputStream extends ZipInputStream
    * @param aIS
    *        The ZIP archive to read. May not be <code>null</code>.
    */
-  public LimitedZipInputStream (@NonNull final InputStream aIS)
+  public LimitedZipInputStream (@NonNull @WillCloseWhenClosed final InputStream aIS)
   {
     this (aIS, new ZipWalkerSettings ());
   }
@@ -81,7 +83,8 @@ public class LimitedZipInputStream extends ZipInputStream
    * @param aSettings
    *        The limits to apply. They are copied. May not be <code>null</code>.
    */
-  public LimitedZipInputStream (@NonNull final InputStream aIS, @NonNull final ZipWalkerSettings aSettings)
+  @ChangeNextMajorRelease ("Take IZipWalkerSettings instead of ZipWalkerSettings")
+  public LimitedZipInputStream (@NonNull @WillCloseWhenClosed final InputStream aIS, @NonNull final ZipWalkerSettings aSettings)
   {
     this (new NonBlockingPushbackInputStream (ValueEnforcer.notNull (aIS, "InputStream"),
                                               ZipLimitCounter.ZIP_HEADER_LENGTH),

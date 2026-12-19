@@ -57,7 +57,7 @@ public final class PasswordSalt implements IPasswordSalt
   public PasswordSalt (final byte @NonNull @Nonempty [] aBytes)
   {
     ValueEnforcer.notEmpty (aBytes, "Bytes");
-    m_aSaltBytes = aBytes;
+    m_aSaltBytes = ArrayHelper.getCopy (aBytes);
     m_sSaltString = StringHex.getHexEncoded (aBytes);
   }
 

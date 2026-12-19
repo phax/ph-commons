@@ -26,6 +26,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillNotClose;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.CGlobal;
@@ -348,7 +349,7 @@ public final class StringReplace
   public static int replaceMultipleTo (@Nullable final String sInputString,
                                        final char @NonNull [] aSearchChars,
                                        final char @NonNull [] [] aReplacementStrings,
-                                       @NonNull final Writer aTarget) throws IOException
+                                       @NonNull @WillNotClose final Writer aTarget) throws IOException
   {
     if (StringHelper.isEmpty (sInputString))
       return 0;
@@ -390,7 +391,7 @@ public final class StringReplace
   public static int replaceMultipleTo (final char @Nullable [] aInput,
                                        final char @NonNull [] aSearchChars,
                                        final char @NonNull [] [] aReplacementStrings,
-                                       @NonNull final Writer aTarget) throws IOException
+                                       @NonNull @WillNotClose final Writer aTarget) throws IOException
   {
     return aInput == null ? 0
                           : replaceMultipleTo (aInput, 0, aInput.length, aSearchChars, aReplacementStrings, aTarget);
@@ -424,7 +425,7 @@ public final class StringReplace
                                        @Nonnegative final int nLen,
                                        final char @NonNull [] aSearchChars,
                                        final char @NonNull [] [] aReplacementStrings,
-                                       @NonNull final Writer aTarget) throws IOException
+                                       @NonNull @WillNotClose final Writer aTarget) throws IOException
   {
     if (aInput != null)
       ValueEnforcer.isArrayOfsLen (aInput, nOfs, nLen);
@@ -550,7 +551,7 @@ public final class StringReplace
   public static void replaceMultipleTo (@Nullable final String sInputString,
                                         final char @NonNull [] aSearchChars,
                                         final char cReplacementChar,
-                                        @NonNull final Writer aTarget) throws IOException
+                                        @NonNull @WillNotClose final Writer aTarget) throws IOException
   {
     ValueEnforcer.notNull (aSearchChars, "SearchChars");
     ValueEnforcer.notNull (aTarget, "Target");

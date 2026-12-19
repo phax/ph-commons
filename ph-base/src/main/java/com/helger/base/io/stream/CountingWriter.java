@@ -22,6 +22,7 @@ import java.io.Writer;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.base.tostring.ToStringGenerator;
 
 /**
@@ -40,7 +41,7 @@ public class CountingWriter extends WrappedWriter
    * @param aSourceOS
    *        The writer to be wrapped. May not be <code>null</code>.
    */
-  public CountingWriter (@NonNull final Writer aSourceOS)
+  public CountingWriter (@NonNull @WillCloseWhenClosed final Writer aSourceOS)
   {
     super (aSourceOS);
   }

@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.base.builder.IBuilder;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ETriState;
 import com.helger.base.string.StringImplode;
@@ -35,7 +36,7 @@ import com.helger.url.ISimpleURL;
  * @author Philip Helger
  */
 @NotThreadSafe
-public class DigestAuthServerBuilder
+public class DigestAuthServerBuilder implements IBuilder <String>
 {
   private String m_sRealm;
   private final ICommonsOrderedSet <String> m_aDomains = new CommonsLinkedHashSet <> ();

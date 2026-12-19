@@ -34,7 +34,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @since 12.8.0
  */
 @NotThreadSafe
-public final class ZipWalkerSettings implements ICloneable <ZipWalkerSettings>
+public final class ZipWalkerSettings implements IZipWalkerSettings, ICloneable <ZipWalkerSettings>
 {
   /** The default maximum nesting depth of archives inside an archive. */
   public static final int DEFAULT_MAX_NESTING_DEPTH = 10;

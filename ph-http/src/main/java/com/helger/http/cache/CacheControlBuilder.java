@@ -26,6 +26,7 @@ import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.CGlobal;
+import com.helger.base.builder.IBuilder;
 import com.helger.base.clone.ICloneable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringImplode;
@@ -40,7 +41,7 @@ import com.helger.collection.commons.ICommonsList;
  * @author Philip Helger
  */
 @NotThreadSafe
-public class CacheControlBuilder implements ICloneable <CacheControlBuilder>
+public class CacheControlBuilder implements IBuilder <String>, ICloneable <CacheControlBuilder>
 {
   private Long m_aMaxAgeSeconds;
   private Long m_aSharedMaxAgeSeconds;
@@ -466,6 +467,7 @@ public class CacheControlBuilder implements ICloneable <CacheControlBuilder>
   /**
    * @return The Cache-Control header value string built from all configured directives. Never
    *         <code>null</code>.
+   * @see #build()
    */
   @NonNull
   public String getAsHTTPHeaderValue ()
@@ -491,6 +493,19 @@ public class CacheControlBuilder implements ICloneable <CacheControlBuilder>
       aItems.add ("proxy-revalidate");
     aItems.addAll (m_aExtensions);
     return StringImplode.getImploded (", ", aItems);
+  }
+
+  /**
+   * Build the Cache-Control header value string. Same as {@link #getAsHTTPHeaderValue()}.
+   *
+   * @return The Cache-Control header value string built from all configured directives. Never
+   *         <code>null</code> but may be empty.
+   * @since 12.9.4
+   */
+  @NonNull
+  public String build ()
+  {
+    return getAsHTTPHeaderValue ();
   }
 
   /** {@inheritDoc} */

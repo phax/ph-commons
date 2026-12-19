@@ -30,6 +30,7 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillClose;
+import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.annotation.WillNotClose;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
@@ -127,7 +128,7 @@ public class StreamHelper
    * @return <code>null</code> if the input stream is <code>null</code>.
    */
   @Nullable
-  public static InputStreamReader createReader (@Nullable final InputStream aIS, @NonNull final Charset aCharset)
+  public static InputStreamReader createReader (@Nullable @WillCloseWhenClosed final InputStream aIS, @NonNull final Charset aCharset)
   {
     ValueEnforcer.notNull (aCharset, "Charset");
     return aIS == null ? null : new InputStreamReader (aIS, aCharset);
@@ -144,7 +145,7 @@ public class StreamHelper
    * @return <code>null</code> if the output stream is <code>null</code>.
    */
   @Nullable
-  public static OutputStreamWriter createWriter (@Nullable final OutputStream aOS, @NonNull final Charset aCharset)
+  public static OutputStreamWriter createWriter (@Nullable @WillCloseWhenClosed final OutputStream aOS, @NonNull final Charset aCharset)
   {
     ValueEnforcer.notNull (aCharset, "Charset");
     return aOS == null ? null : new OutputStreamWriter (aOS, aCharset);
@@ -290,7 +291,7 @@ public class StreamHelper
    *        The input stream to check. May be <code>null</code>.
    * @return <code>true</code> if the stream is already buffered.
    */
-  public static boolean isBuffered (@Nullable final InputStream aIS)
+  public static boolean isBuffered (@Nullable @WillNotClose final InputStream aIS)
   {
     return aIS instanceof BufferedInputStream ||
            aIS instanceof NonBlockingBufferedInputStream ||
@@ -309,7 +310,7 @@ public class StreamHelper
    * @return <code>null</code> if the input stream is <code>null</code>.
    */
   @Nullable
-  public static InputStream getBuffered (@Nullable final InputStream aIS)
+  public static InputStream getBuffered (@Nullable @WillCloseWhenClosed final InputStream aIS)
   {
     return aIS == null || isBuffered (aIS) ? aIS : new NonBlockingBufferedInputStream (aIS);
   }
@@ -321,7 +322,7 @@ public class StreamHelper
    *        The output stream to check. May be <code>null</code>.
    * @return <code>true</code> if the stream is already buffered.
    */
-  public static boolean isBuffered (@Nullable final OutputStream aOS)
+  public static boolean isBuffered (@Nullable @WillNotClose final OutputStream aOS)
   {
     return aOS instanceof BufferedOutputStream ||
            aOS instanceof NonBlockingBufferedOutputStream ||
@@ -340,7 +341,7 @@ public class StreamHelper
    * @return <code>null</code> if the output stream is <code>null</code>.
    */
   @Nullable
-  public static OutputStream getBuffered (@Nullable final OutputStream aOS)
+  public static OutputStream getBuffered (@Nullable @WillCloseWhenClosed final OutputStream aOS)
   {
     return aOS == null || isBuffered (aOS) ? aOS : new NonBlockingBufferedOutputStream (aOS);
   }
@@ -352,7 +353,7 @@ public class StreamHelper
    *        The reader to check. May be <code>null</code>.
    * @return <code>true</code> if the reader is already buffered.
    */
-  public static boolean isBuffered (@Nullable final Reader aReader)
+  public static boolean isBuffered (@Nullable @WillNotClose final Reader aReader)
   {
     return aReader instanceof BufferedReader ||
            aReader instanceof NonBlockingBufferedReader ||
@@ -370,7 +371,7 @@ public class StreamHelper
    * @return <code>null</code> if the reader is <code>null</code>.
    */
   @Nullable
-  public static Reader getBuffered (@Nullable final Reader aReader)
+  public static Reader getBuffered (@Nullable @WillCloseWhenClosed final Reader aReader)
   {
     return aReader == null || isBuffered (aReader) ? aReader : new NonBlockingBufferedReader (aReader);
   }
@@ -382,7 +383,7 @@ public class StreamHelper
    *        The writer to check. May be <code>null</code>.
    * @return <code>true</code> if the writer is already buffered.
    */
-  public static boolean isBuffered (@Nullable final Writer aWriter)
+  public static boolean isBuffered (@Nullable @WillNotClose final Writer aWriter)
   {
     return aWriter instanceof BufferedWriter ||
            aWriter instanceof NonBlockingBufferedWriter ||
@@ -400,7 +401,7 @@ public class StreamHelper
    * @return <code>null</code> if the writer is <code>null</code>.
    */
   @Nullable
-  public static Writer getBuffered (@Nullable final Writer aWriter)
+  public static Writer getBuffered (@Nullable @WillCloseWhenClosed final Writer aWriter)
   {
     return aWriter == null || isBuffered (aWriter) ? aWriter : new NonBlockingBufferedWriter (aWriter);
   }
@@ -748,7 +749,7 @@ public class StreamHelper
    *        The input stream to use. May be <code>null</code>.
    * @return 0 in case of an error or if the parameter was <code>null</code>.
    */
-  public static int getAvailable (@Nullable final InputStream aIS)
+  public static int getAvailable (@Nullable @WillNotClose final InputStream aIS)
   {
     if (aIS != null)
       try
@@ -1394,7 +1395,7 @@ public class StreamHelper
    * @throws IOException
    *         In case something goes wrong internally
    */
-  public static void skipFully (@NonNull final InputStream aIS, @Nonnegative final long nBytesToSkip) throws IOException
+  public static void skipFully (@NonNull @WillNotClose final InputStream aIS, @Nonnegative final long nBytesToSkip) throws IOException
   {
     ValueEnforcer.notNull (aIS, "InputStream");
     ValueEnforcer.isGE0 (nBytesToSkip, "BytesToSkip");
@@ -1439,7 +1440,7 @@ public class StreamHelper
    *         In case reading fails
    */
   @Nonnegative
-  public static int readFully (@NonNull final InputStream aIS, final byte @NonNull [] aBuffer) throws IOException
+  public static int readFully (@NonNull @WillNotClose final InputStream aIS, final byte @NonNull [] aBuffer) throws IOException
   {
     return readFully (aIS, aBuffer, 0, aBuffer.length);
   }
