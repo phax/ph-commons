@@ -25,6 +25,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -33,6 +34,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@Immutable
 public class TrustManagerTrustAll implements X509TrustManager
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (TrustManagerTrustAll.class);

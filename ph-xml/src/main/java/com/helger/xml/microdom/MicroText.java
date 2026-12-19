@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 
 /**
@@ -28,6 +29,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class MicroText extends AbstractMicroNode implements IMicroText
 {
   /** By default the text is not ignorable whitespaces */

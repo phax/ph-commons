@@ -18,6 +18,7 @@ package com.helger.security.password.hash;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.security.bcrypt.BCrypt;
 import com.helger.security.password.salt.IPasswordSalt;
@@ -29,6 +30,7 @@ import com.helger.security.password.salt.PasswordSaltBCrypt;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class PasswordHashCreatorBCrypt extends AbstractPasswordHashCreator
 {
   public static final String ALGORITHM = "BCrypt";

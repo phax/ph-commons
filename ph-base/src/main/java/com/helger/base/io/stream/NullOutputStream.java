@@ -19,11 +19,14 @@ package com.helger.base.io.stream;
 import java.io.IOException;
 import java.io.OutputStream;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * An {@link OutputStream} that discards all bytes to be written
  *
  * @author Philip Helger
  */
+@Immutable
 public class NullOutputStream extends OutputStream
 {
   /**

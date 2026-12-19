@@ -20,6 +20,7 @@ import java.util.concurrent.locks.Lock;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -29,6 +30,7 @@ import com.helger.base.enforce.ValueEnforcer;
  * @author Philip Helger
  * @since 9.0.0
  */
+@NotThreadSafe ("Must be closed by the thread that created it, as closing releases the lock")
 public class AutoLock implements AutoCloseable
 {
   private final Lock m_aLock;

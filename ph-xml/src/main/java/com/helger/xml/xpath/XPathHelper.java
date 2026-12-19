@@ -28,6 +28,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.classloader.ClassLoaderHelper;
 import com.helger.base.enforce.ValueEnforcer;
@@ -38,6 +39,7 @@ import com.helger.xml.EXMLParserFeature;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class XPathHelper
 {
   private static final XPathFactory XPATH_FACTORY;

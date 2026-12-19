@@ -302,7 +302,7 @@ public class XMLOffsetDate implements Temporal, TemporalAdjuster, Comparable <XM
    */
   @NonNull
   public static XMLOffsetDate of (final int year,
-                                  final Month month,
+                                  @NonNull final Month month,
                                   final int dayOfMonth,
                                   @Nullable final ZoneOffset offset)
   {

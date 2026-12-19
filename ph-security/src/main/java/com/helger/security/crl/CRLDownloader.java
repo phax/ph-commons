@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.timing.StopWatch;
@@ -36,6 +37,7 @@ import com.helger.url.protocol.EURLProtocol;
  * @author Philip Helger
  * @since 11.2.0
  */
+@ThreadSafe
 public class CRLDownloader
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (CRLDownloader.class);

@@ -18,6 +18,8 @@ package com.helger.base.codec;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * Special implementation of {@link ICodec} that does nothing. This is a separate class to be able
  * to identify it from non-identity codecs.
@@ -26,6 +28,7 @@ import org.jspecify.annotations.Nullable;
  * @param <DATATYPE>
  *        Codec data type
  */
+@Immutable
 public class IdentityCodec <DATATYPE> implements ICodec <DATATYPE>
 {
   /** {@inheritDoc} */

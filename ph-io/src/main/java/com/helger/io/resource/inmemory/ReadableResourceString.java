@@ -22,6 +22,7 @@ import java.nio.charset.StandardCharsets;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.string.StringHelper;
 import com.helger.io.resource.IReadableResource;
 
@@ -31,6 +32,7 @@ import com.helger.io.resource.IReadableResource;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class ReadableResourceString extends ReadableResourceByteArray
 {
   /**

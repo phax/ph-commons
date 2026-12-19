@@ -28,6 +28,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.enforce.ValueEnforcer;
@@ -44,6 +45,7 @@ import com.helger.text.locale.LocaleHelper;
  *
  * @author Philip Helger
  */
+@NotThreadSafe ("Hands out the mutable internal map")
 public abstract class AbstractReadOnlyMapBasedMultilingualText extends AbstractHasText implements
                                                                IMultilingualText,
                                                                Serializable

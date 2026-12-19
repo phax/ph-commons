@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.typeconvert.impl.TypeConverter;
 import com.helger.xml.microdom.IMicroElement;
@@ -32,6 +33,7 @@ import com.helger.xml.microdom.IMicroElement;
  * @param <T>
  *        Effective data type
  */
+@Immutable
 public final class StringBasedMicroTypeConverter <T> implements IMicroTypeConverter <T>
 {
   private final Class <T> m_aNativeClass;

@@ -16,6 +16,8 @@
  */
 package com.helger.security.password.hash;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * The old default implementation of {@link IPasswordHashCreator} that requires a salt and uses the
  * PBKDF2 algorithm with 1000 iterations and 48 bytes hash size. 1000 iterations is considered
@@ -28,6 +30,7 @@ package com.helger.security.password.hash;
  *             for verifying existing password hashes.
  */
 @Deprecated (since = "12.2.1", forRemoval = true)
+@Immutable
 public final class PasswordHashCreatorPBKDF2_SHA256_1000_48 extends AbstractPasswordHashCreatorPBKDF2
 {
   @Deprecated (since = "12.2.1", forRemoval = true)

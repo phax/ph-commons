@@ -28,6 +28,7 @@ import org.slf4j.LoggerFactory;
 import org.w3c.dom.ls.LSInput;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.CGlobal;
@@ -49,6 +50,7 @@ import com.helger.xml.XMLResourceSchemeHelper;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class SimpleLSResourceResolver extends AbstractLSResourceResolver implements IHasClassLoader
 {
   /**

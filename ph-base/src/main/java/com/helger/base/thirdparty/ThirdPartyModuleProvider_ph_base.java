@@ -18,6 +18,7 @@ package com.helger.base.thirdparty;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 
 /**
@@ -26,6 +27,7 @@ import com.helger.annotation.style.IsSPIImplementation;
  * @author Philip Helger
  */
 @IsSPIImplementation
+@Immutable
 public final class ThirdPartyModuleProvider_ph_base implements IThirdPartyModuleProviderSPI
 {
   public static final IThirdPartyModule JSPECIFY = ThirdPartyModule.builder ()

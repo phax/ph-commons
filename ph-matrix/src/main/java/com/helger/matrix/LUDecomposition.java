@@ -20,6 +20,7 @@ import java.util.Arrays;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.numeric.MathHelper;
 
@@ -36,6 +37,7 @@ import com.helger.base.numeric.MathHelper;
  * systems of simultaneous linear equations. This will fail if isNonsingular() returns false.
  * </p>
  */
+@Immutable
 public class LUDecomposition
 {
   /**

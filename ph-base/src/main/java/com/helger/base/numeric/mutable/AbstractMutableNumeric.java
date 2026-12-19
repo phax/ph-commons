@@ -16,6 +16,7 @@
  */
 package com.helger.base.numeric.mutable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 
 /**
@@ -25,6 +26,7 @@ import com.helger.annotation.style.OverrideOnDemand;
  * @param <IMPLTYPE>
  *        Real implementation type
  */
+@NotThreadSafe
 public abstract class AbstractMutableNumeric <IMPLTYPE extends AbstractMutableNumeric <IMPLTYPE>> extends Number
                                              implements
                                              IMutableNumeric <IMPLTYPE>

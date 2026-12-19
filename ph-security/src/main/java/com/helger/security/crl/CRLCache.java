@@ -39,6 +39,7 @@ import com.helger.cache.impl.ManualCache;
  * @author Philip Helger
  * @since 11.2.0
  */
+@ThreadSafe
 public class CRLCache
 {
   /**

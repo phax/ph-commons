@@ -24,6 +24,7 @@ import javax.xml.namespace.QName;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.CommonsHashSet;
@@ -35,6 +36,7 @@ import com.helger.collection.commons.ICommonsSet;
  *
  * @author Philip Helger
  */
+@Immutable
 public class XMLBracketModeDeterminatorHTML4 implements IXMLBracketModeDeterminator
 {
   private static final ICommonsSet <String> VOID_ELEMENTS = new CommonsHashSet <> ("AREA",

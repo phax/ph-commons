@@ -25,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 import org.xml.sax.SAXException;
 import org.xml.sax.XMLReader;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.exception.InitializationException;
 import com.helger.xml.XMLFactory;
@@ -34,6 +35,7 @@ import com.helger.xml.XMLFactory;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class SAXReaderFactory implements Supplier <XMLReader>
 {
   /**

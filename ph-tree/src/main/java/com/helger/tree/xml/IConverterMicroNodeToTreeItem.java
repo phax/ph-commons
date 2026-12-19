@@ -43,5 +43,6 @@ public interface IConverterMicroNodeToTreeItem <DATATYPE>
    *        The micro element to convert. May not be <code>null</code>.
    * @return The converted data value. May be <code>null</code>.
    */
+  @Nullable
   DATATYPE getAsDataValue (@NonNull IMicroElement eDataElement);
 }

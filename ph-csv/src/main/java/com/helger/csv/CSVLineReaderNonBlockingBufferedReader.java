@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingBufferedReader;
 
@@ -31,6 +32,7 @@ import com.helger.base.io.nonblocking.NonBlockingBufferedReader;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class CSVLineReaderNonBlockingBufferedReader implements ICSVLineReader
 {
   private final NonBlockingBufferedReader m_aReader;

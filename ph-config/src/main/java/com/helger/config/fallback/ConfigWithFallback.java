@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.config.Config;
@@ -38,6 +39,7 @@ import com.helger.typeconvert.impl.TypeConverter;
  * @author Philip Helger
  * @since 10.2.0
  */
+@NotThreadSafe
 public class ConfigWithFallback extends Config implements IConfigWithFallback
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ConfigWithFallback.class);

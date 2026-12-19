@@ -22,6 +22,7 @@ import java.time.LocalDateTime;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.datetime.helper.PDTFactory;
@@ -34,6 +35,7 @@ import com.helger.datetime.helper.PDTFactory;
  *        The data type of the object that can expire.
  * @since 11.2.0
  */
+@Immutable
 public class ExpiringObject <DATATYPE> implements IExpirable
 {
   private final DATATYPE m_aObj;

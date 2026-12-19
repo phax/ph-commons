@@ -19,6 +19,7 @@ package com.helger.security.authentication.result;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ISuccessIndicator;
 import com.helger.base.tostring.ToStringGenerator;
@@ -29,6 +30,7 @@ import com.helger.security.authentication.credentials.ICredentialValidationResul
  *
  * @author Philip Helger
  */
+@NotThreadSafe ("Hands out the mutable auth token")
 public class AuthIdentificationResult implements ISuccessIndicator
 {
   private final IAuthToken m_aAuthToken;

@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
@@ -47,6 +48,7 @@ import com.helger.config.value.IConfigurationValueProviderWithPriorityCallback;
  * @author Philip Helger
  */
 @ChangeNextMajorRelease ("Setters return IMPLTYPE via IGenericImplTrait, so that chaining works in subclasses")
+@NotThreadSafe
 public class Config implements IConfig
 {
   /**

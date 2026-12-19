@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -34,6 +35,7 @@ import com.helger.io.resource.IReadableResource;
  *
  * @author Philip Helger
  */
+@NotThreadSafe ("The path is modifiable without synchronisation")
 public abstract class AbstractMemoryReadableResource implements IMemoryReadableResource
 {
   private final String m_sResourceID;

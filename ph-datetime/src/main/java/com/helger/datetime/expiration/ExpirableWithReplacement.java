@@ -21,6 +21,7 @@ import java.time.LocalDateTime;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.state.EChange;
@@ -33,6 +34,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @param <DATATYPE>
  *        The type of the object use for defining a replacement.
  */
+@NotThreadSafe
 public class ExpirableWithReplacement <DATATYPE> implements IMutableExpirableWithReplacement <DATATYPE>
 {
   private LocalDateTime m_aExpirationDateTime;

@@ -18,6 +18,7 @@ package com.helger.tree.singleton;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.scope.singleton.AbstractRequestSingleton;
 import com.helger.tree.withid.unique.DefaultTreeWithGlobalUniqueID;
 
@@ -32,6 +33,7 @@ import com.helger.tree.withid.unique.DefaultTreeWithGlobalUniqueID;
  * @param <VALUETYPE>
  *        Tree value type
  */
+@NotThreadSafe ("Hands out the mutable, unsynchronised internal tree")
 public abstract class AbstractRequestSingletonTreeWithUniqueID <KEYTYPE, VALUETYPE> extends AbstractRequestSingleton
                                                                implements
                                                                ITreeWithUniqueIDProxy <KEYTYPE, VALUETYPE>

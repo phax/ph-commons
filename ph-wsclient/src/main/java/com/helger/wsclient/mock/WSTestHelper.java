@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.xml.microdom.IMicroDocument;
 import com.helger.xml.microdom.IMicroElement;
@@ -35,6 +36,7 @@ import jakarta.jws.WebService;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class WSTestHelper
 {
   public static final String SUN_JAXWS_XML = "sun-jaxws.xml";

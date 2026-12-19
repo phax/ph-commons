@@ -18,6 +18,7 @@ package com.helger.typeconvert.impl;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.typeconvert.ITypeConverterRule;
@@ -31,6 +32,7 @@ import com.helger.typeconvert.ITypeConverterRule;
  * @param <DST>
  *        destination type
  */
+@Immutable
 public abstract class AbstractTypeConverterRule <SRC, DST> implements ITypeConverterRule <SRC, DST>
 {
   private final ESubType m_eSubType;

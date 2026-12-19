@@ -25,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.CGlobal;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHex;
@@ -35,6 +36,7 @@ import com.helger.security.password.salt.IPasswordSalt;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractPasswordHashCreatorPBKDF2 extends AbstractPasswordHashCreator
 {
   protected final String m_sPBKDF2AlgorithmName;

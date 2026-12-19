@@ -16,6 +16,8 @@
  */
 package com.helger.base.numeric.mutable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Base implementation class for {@link IMutableInteger} transitively extending {@link Number}
  * class.
@@ -24,6 +26,7 @@ package com.helger.base.numeric.mutable;
  * @param <IMPLTYPE>
  *        Real implementation type
  */
+@NotThreadSafe
 public abstract class AbstractMutableInteger <IMPLTYPE extends AbstractMutableInteger <IMPLTYPE>> extends
                                              AbstractMutableNumeric <IMPLTYPE> implements
                                              IMutableInteger <IMPLTYPE>

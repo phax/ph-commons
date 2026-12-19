@@ -18,11 +18,14 @@ package com.helger.diagnostics.error;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * The default builder to build {@link SingleError} instances.
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class SingleErrorBuilder extends AbstractSingleErrorBuilder <SingleError, SingleErrorBuilder>
 {
   /**

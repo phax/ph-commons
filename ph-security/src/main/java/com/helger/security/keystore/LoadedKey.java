@@ -22,6 +22,8 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.state.ISuccessIndicator;
 import com.helger.base.tostring.ToStringGenerator;
@@ -35,6 +37,7 @@ import com.helger.text.util.TextHelper;
  * @param <T>
  *        The key store entry type loaded.
  */
+@Immutable
 public class LoadedKey <T extends KeyStore.Entry> implements ISuccessIndicator
 {
   private final T m_aKeyEntry;
@@ -57,7 +60,7 @@ public class LoadedKey <T extends KeyStore.Entry> implements ISuccessIndicator
   {
     m_aKeyEntry = aKeyEntry;
     m_eError = eError;
-    m_aErrorParams = aErrorParams;
+    m_aErrorParams = ArrayHelper.getCopy (aErrorParams);
   }
 
   /**
@@ -94,6 +97,7 @@ public class LoadedKey <T extends KeyStore.Entry> implements ISuccessIndicator
    *         <code>null</code> in case of success.
    */
   @Nullable
+  @ReturnsMutableCopy
   public String [] getErrorParams ()
   {
     return m_eError == null ? null : ArrayHelper.getCopy (m_aErrorParams);

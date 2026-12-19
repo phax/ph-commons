@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.codec.DecodeException;
 import com.helger.base.codec.IByteArrayStreamDecoder;
 
@@ -32,6 +33,7 @@ import com.helger.base.codec.IByteArrayStreamDecoder;
  *
  * @author Philip Helger
  */
+@Immutable
 public class ASCII85Codec implements IByteArrayStreamDecoder
 {
   private static final int BIT1 = 8;

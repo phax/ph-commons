@@ -513,6 +513,7 @@ public enum ECountry implements IHasDisplayText, IHasID <String>
   /**
    * @return The country as a {@link Locale} object. Never <code>null</code>.
    */
+  @NonNull
   public Locale getAsLocale ()
   {
     return m_aCountry;

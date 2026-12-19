@@ -29,6 +29,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
@@ -43,6 +44,7 @@ import com.helger.xml.microdom.MicroElement;
  *
  * @author Philip Helger
  */
+@ThreadSafe ("The static thread info flag is guarded by RW_LOCK")
 public class ThreadDescriptor implements IHasMicroNodeRepresentation
 {
   public static final boolean DEFAULT_ENABLE_THREAD_INFO = false;
@@ -126,6 +128,7 @@ public class ThreadDescriptor implements IHasMicroNodeRepresentation
   /**
    * @return The thread state at the time of creation. May be <code>null</code>.
    */
+  @Nullable
   public State getThreadState ()
   {
     return m_eState;

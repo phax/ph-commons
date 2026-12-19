@@ -31,6 +31,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillCloseWhenClosed;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.collection.iterator.ArrayIterator;
@@ -41,6 +42,7 @@ import com.helger.collection.iterator.ArrayIterator;
  * @author Glen Smith
  * @author Philip Helger
  */
+@NotThreadSafe
 public class CSVWriter implements Closeable, Flushable
 {
   /**

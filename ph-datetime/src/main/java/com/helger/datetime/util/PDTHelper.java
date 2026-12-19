@@ -115,7 +115,7 @@ public final class PDTHelper
    *        The day of week to check. May not be <code>null</code>.
    * @return <code>true</code> if the day is Saturday or Sunday.
    */
-  public static boolean isWeekendDay (final DayOfWeek nDayOfWeek)
+  public static boolean isWeekendDay (@NonNull final DayOfWeek nDayOfWeek)
   {
     return nDayOfWeek == DayOfWeek.SATURDAY || nDayOfWeek == DayOfWeek.SUNDAY;
   }
@@ -151,7 +151,7 @@ public final class PDTHelper
    *        The day of week to check. May not be <code>null</code>.
    * @return <code>true</code> if the day matches the configured start of week day.
    */
-  public static boolean isFirstDayOfWeek (final DayOfWeek nDayOfWeek)
+  public static boolean isFirstDayOfWeek (@NonNull final DayOfWeek nDayOfWeek)
   {
     return nDayOfWeek == CPDT.START_OF_WEEK_DAY;
   }
@@ -199,7 +199,7 @@ public final class PDTHelper
    *        The day of week to check. May not be <code>null</code>.
    * @return <code>true</code> if the day matches the configured end of week day.
    */
-  public static boolean isLastDayOfWeek (final DayOfWeek nDayOfWeek)
+  public static boolean isLastDayOfWeek (@NonNull final DayOfWeek nDayOfWeek)
   {
     return nDayOfWeek == CPDT.END_OF_WEEK_DAY;
   }

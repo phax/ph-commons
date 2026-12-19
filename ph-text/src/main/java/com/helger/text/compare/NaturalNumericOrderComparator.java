@@ -20,6 +20,7 @@ import java.util.Comparator;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -28,6 +29,7 @@ import com.helger.base.enforce.ValueEnforcer;
  * @author Philip Helger
  * @since 10.1.7
  */
+@Immutable
 public class NaturalNumericOrderComparator implements Comparator <String>
 {
   private final Comparator <? super String> m_aOtherComp;

@@ -30,6 +30,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.classloader.ClassLoaderHelper;
 import com.helger.base.clone.ICloneable;
@@ -50,6 +51,7 @@ import com.helger.io.resource.FileSystemResource;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class MultiConfigurationValueProvider implements
                                              IConfigurationValueProvider,
                                              ICloneable <MultiConfigurationValueProvider>

@@ -24,6 +24,7 @@ import javax.xml.namespace.QName;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ETriState;
 import com.helger.base.string.StringHelper;
@@ -54,6 +55,7 @@ import com.helger.xml.serialize.write.XMLWriterSettings;
  *
  * @author Philip
  */
+@NotThreadSafe
 public class MicroSerializer extends AbstractXMLSerializer <IMicroNode>
 {
   /**

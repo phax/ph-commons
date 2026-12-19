@@ -25,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.builder.IBuilder;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
@@ -39,6 +40,7 @@ import com.helger.url.param.URLParameter;
  * @author Philip Helger
  * @since 12.0.0
  */
+@NotThreadSafe
 public class URLBuilder implements IBuilder <ISimpleURL>
 {
   private final URLData m_aData;

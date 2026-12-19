@@ -20,11 +20,14 @@ import org.jspecify.annotations.Nullable;
 import org.w3c.dom.ls.LSInput;
 import org.w3c.dom.ls.LSResourceResolver;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * A {@link LSResourceResolver} implementation that does nothing.
  *
  * @author Philip Helger
  */
+@Immutable
 public class DoNothingLSResourceResolver implements LSResourceResolver
 {
   /**

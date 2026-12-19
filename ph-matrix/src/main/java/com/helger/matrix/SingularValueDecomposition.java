@@ -20,7 +20,9 @@ import java.util.Arrays;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.numeric.MathHelper;
 
 /**
@@ -38,6 +40,7 @@ import com.helger.base.numeric.MathHelper;
  * condition number and the effective numerical rank can be computed from this decomposition.
  * </P>
  */
+@NotThreadSafe ("Hands out the internal arrays")
 public class SingularValueDecomposition
 {
   private static final double EPSILON = Math.pow (2.0, -52.0);
@@ -513,10 +516,15 @@ public class SingularValueDecomposition
   /**
    * Return the left singular vectors
    *
+   * <p>
+   * <b>Warning:</b> for speed, the returned matrix shares its data with this decomposition and is
+   * not a copy. Changing the returned matrix also changes this decomposition.
+   * </p>
+   *
    * @return U
    */
   @NonNull
-  @ReturnsMutableCopy
+  @ReturnsMutableObject ("For speed")
   public Matrix getU ()
   {
     return new Matrix (m_aU, m_nRows, Math.min (m_nRows + 1, m_nCols));
@@ -525,10 +533,15 @@ public class SingularValueDecomposition
   /**
    * Return the right singular vectors
    *
+   * <p>
+   * <b>Warning:</b> for speed, the returned matrix shares its data with this decomposition and is
+   * not a copy. Changing the returned matrix also changes this decomposition.
+   * </p>
+   *
    * @return V
    */
   @NonNull
-  @ReturnsMutableCopy
+  @ReturnsMutableObject ("For speed")
   public Matrix getV ()
   {
     return new Matrix (m_aV, m_nCols, m_nCols);
@@ -537,8 +550,14 @@ public class SingularValueDecomposition
   /**
    * Return the one-dimensional array of singular values
    *
+   * <p>
+   * <b>Warning:</b> for speed, the internal array is returned and not a copy. Changing the returned
+   * array also changes this decomposition.
+   * </p>
+   *
    * @return diagonal of S.
    */
+  @ReturnsMutableObject ("For speed")
   public double @NonNull [] getSingularValues ()
   {
     return m_aData;

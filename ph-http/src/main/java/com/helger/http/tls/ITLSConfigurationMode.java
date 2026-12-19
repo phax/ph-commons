@@ -53,6 +53,7 @@ public interface ITLSConfigurationMode
    *         <code>null</code> if no TLS versions are defined.
    */
   @Nullable
+  @ReturnsMutableCopy
   default String [] getAllTLSVersionIDsAsArray ()
   {
     final ICommonsList <String> aList = getAllTLSVersionIDs ();
@@ -71,6 +72,7 @@ public interface ITLSConfigurationMode
    *         defined.
    */
   @Nullable
+  @ReturnsMutableCopy
   default String [] getAllCipherSuitesAsArray ()
   {
     final ICommonsList <String> aList = getAllCipherSuites ();

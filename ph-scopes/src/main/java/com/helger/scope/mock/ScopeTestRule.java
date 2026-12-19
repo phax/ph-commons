@@ -20,6 +20,7 @@ import java.io.File;
 
 import org.junit.rules.ExternalResource;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.OverrideOnDemand;
 
 /**
@@ -27,6 +28,7 @@ import com.helger.annotation.style.OverrideOnDemand;
  *
  * @author Philip Helger
  */
+@Immutable
 public class ScopeTestRule extends ExternalResource
 {
   public static final File STORAGE_PATH = ScopeAwareTestSetup.STORAGE_PATH;

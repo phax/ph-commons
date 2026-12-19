@@ -48,6 +48,7 @@ import com.helger.graph.IMutableDirectedGraphRelation;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class Dijkstra
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (Dijkstra.class);

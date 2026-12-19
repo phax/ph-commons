@@ -139,7 +139,7 @@ public class BasicTreeItemWithID <KEYTYPE, DATATYPE, ITEMTYPE extends ITreeItemW
    * @return <code>true</code> if the ID is valid, <code>false</code> otherwise.
    */
   @OverrideOnDemand
-  protected boolean isValidDataID (final KEYTYPE aDataID)
+  protected boolean isValidDataID (@Nullable final KEYTYPE aDataID)
   {
     return true;
   }
@@ -153,7 +153,7 @@ public class BasicTreeItemWithID <KEYTYPE, DATATYPE, ITEMTYPE extends ITreeItemW
    * @return <code>true</code> if the ID is valid, <code>false</code> otherwise.
    */
   @OverrideOnDemand
-  protected boolean isValidData (final DATATYPE aData)
+  protected boolean isValidData (@Nullable final DATATYPE aData)
   {
     return true;
   }

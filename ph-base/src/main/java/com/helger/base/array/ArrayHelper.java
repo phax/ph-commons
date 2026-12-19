@@ -75,7 +75,7 @@ public final class ArrayHelper
    * @return 0 if the passed array is <code>null</code> - it's length otherwise.
    */
   @Nonnegative
-  public static int getSize (final boolean... aArray)
+  public static int getSize (final boolean @Nullable ... aArray)
   {
     return aArray == null ? 0 : aArray.length;
   }
@@ -86,7 +86,7 @@ public final class ArrayHelper
    * @return 0 if the passed array is <code>null</code> - it's length otherwise.
    */
   @Nonnegative
-  public static int getSize (final byte... aArray)
+  public static int getSize (final byte @Nullable ... aArray)
   {
     return aArray == null ? 0 : aArray.length;
   }
@@ -97,7 +97,7 @@ public final class ArrayHelper
    * @return 0 if the passed array is <code>null</code> - it's length otherwise.
    */
   @Nonnegative
-  public static int getSize (final char... aArray)
+  public static int getSize (final char @Nullable ... aArray)
   {
     return aArray == null ? 0 : aArray.length;
   }
@@ -108,7 +108,7 @@ public final class ArrayHelper
    * @return 0 if the passed array is <code>null</code> - it's length otherwise.
    */
   @Nonnegative
-  public static int getSize (final double... aArray)
+  public static int getSize (final double @Nullable ... aArray)
   {
     return aArray == null ? 0 : aArray.length;
   }
@@ -119,7 +119,7 @@ public final class ArrayHelper
    * @return 0 if the passed array is <code>null</code> - it's length otherwise.
    */
   @Nonnegative
-  public static int getSize (final float... aArray)
+  public static int getSize (final float @Nullable ... aArray)
   {
     return aArray == null ? 0 : aArray.length;
   }
@@ -130,7 +130,7 @@ public final class ArrayHelper
    * @return 0 if the passed array is <code>null</code> - it's length otherwise.
    */
   @Nonnegative
-  public static int getSize (final int... aArray)
+  public static int getSize (final int @Nullable ... aArray)
   {
     return aArray == null ? 0 : aArray.length;
   }
@@ -141,7 +141,7 @@ public final class ArrayHelper
    * @return 0 if the passed array is <code>null</code> - it's length otherwise.
    */
   @Nonnegative
-  public static int getSize (final long... aArray)
+  public static int getSize (final long @Nullable ... aArray)
   {
     return aArray == null ? 0 : aArray.length;
   }
@@ -152,7 +152,7 @@ public final class ArrayHelper
    * @return 0 if the passed array is <code>null</code> - it's length otherwise.
    */
   @Nonnegative
-  public static int getSize (final short... aArray)
+  public static int getSize (final short @Nullable ... aArray)
   {
     return aArray == null ? 0 : aArray.length;
   }
@@ -176,7 +176,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>true</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isEmpty (final boolean... aArray)
+  public static boolean isEmpty (final boolean @Nullable ... aArray)
   {
     return getSize (aArray) == 0;
   }
@@ -186,7 +186,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>true</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isEmpty (final byte... aArray)
+  public static boolean isEmpty (final byte @Nullable ... aArray)
   {
     return getSize (aArray) == 0;
   }
@@ -196,7 +196,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>true</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isEmpty (final char... aArray)
+  public static boolean isEmpty (final char @Nullable ... aArray)
   {
     return getSize (aArray) == 0;
   }
@@ -206,7 +206,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>true</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isEmpty (final double... aArray)
+  public static boolean isEmpty (final double @Nullable ... aArray)
   {
     return getSize (aArray) == 0;
   }
@@ -216,7 +216,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>true</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isEmpty (final float... aArray)
+  public static boolean isEmpty (final float @Nullable ... aArray)
   {
     return getSize (aArray) == 0;
   }
@@ -226,7 +226,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>true</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isEmpty (final int... aArray)
+  public static boolean isEmpty (final int @Nullable ... aArray)
   {
     return getSize (aArray) == 0;
   }
@@ -236,7 +236,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>true</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isEmpty (final long... aArray)
+  public static boolean isEmpty (final long @Nullable ... aArray)
   {
     return getSize (aArray) == 0;
   }
@@ -246,7 +246,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>true</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isEmpty (final short... aArray)
+  public static boolean isEmpty (final short @Nullable ... aArray)
   {
     return getSize (aArray) == 0;
   }
@@ -269,7 +269,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>false</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isNotEmpty (final boolean... aArray)
+  public static boolean isNotEmpty (final boolean @Nullable ... aArray)
   {
     return getSize (aArray) > 0;
   }
@@ -279,7 +279,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>false</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isNotEmpty (final byte... aArray)
+  public static boolean isNotEmpty (final byte @Nullable ... aArray)
   {
     return getSize (aArray) > 0;
   }
@@ -289,7 +289,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>false</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isNotEmpty (final char... aArray)
+  public static boolean isNotEmpty (final char @Nullable ... aArray)
   {
     return getSize (aArray) > 0;
   }
@@ -299,7 +299,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>false</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isNotEmpty (final double... aArray)
+  public static boolean isNotEmpty (final double @Nullable ... aArray)
   {
     return getSize (aArray) > 0;
   }
@@ -309,7 +309,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>false</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isNotEmpty (final float... aArray)
+  public static boolean isNotEmpty (final float @Nullable ... aArray)
   {
     return getSize (aArray) > 0;
   }
@@ -319,7 +319,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>false</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isNotEmpty (final int... aArray)
+  public static boolean isNotEmpty (final int @Nullable ... aArray)
   {
     return getSize (aArray) > 0;
   }
@@ -329,7 +329,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>false</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isNotEmpty (final long... aArray)
+  public static boolean isNotEmpty (final long @Nullable ... aArray)
   {
     return getSize (aArray) > 0;
   }
@@ -339,7 +339,7 @@ public final class ArrayHelper
    *        The array to be queried if it is empty. May be <code>null</code>.
    * @return <code>false</code> if the passed array is <code>null</code> or empty.
    */
-  public static boolean isNotEmpty (final short... aArray)
+  public static boolean isNotEmpty (final short @Nullable ... aArray)
   {
     return getSize (aArray) > 0;
   }
@@ -3013,7 +3013,7 @@ public final class ArrayHelper
    */
   @NonNull
   @ReturnsMutableCopy
-  public static String [] getConcatenated (final String sHead, @Nullable final String... aTailArray)
+  public static String [] getConcatenated (@Nullable final String sHead, @Nullable final String... aTailArray)
   {
     if (isEmpty (aTailArray))
       return new String [] { sHead };
@@ -3036,7 +3036,7 @@ public final class ArrayHelper
    */
   @NonNull
   @ReturnsMutableCopy
-  public static String [] getConcatenated (@Nullable final String [] aHeadArray, final String sTail)
+  public static String [] getConcatenated (@Nullable final String [] aHeadArray, @Nullable final String sTail)
   {
     if (isEmpty (aHeadArray))
       return new String [] { sTail };

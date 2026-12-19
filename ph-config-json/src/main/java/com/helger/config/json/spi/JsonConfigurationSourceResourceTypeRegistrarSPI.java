@@ -20,6 +20,7 @@ import java.nio.charset.StandardCharsets;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.config.json.source.ConfigurationSourceJson;
@@ -32,6 +33,7 @@ import com.helger.config.source.resource.type.IConfigurationSourceResourceTypeRe
  * @author Philip Helger
  */
 @IsSPIImplementation
+@Immutable
 public class JsonConfigurationSourceResourceTypeRegistrarSPI implements IConfigurationSourceResourceTypeRegistrarSPI
 {
   /** {@inheritDoc} */

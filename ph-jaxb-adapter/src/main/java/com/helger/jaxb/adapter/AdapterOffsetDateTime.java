@@ -26,7 +26,10 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.UsedInGeneratedCode;
+import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.datetime.web.PDTWebDateHelper;
 
@@ -40,10 +43,13 @@ import jakarta.xml.bind.annotation.adapters.XmlAdapter;
  * @since 9.5.5
  */
 @UsedInGeneratedCode
+@ThreadSafe
 public class AdapterOffsetDateTime extends XmlAdapter <String, OffsetDateTime>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (AdapterOffsetDateTime.class);
 
+  private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
+  @GuardedBy ("RW_LOCK")
   private static Function <LocalDateTime, ZoneOffset> s_aZOSupplier = x -> ZoneOffset.UTC;
 
   /**
@@ -53,7 +59,7 @@ public class AdapterOffsetDateTime extends XmlAdapter <String, OffsetDateTime>
   @NonNull
   public static Function <LocalDateTime, ZoneOffset> getFallbackZoneOffsetSupplier ()
   {
-    return s_aZOSupplier;
+    return RW_LOCK.readLockedGet (() -> s_aZOSupplier);
   }
 
   /**
@@ -66,7 +72,7 @@ public class AdapterOffsetDateTime extends XmlAdapter <String, OffsetDateTime>
   public static void setFallbackZoneOffsetSupplier (@NonNull final Function <LocalDateTime, ZoneOffset> aZOSupplier)
   {
     ValueEnforcer.notNull (aZOSupplier, "ZoneOffsetSupplier");
-    s_aZOSupplier = aZOSupplier;
+    RW_LOCK.writeLocked (() -> s_aZOSupplier = aZOSupplier);
   }
 
   @Override

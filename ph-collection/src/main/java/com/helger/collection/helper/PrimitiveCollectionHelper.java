@@ -19,6 +19,7 @@ package com.helger.collection.helper;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.CommonsArrayList;
@@ -33,6 +34,7 @@ import com.helger.collection.stack.NonBlockingStack;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class PrimitiveCollectionHelper
 {
   @PresentForCodeCoverage

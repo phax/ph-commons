@@ -25,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.array.ArrayHelper;
 import com.helger.collection.CollectionHelper;
@@ -36,6 +37,7 @@ import com.helger.collection.CollectionHelper;
  * @param <ELEMENTTYPE>
  *        List element type
  */
+@NotThreadSafe ("Compound actions and iteration need client side locking")
 public class CommonsVector <ELEMENTTYPE> extends Vector <ELEMENTTYPE> implements ICommonsList <ELEMENTTYPE>
 {
   /**

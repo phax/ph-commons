@@ -18,12 +18,15 @@ package com.helger.base.id.factory;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * An {@link IStringIDFactory} implementation that uses a constant prefix and a long supplied from
  * {@link GlobalIDFactory#getNewLongID()} to create unique IDs.
  *
  * @author Philip Helger
  */
+@Immutable
 public class StringIDFromGlobalLongIDFactory extends StringIDFactory
 {
   /**

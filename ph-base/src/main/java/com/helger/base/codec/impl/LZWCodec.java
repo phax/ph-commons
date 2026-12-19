@@ -29,6 +29,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.codec.DecodeException;
@@ -47,6 +48,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@Immutable
 public class LZWCodec implements IByteArrayCodec
 {
   /**

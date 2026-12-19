@@ -31,6 +31,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.UsedViaReflection;
 import com.helger.base.concurrent.BasicThreadFactory;
 import com.helger.base.concurrent.ExecutorServiceHelper;
@@ -46,6 +47,7 @@ import com.helger.scope.singleton.AbstractGlobalSingleton;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class WALListener extends AbstractGlobalSingleton
 {
   /**

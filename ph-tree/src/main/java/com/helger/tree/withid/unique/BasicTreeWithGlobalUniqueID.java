@@ -187,6 +187,7 @@ public class BasicTreeWithGlobalUniqueID <KEYTYPE, DATATYPE, ITEMTYPE extends IT
    * {@inheritDoc}
    */
   @Nullable
+  @ReturnsMutableCopy
   public ICommonsList <? extends ITEMTYPE> getAllChildren (@Nullable final ITEMTYPE aItem)
   {
     return aItem == null ? getRootItem ().getAllChildren () : aItem.getAllChildren ();

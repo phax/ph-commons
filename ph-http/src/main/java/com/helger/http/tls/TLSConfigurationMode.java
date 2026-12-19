@@ -27,6 +27,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.exception.InitializationException;
@@ -45,6 +46,7 @@ import com.helger.collection.commons.ICommonsSet;
  * @author Philip Helger
  * @since 9.0.5
  */
+@Immutable
 public class TLSConfigurationMode implements ITLSConfigurationMode
 {
 

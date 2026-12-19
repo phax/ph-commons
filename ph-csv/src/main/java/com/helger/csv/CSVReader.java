@@ -29,6 +29,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillCloseWhenClosed;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingBufferedReader;
@@ -43,6 +44,7 @@ import com.helger.collection.commons.ICommonsList;
  * @author Glen Smith
  * @author Philip Helger
  */
+@NotThreadSafe
 public class CSVReader implements Closeable, ICommonsIterable <ICommonsList <String>>
 {
   private final Reader m_aReader;
@@ -375,6 +377,7 @@ public class CSVReader implements Closeable, ICommonsIterable <ICommonsList <Str
    *         if bad things happen during the read
    */
   @Nullable
+  @ReturnsMutableCopy
   public ICommonsList <String> readNext () throws IOException
   {
     ICommonsList <String> ret = null;

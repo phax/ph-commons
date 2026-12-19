@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ESuccess;
@@ -155,6 +156,7 @@ public final class AuthTokenRegistry
    * @return The list and never <code>null</code>.
    */
   @NonNull
+  @ReturnsMutableCopy
   public static ICommonsList <IAuthToken> getAllTokensOfSubject (@NonNull final IAuthSubject aSubject)
   {
     ValueEnforcer.notNull (aSubject, "Subject");

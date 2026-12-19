@@ -26,6 +26,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
@@ -40,6 +41,7 @@ import com.helger.base.string.StringEncoding;
  * @see java.io.CharArrayWriter
  * @since 8.6.4
  */
+@NotThreadSafe
 public class NonBlockingCharArrayWriter extends Writer implements IWriteToWriter
 {
   /**

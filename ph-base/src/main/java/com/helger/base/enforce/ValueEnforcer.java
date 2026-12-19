@@ -272,6 +272,7 @@ public final class ValueEnforcer
    * @throws NullPointerException
    *         if the passed value is <code>null</code>.
    */
+  @NonNull
   public static <T> T notNull (@NonNull final T aValue, @NonNull final String sName)
   {
     if (aValue == null && isEnabled ())
@@ -292,6 +293,7 @@ public final class ValueEnforcer
    * @throws NullPointerException
    *         if the passed value is <code>null</code>.
    */
+  @NonNull
   public static <T> T notNull (@NonNull final T aValue, @NonNull final Supplier <? extends String> aName)
   {
     if (aValue == null && isEnabled ())
@@ -344,6 +346,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
+  @NonNull
   public static <T extends CharSequence> T notEmpty (@NonNull final T aValue, @NonNull final String sName)
   {
     if ((aValue == null || aValue.length () == 0) && isEnabled ())
@@ -364,6 +367,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
+  @NonNull
   public static <T extends CharSequence> T notEmpty (@NonNull final T aValue,
                                                      @NonNull final Supplier <? extends String> aName)
   {
@@ -387,6 +391,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
+  @NonNull
   public static <T> T [] notEmpty (@NonNull final T [] aValue, @NonNull final String sName)
   {
     if ((aValue == null || aValue.length == 0) && isEnabled ())
@@ -407,6 +412,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
+  @NonNull
   public static <T> T [] notEmpty (@NonNull final T [] aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
@@ -427,7 +433,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static boolean [] notEmpty (final boolean @NonNull [] aValue, @NonNull final String sName)
+  public static boolean @NonNull [] notEmpty (final boolean @NonNull [] aValue, @NonNull final String sName)
   {
     if ((aValue == null || aValue.length == 0) && isEnabled ())
       return notEmpty (aValue, () -> sName);
@@ -445,7 +451,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static boolean [] notEmpty (final boolean @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
+  public static boolean @NonNull [] notEmpty (final boolean @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
     if (isEnabled ())
@@ -465,7 +471,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static byte [] notEmpty (final byte @NonNull [] aValue, @NonNull final String sName)
+  public static byte @NonNull [] notEmpty (final byte @NonNull [] aValue, @NonNull final String sName)
   {
     if ((aValue == null || aValue.length == 0) && isEnabled ())
       return notEmpty (aValue, () -> sName);
@@ -483,7 +489,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static byte [] notEmpty (final byte @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
+  public static byte @NonNull [] notEmpty (final byte @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
     if (isEnabled ())
@@ -503,7 +509,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static char [] notEmpty (final char @NonNull [] aValue, @NonNull final String sName)
+  public static char @NonNull [] notEmpty (final char @NonNull [] aValue, @NonNull final String sName)
   {
     if ((aValue == null || aValue.length == 0) && isEnabled ())
       return notEmpty (aValue, () -> sName);
@@ -521,7 +527,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static char [] notEmpty (final char @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
+  public static char @NonNull [] notEmpty (final char @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
     if (isEnabled ())
@@ -541,7 +547,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static double [] notEmpty (final double @NonNull [] aValue, @NonNull final String sName)
+  public static double @NonNull [] notEmpty (final double @NonNull [] aValue, @NonNull final String sName)
   {
     if ((aValue == null || aValue.length == 0) && isEnabled ())
       return notEmpty (aValue, () -> sName);
@@ -559,7 +565,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static double [] notEmpty (final double @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
+  public static double @NonNull [] notEmpty (final double @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
     if (isEnabled ())
@@ -579,7 +585,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static float [] notEmpty (final float @NonNull [] aValue, @NonNull final String sName)
+  public static float @NonNull [] notEmpty (final float @NonNull [] aValue, @NonNull final String sName)
   {
     if ((aValue == null || aValue.length == 0) && isEnabled ())
       return notEmpty (aValue, () -> sName);
@@ -597,7 +603,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static float [] notEmpty (final float @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
+  public static float @NonNull [] notEmpty (final float @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
     if (isEnabled ())
@@ -617,7 +623,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static int [] notEmpty (final int @NonNull [] aValue, @NonNull final String sName)
+  public static int @NonNull [] notEmpty (final int @NonNull [] aValue, @NonNull final String sName)
   {
     if ((aValue == null || aValue.length == 0) && isEnabled ())
       return notEmpty (aValue, () -> sName);
@@ -635,7 +641,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static int [] notEmpty (final int @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
+  public static int @NonNull [] notEmpty (final int @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
     if (isEnabled ())
@@ -655,7 +661,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static long [] notEmpty (final long @NonNull [] aValue, @NonNull final String sName)
+  public static long @NonNull [] notEmpty (final long @NonNull [] aValue, @NonNull final String sName)
   {
     if ((aValue == null || aValue.length == 0) && isEnabled ())
       return notEmpty (aValue, () -> sName);
@@ -673,7 +679,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static long [] notEmpty (final long @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
+  public static long @NonNull [] notEmpty (final long @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
     if (isEnabled ())
@@ -693,7 +699,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static short [] notEmpty (final short @NonNull [] aValue, @NonNull final String sName)
+  public static short @NonNull [] notEmpty (final short @NonNull [] aValue, @NonNull final String sName)
   {
     if ((aValue == null || aValue.length == 0) && isEnabled ())
       return notEmpty (aValue, () -> sName);
@@ -711,7 +717,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
-  public static short [] notEmpty (final short @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
+  public static short @NonNull [] notEmpty (final short @NonNull [] aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
     if (isEnabled ())
@@ -733,6 +739,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
+  @NonNull
   @CodingStyleguideUnaware
   public static <T extends Collection <?>> T notEmpty (@NonNull final T aValue, @NonNull final String sName)
   {
@@ -754,6 +761,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
+  @NonNull
   @CodingStyleguideUnaware
   public static <T extends Collection <?>> T notEmpty (@NonNull final T aValue,
                                                        @NonNull final Supplier <? extends String> aName)
@@ -778,6 +786,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
+  @NonNull
   @CodingStyleguideUnaware
   public static <T extends Iterable <?>> T notEmpty (@NonNull final T aValue, @NonNull final String sName)
   {
@@ -801,6 +810,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
+  @NonNull
   @CodingStyleguideUnaware
   public static <T extends Iterable <?>> T notEmpty (@NonNull final T aValue,
                                                      @NonNull final Supplier <? extends String> aName)
@@ -825,6 +835,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
+  @NonNull
   @CodingStyleguideUnaware
   public static <T extends Map <?, ?>> T notEmpty (@NonNull final T aValue, @NonNull final String sName)
   {
@@ -846,6 +857,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty
    */
+  @NonNull
   @CodingStyleguideUnaware
   public static <T extends Map <?, ?>> T notEmpty (@NonNull final T aValue,
                                                    @NonNull final Supplier <? extends String> aName)
@@ -1061,6 +1073,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is null or a <code>null</code> value is contained
    */
+  @NonNull
   public static <T> T [] notNullNoNullValue (@NonNull final T [] aValue, @NonNull final String sName)
   {
     notNull (aValue, sName);
@@ -1082,6 +1095,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is null or a <code>null</code> value is contained
    */
+  @NonNull
   public static <T> T [] notNullNoNullValue (@NonNull final T [] aValue,
                                              @NonNull final Supplier <? extends String> aName)
   {
@@ -1104,6 +1118,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is <code>null</code> or a <code>null</code> value is contained
    */
+  @NonNull
   public static <T extends Iterable <?>> T notNullNoNullValue (@NonNull final T aValue, @NonNull final String sName)
   {
     notNull (aValue, sName);
@@ -1125,6 +1140,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is <code>null</code> or a <code>null</code> value is contained
    */
+  @NonNull
   public static <T extends Iterable <?>> T notNullNoNullValue (@NonNull final T aValue,
                                                                @NonNull final Supplier <? extends String> aName)
   {
@@ -1147,6 +1163,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is <code>null</code> or a <code>null</code> value is contained
    */
+  @NonNull
   @CodingStyleguideUnaware
   public static <T extends Map <?, ?>> T notNullNoNullValue (@NonNull final T aValue, @NonNull final String sName)
   {
@@ -1169,6 +1186,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is <code>null</code> or a <code>null</code> value is contained
    */
+  @NonNull
   @CodingStyleguideUnaware
   public static <T extends Map <?, ?>> T notNullNoNullValue (@NonNull final T aValue,
                                                              @NonNull final Supplier <? extends String> aName)
@@ -1192,6 +1210,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty or a <code>null</code> value is contained
    */
+  @NonNull
   public static <T> T [] notEmptyNoNullValue (@NonNull final T [] aValue, @NonNull final String sName)
   {
     notEmpty (aValue, sName);
@@ -1213,6 +1232,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty or a <code>null</code> value is contained
    */
+  @NonNull
   public static <T> T [] notEmptyNoNullValue (@NonNull final T [] aValue,
                                               @NonNull final Supplier <? extends String> aName)
   {
@@ -1235,6 +1255,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty or a <code>null</code> value is contained
    */
+  @NonNull
   public static <T extends Iterable <?>> T notEmptyNoNullValue (@NonNull final T aValue, @NonNull final String sName)
   {
     notEmpty (aValue, sName);
@@ -1256,6 +1277,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty or a <code>null</code> value is contained
    */
+  @NonNull
   public static <T extends Iterable <?>> T notEmptyNoNullValue (@NonNull final T aValue,
                                                                 @NonNull final Supplier <? extends String> aName)
   {
@@ -1278,6 +1300,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty or a <code>null</code> value is contained
    */
+  @NonNull
   @CodingStyleguideUnaware
   public static <T extends Map <?, ?>> T notEmptyNoNullValue (@NonNull final T aValue, @NonNull final String sName)
   {
@@ -1300,6 +1323,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is empty or a <code>null</code> value is contained
    */
+  @NonNull
   @CodingStyleguideUnaware
   public static <T extends Map <?, ?>> T notEmptyNoNullValue (@NonNull final T aValue,
                                                               @NonNull final Supplier <? extends String> aName)
@@ -1326,6 +1350,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is equal to the unexpected value.
    */
+  @NonNull
   public static <T> T notNullNotEquals (@NonNull final T aValue,
                                         @NonNull final String sName,
                                         @NonNull final T aUnexpectedValue)
@@ -1352,6 +1377,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is equal to the unexpected value.
    */
+  @NonNull
   public static <T> T notNullNotEquals (@NonNull final T aValue,
                                         @NonNull final Supplier <? extends String> aName,
                                         @NonNull final T aUnexpectedValue)
@@ -1385,6 +1411,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is not equal to the expected value.
    */
+  @NonNull
   public static <T> T notNullAndEquals (@NonNull final T aValue,
                                         @NonNull final String sName,
                                         @NonNull final T aExpectedValue)
@@ -1411,6 +1438,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is not equal to the expected value.
    */
+  @NonNull
   public static <T> T notNullAndEquals (@NonNull final T aValue,
                                         @NonNull final Supplier <? extends String> aName,
                                         @NonNull final T aExpectedValue)
@@ -1443,6 +1471,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is not the same as the expected value.
    */
+  @Nullable
   public static <T> T isSame (@Nullable final T aValue, @NonNull final String sName, @Nullable final T aExpectedValue)
   {
     if (EqualsHelper.identityDifferent (aValue, aExpectedValue) && isEnabled ())
@@ -1467,6 +1496,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is not the same as the expected value.
    */
+  @Nullable
   public static <T> T isSame (@Nullable final T aValue,
                               @NonNull final Supplier <? extends String> aName,
                               @Nullable final T aExpectedValue)
@@ -1497,7 +1527,8 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is not equal to the expected value.
    */
-  public static <T> T isEqual (final T aValue, @Nullable final T aExpectedValue, @NonNull final String sName)
+  @Nullable
+  public static <T> T isEqual (@Nullable final T aValue, @Nullable final T aExpectedValue, @NonNull final String sName)
   {
     if (isEnabled () && !EqualsHelper.equals (aValue, aExpectedValue))
       return isEqual (aValue, aExpectedValue, () -> sName);
@@ -1520,7 +1551,8 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is not equal to the expected value.
    */
-  public static <T> T isEqual (final T aValue,
+  @Nullable
+  public static <T> T isEqual (@Nullable final T aValue,
                                @Nullable final T aExpectedValue,
                                @NonNull final Supplier <? extends String> aName)
   {
@@ -1876,6 +1908,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &lt; 0.
    */
+  @NonNull
   public static BigDecimal isGE0 (@NonNull final BigDecimal aValue, @NonNull final String sName)
   {
     if (isEnabled () && (aValue == null || aValue.compareTo (BigDecimal.ZERO) < 0))
@@ -1894,6 +1927,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &lt; 0.
    */
+  @NonNull
   public static BigDecimal isGE0 (@NonNull final BigDecimal aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
@@ -1917,6 +1951,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &lt; 0.
    */
+  @NonNull
   public static BigInteger isGE0 (@NonNull final BigInteger aValue, @NonNull final String sName)
   {
     if (isEnabled () && (aValue == null || aValue.compareTo (BigInteger.ZERO) < 0))
@@ -1935,6 +1970,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &lt; 0.
    */
+  @NonNull
   public static BigInteger isGE0 (@NonNull final BigInteger aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
@@ -2153,6 +2189,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &le; 0.
    */
+  @NonNull
   public static BigDecimal isGT0 (@NonNull final BigDecimal aValue, @NonNull final String sName)
   {
     if (isEnabled () && (aValue == null || aValue.compareTo (BigDecimal.ZERO) <= 0))
@@ -2171,6 +2208,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &le; 0.
    */
+  @NonNull
   public static BigDecimal isGT0 (@NonNull final BigDecimal aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
@@ -2194,6 +2232,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &le; 0.
    */
+  @NonNull
   public static BigInteger isGT0 (@NonNull final BigInteger aValue, @NonNull final String sName)
   {
     if (isEnabled () && (aValue == null || aValue.compareTo (BigInteger.ZERO) <= 0))
@@ -2212,6 +2251,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &le; 0.
    */
+  @NonNull
   public static BigInteger isGT0 (@NonNull final BigInteger aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
@@ -2352,6 +2392,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is 0.
    */
+  @NonNull
   public static BigDecimal isNE0 (@NonNull final BigDecimal aValue, @NonNull final String sName)
   {
     if (isEnabled () && (aValue == null || aValue.compareTo (BigDecimal.ZERO) == 0))
@@ -2370,6 +2411,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is 0.
    */
+  @NonNull
   public static BigDecimal isNE0 (@NonNull final BigDecimal aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
@@ -2393,6 +2435,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is 0.
    */
+  @NonNull
   public static BigInteger isNE0 (@NonNull final BigInteger aValue, @NonNull final String sName)
   {
     if (isEnabled () && (aValue == null || aValue.compareTo (BigInteger.ZERO) == 0))
@@ -2411,6 +2454,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is 0.
    */
+  @NonNull
   public static BigInteger isNE0 (@NonNull final BigInteger aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
@@ -2629,6 +2673,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &gt; 0.
    */
+  @NonNull
   public static BigDecimal isLE0 (@NonNull final BigDecimal aValue, @NonNull final String sName)
   {
     if (isEnabled () && (aValue == null || aValue.compareTo (BigDecimal.ZERO) > 0))
@@ -2647,6 +2692,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &gt; 0.
    */
+  @NonNull
   public static BigDecimal isLE0 (@NonNull final BigDecimal aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
@@ -2670,6 +2716,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &gt; 0.
    */
+  @NonNull
   public static BigInteger isLE0 (@NonNull final BigInteger aValue, @NonNull final String sName)
   {
     if (isEnabled () && (aValue == null || aValue.compareTo (BigInteger.ZERO) > 0))
@@ -2688,6 +2735,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &gt; 0.
    */
+  @NonNull
   public static BigInteger isLE0 (@NonNull final BigInteger aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
@@ -2906,6 +2954,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &ge; 0.
    */
+  @NonNull
   public static BigDecimal isLT0 (@NonNull final BigDecimal aValue, @NonNull final String sName)
   {
     if (isEnabled () && (aValue == null || aValue.compareTo (BigDecimal.ZERO) >= 0))
@@ -2924,6 +2973,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &ge; 0.
    */
+  @NonNull
   public static BigDecimal isLT0 (@NonNull final BigDecimal aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
@@ -2947,6 +2997,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &ge; 0.
    */
+  @NonNull
   public static BigInteger isLT0 (@NonNull final BigInteger aValue, @NonNull final String sName)
   {
     if (isEnabled () && (aValue == null || aValue.compareTo (BigInteger.ZERO) >= 0))
@@ -2965,6 +3016,7 @@ public final class ValueEnforcer
    * @throws IllegalArgumentException
    *         if the passed value is &ge; 0.
    */
+  @NonNull
   public static BigInteger isLT0 (@NonNull final BigInteger aValue, @NonNull final Supplier <? extends String> aName)
   {
     notNull (aValue, aName);
@@ -3266,6 +3318,7 @@ public final class ValueEnforcer
    *        Upper bound
    * @return The value
    */
+  @NonNull
   public static BigDecimal isBetweenInclusive (@NonNull final BigDecimal aValue,
                                                @NonNull final String sName,
                                                @NonNull final BigDecimal aLowerBoundInclusive,
@@ -3295,6 +3348,7 @@ public final class ValueEnforcer
    *        Upper bound
    * @return The value
    */
+  @NonNull
   public static BigDecimal isBetweenInclusive (@NonNull final BigDecimal aValue,
                                                @NonNull final Supplier <? extends String> aName,
                                                @NonNull final BigDecimal aLowerBoundInclusive,
@@ -3330,6 +3384,7 @@ public final class ValueEnforcer
    *        Upper bound
    * @return The value
    */
+  @NonNull
   public static BigInteger isBetweenInclusive (@NonNull final BigInteger aValue,
                                                @NonNull final String sName,
                                                @NonNull final BigInteger aLowerBoundInclusive,
@@ -3359,6 +3414,7 @@ public final class ValueEnforcer
    *        Upper bound
    * @return The value
    */
+  @NonNull
   public static BigInteger isBetweenInclusive (@NonNull final BigInteger aValue,
                                                @NonNull final Supplier <? extends String> aName,
                                                @NonNull final BigInteger aLowerBoundInclusive,
@@ -3669,6 +3725,7 @@ public final class ValueEnforcer
    *        Upper bound
    * @return The value
    */
+  @NonNull
   public static BigDecimal isBetweenExclusive (@NonNull final BigDecimal aValue,
                                                @NonNull final String sName,
                                                @NonNull final BigDecimal aLowerBoundExclusive,
@@ -3698,6 +3755,7 @@ public final class ValueEnforcer
    *        Upper bound
    * @return The value
    */
+  @NonNull
   public static BigDecimal isBetweenExclusive (@NonNull final BigDecimal aValue,
                                                @NonNull final Supplier <? extends String> aName,
                                                @NonNull final BigDecimal aLowerBoundExclusive,
@@ -3733,6 +3791,7 @@ public final class ValueEnforcer
    *        Upper bound
    * @return The value
    */
+  @NonNull
   public static BigInteger isBetweenExclusive (@NonNull final BigInteger aValue,
                                                @NonNull final String sName,
                                                @NonNull final BigInteger aLowerBoundExclusive,
@@ -3762,6 +3821,7 @@ public final class ValueEnforcer
    *        Upper bound
    * @return The value
    */
+  @NonNull
   public static BigInteger isBetweenExclusive (@NonNull final BigInteger aValue,
                                                @NonNull final Supplier <? extends String> aName,
                                                @NonNull final BigInteger aLowerBoundExclusive,

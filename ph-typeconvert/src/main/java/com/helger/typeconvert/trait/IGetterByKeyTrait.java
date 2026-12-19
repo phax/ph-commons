@@ -32,6 +32,7 @@ import java.time.LocalTime;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.reflection.GenericReflection;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.CommonsLinkedHashSet;
@@ -911,6 +912,7 @@ public interface IGetterByKeyTrait <KEYTYPE>
    * @return <code>null</code> if no such attribute value exists
    */
   @Nullable
+  @ReturnsMutableCopy
   default ICommonsList <String> getAsStringList (@Nullable final KEYTYPE aKey)
   {
     return getAsStringList (aKey, null);
@@ -926,6 +928,7 @@ public interface IGetterByKeyTrait <KEYTYPE>
    * @return <code>aDefault</code> if no such attribute value exists
    */
   @Nullable
+  @ReturnsMutableCopy
   default ICommonsList <String> getAsStringList (@Nullable final KEYTYPE aKey,
                                                  @Nullable final ICommonsList <String> aDefault)
   {
@@ -954,6 +957,7 @@ public interface IGetterByKeyTrait <KEYTYPE>
    * @return <code>null</code> if no such attribute value exists
    */
   @Nullable
+  @ReturnsMutableCopy
   default ICommonsOrderedSet <String> getAsStringSet (@Nullable final KEYTYPE aKey)
   {
     return getAsStringSet (aKey, null);
@@ -969,6 +973,7 @@ public interface IGetterByKeyTrait <KEYTYPE>
    * @return <code>aDefault</code> if no such attribute value exists
    */
   @Nullable
+  @ReturnsMutableCopy
   default ICommonsOrderedSet <String> getAsStringSet (@Nullable final KEYTYPE aKey,
                                                       @Nullable final ICommonsOrderedSet <String> aDefault)
   {

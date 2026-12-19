@@ -26,6 +26,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.array.ArrayHelper;
@@ -40,6 +41,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @author Philip Helger
  * @see java.io.ByteArrayOutputStream
  */
+@NotThreadSafe
 public class NonBlockingByteArrayOutputStream extends OutputStream implements IHasSize, IWriteToStream
 {
   /**

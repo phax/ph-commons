@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.annotation.style.IsSPIInterface;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -45,6 +46,7 @@ import com.helger.io.file.FileSystemIterator;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class SPITestHelper
 {
   /** Project relative path to test SPI directory */

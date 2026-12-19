@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.UsedInGeneratedCode;
 import com.helger.datetime.web.PDTWebDateHelper;
 
@@ -36,6 +37,7 @@ import jakarta.xml.bind.annotation.adapters.XmlAdapter;
  * @since 9.4.7
  */
 @UsedInGeneratedCode
+@Immutable
 public class AdapterLocalTime extends XmlAdapter <String, LocalTime>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (AdapterLocalTime.class);

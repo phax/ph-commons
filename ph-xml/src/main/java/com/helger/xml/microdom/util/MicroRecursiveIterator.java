@@ -20,6 +20,7 @@ import java.util.NoSuchElementException;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.CommonsArrayList;
@@ -33,6 +34,7 @@ import com.helger.xml.microdom.IMicroNode;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class MicroRecursiveIterator implements ICommonsIterableIterator <IMicroNode>
 {
   private final ICommonsList <IMicroNode> m_aOpen = new CommonsArrayList <> ();

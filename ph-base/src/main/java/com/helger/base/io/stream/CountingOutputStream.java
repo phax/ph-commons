@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillCloseWhenClosed;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 
 /**
@@ -30,6 +31,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class CountingOutputStream extends WrappedOutputStream
 {
   private long m_nBytesWritten = 0;

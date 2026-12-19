@@ -28,6 +28,7 @@ import org.xml.sax.EntityResolver;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
@@ -53,6 +54,7 @@ import com.helger.xml.ls.SimpleLSResourceResolver;
  * @author Philip Helger
  * @since 8.6.5
  */
+@NotThreadSafe
 public class DefaultEntityResolver implements EntityResolver
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (DefaultEntityResolver.class);

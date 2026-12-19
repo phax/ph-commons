@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.codec.RFC5234Helper;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
@@ -33,6 +34,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @author Philip Helger
  * @since 10.4.0
  */
+@Immutable
 public class CSPDirective implements ICSPDirective
 {
   private final String m_sName;

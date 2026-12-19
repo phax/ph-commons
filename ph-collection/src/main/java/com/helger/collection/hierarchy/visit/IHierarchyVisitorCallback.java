@@ -17,6 +17,7 @@
 package com.helger.collection.hierarchy.visit;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.base.callback.ICallback;
@@ -66,7 +67,7 @@ public interface IHierarchyVisitorCallback <DATATYPE> extends ICallback
    * @return A non-<code>null</code> status code that determines how to continue iteration.
    */
   @NonNull
-  EHierarchyVisitorReturn onItemBeforeChildren (DATATYPE aItem);
+  EHierarchyVisitorReturn onItemBeforeChildren (@Nullable DATATYPE aItem);
 
   /**
    * Called after eventual children of the current item were visited. This method is also to be
@@ -78,7 +79,7 @@ public interface IHierarchyVisitorCallback <DATATYPE> extends ICallback
    * @return A non-<code>null</code> status code that determines how to continue iteration.
    */
   @NonNull
-  EHierarchyVisitorReturn onItemAfterChildren (DATATYPE aItem);
+  EHierarchyVisitorReturn onItemAfterChildren (@Nullable DATATYPE aItem);
 
   /**
    * Called after the tree walking ended.

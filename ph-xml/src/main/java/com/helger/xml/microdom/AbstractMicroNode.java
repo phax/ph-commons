@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.callback.CallbackList;
@@ -43,6 +44,7 @@ import com.helger.collection.commons.ICommonsMap;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractMicroNode implements IMicroNode
 {
   /** The parent node of this node. */
@@ -154,7 +156,7 @@ public abstract class AbstractMicroNode implements IMicroNode
    */
   @OverrideOnDemand
   @NonNull
-  protected EChange onRemoveChild (final IMicroNode aChild)
+  protected EChange onRemoveChild (@NonNull final IMicroNode aChild)
   {
     throw new MicroException ("Cannot remove child from this node: " + getClass ().getName ());
   }

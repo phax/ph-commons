@@ -125,6 +125,7 @@ public final class Punycode
    *        Optional case flags for the encoding. May be <code>null</code>.
    * @return The encoded string. Never <code>null</code>.
    */
+  @NonNull
   public static String getEncoded (final char @NonNull [] aChars, final boolean @Nullable [] aCaseFlags)
   {
     final StringBuilder aSB = new StringBuilder ();

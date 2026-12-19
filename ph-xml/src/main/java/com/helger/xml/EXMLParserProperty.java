@@ -367,7 +367,7 @@ public enum EXMLParserProperty implements IHasName
    * @param aValue
    *        The value to use. May be <code>null</code> depending on the context.
    */
-  public void applyTo (@NonNull final XMLReader aParser, final Object aValue)
+  public void applyTo (@NonNull final XMLReader aParser, @Nullable final Object aValue)
   {
     ValueEnforcer.notNull (aParser, "Parser");
 
@@ -401,7 +401,7 @@ public enum EXMLParserProperty implements IHasName
    * @param aValue
    *        The value to use. May be <code>null</code> depending on the context.
    */
-  public void applyTo (@NonNull final DocumentBuilderFactory aDocumentBuilderFactory, final Object aValue)
+  public void applyTo (@NonNull final DocumentBuilderFactory aDocumentBuilderFactory, @Nullable final Object aValue)
   {
     ValueEnforcer.notNull (aDocumentBuilderFactory, "DocumentBuilderFactory");
 
@@ -429,7 +429,7 @@ public enum EXMLParserProperty implements IHasName
    *        The value to use. May be <code>null</code> depending on the context.
    * @since 9.0.1
    */
-  public void applyTo (@NonNull final SchemaFactory aSchemaFactory, final Object aValue)
+  public void applyTo (@NonNull final SchemaFactory aSchemaFactory, @Nullable final Object aValue)
   {
     ValueEnforcer.notNull (aSchemaFactory, "SchemaFactory");
 
@@ -465,7 +465,7 @@ public enum EXMLParserProperty implements IHasName
    *        The value to use. May be <code>null</code> depending on the context.
    * @since 9.0.1
    */
-  public void applyTo (@NonNull final Validator aValidator, final Object aValue)
+  public void applyTo (@NonNull final Validator aValidator, @Nullable final Object aValue)
   {
     ValueEnforcer.notNull (aValidator, "Validator");
 

@@ -21,12 +21,14 @@ import java.io.OutputStream;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 
 /**
  * A special {@link OutputStream} that does not close the stream.
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class NonClosingOutputStream extends WrappedOutputStream
 {
   /**

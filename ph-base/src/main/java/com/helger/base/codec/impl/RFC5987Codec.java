@@ -23,6 +23,7 @@ import java.util.Arrays;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.codec.IEncoder;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHex;
@@ -33,6 +34,7 @@ import com.helger.base.string.StringHex;
  *
  * @author Philip Helger
  */
+@Immutable
 public class RFC5987Codec implements IEncoder <String, String>
 {
   public static final char ESCAPE_CHAR = '%';

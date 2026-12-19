@@ -36,6 +36,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillCloseWhenClosed;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.charset.CharsetHelper;
 import com.helger.base.enforce.ValueEnforcer;
@@ -58,6 +59,7 @@ import com.helger.xml.namespace.MapBasedNamespaceContext;
  * @author Philip Helger
  * @since 9.0.0
  */
+@NotThreadSafe
 public class SafeXMLStreamWriter implements XMLStreamWriter, AutoCloseable, IHasConditionalLogger
 {
   private static final class ElementState

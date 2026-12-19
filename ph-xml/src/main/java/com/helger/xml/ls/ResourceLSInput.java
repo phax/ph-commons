@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.w3c.dom.ls.LSInput;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.base.charset.CharsetHelper;
 import com.helger.base.enforce.ValueEnforcer;
@@ -36,6 +37,7 @@ import com.helger.io.resource.IReadableResource;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class ResourceLSInput implements LSInput
 {
   private final IHasInputStream m_aISP;

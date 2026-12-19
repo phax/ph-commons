@@ -21,6 +21,7 @@ import java.nio.charset.Charset;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.io.iface.IHasInputStreamAndReader;
@@ -34,10 +35,11 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@Immutable
 public class StringInputStreamProvider implements IHasInputStreamAndReader, IHasReader
 {
-  private String m_sData;
-  private Charset m_aCharset;
+  private final String m_sData;
+  private final Charset m_aCharset;
 
   /**
    * Constructor using a char array.

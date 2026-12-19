@@ -26,6 +26,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ETriState;
@@ -92,6 +93,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @since 8.5.3
  */
+@ThreadSafe
 public class BasicThreadFactory implements ThreadFactory
 {
   /**
@@ -254,7 +256,7 @@ public class BasicThreadFactory implements ThreadFactory
    *
    * @return the {@code UncaughtExceptionHandler}
    */
-  public final Thread.UncaughtExceptionHandler getUncaughtExceptionHandler ()
+  public final Thread.@Nullable UncaughtExceptionHandler getUncaughtExceptionHandler ()
   {
     return m_aUncaughtExceptionHandler;
   }

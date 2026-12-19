@@ -31,6 +31,7 @@ import org.jspecify.annotations.NonNull;
 import com.helger.annotation.CheckReturnValue;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.clone.ICloneable;
 import com.helger.base.enforce.ValueEnforcer;
@@ -84,6 +85,7 @@ import com.helger.collection.commons.ICommonsList;
  * @author The MathWorks, Inc. and the National Institute of Standards and Technology.
  * @version 5 August 1998
  */
+@NotThreadSafe
 public class Matrix implements ICloneable <Matrix>
 {
   /**

@@ -20,6 +20,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.UsedInGeneratedCode;
 import com.helger.datetime.web.PDTWebDateHelper;
 import com.helger.datetime.xml.XMLOffsetDateTime;
@@ -34,6 +35,7 @@ import jakarta.xml.bind.annotation.adapters.XmlAdapter;
  * @since 10.1.0
  */
 @UsedInGeneratedCode
+@Immutable
 public class AdapterXMLOffsetDateTime extends XmlAdapter <String, XMLOffsetDateTime>
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (AdapterXMLOffsetDateTime.class);

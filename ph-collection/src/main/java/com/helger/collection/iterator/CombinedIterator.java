@@ -22,6 +22,7 @@ import java.util.NoSuchElementException;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.base.EmptyIterator;
 
@@ -32,6 +33,7 @@ import com.helger.collection.base.EmptyIterator;
  * @param <ELEMENTTYPE>
  *        The type to be enumerated
  */
+@NotThreadSafe
 public final class CombinedIterator <ELEMENTTYPE> implements Iterator <ELEMENTTYPE>
 {
   private final Iterator <? extends ELEMENTTYPE> m_aIter1;

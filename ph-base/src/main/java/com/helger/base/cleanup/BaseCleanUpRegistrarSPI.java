@@ -18,6 +18,7 @@ package com.helger.base.cleanup;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.base.lang.EnumHelper;
 import com.helger.base.system.SystemProperties;
@@ -29,6 +30,7 @@ import com.helger.base.thirdparty.ThirdPartyModuleRegistry;
  * @author Philip Helger
  */
 @IsSPIImplementation
+@Immutable
 public final class BaseCleanUpRegistrarSPI implements ICleanUpRegistrarSPI
 {
   /** {@inheritDoc} */

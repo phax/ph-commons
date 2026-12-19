@@ -23,6 +23,7 @@ import javax.xml.stream.XMLResolver;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.CGlobal;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
 
@@ -35,6 +36,7 @@ import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
  * @author Philip Helger
  * @since 12.5.0
  */
+@Immutable
 public class EmptyXMLResolver implements XMLResolver
 {
   /**

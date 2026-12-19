@@ -240,7 +240,8 @@ public abstract class AbstractMapBasedCache <KEYTYPE, VALUETYPE> extends Abstrac
    * @return Never <code>null</code>.
    */
   @NonNull
-  protected final CacheEntry <VALUETYPE> buildCacheEntry (final KEYTYPE aKey, final VALUETYPE aValue)
+  protected final CacheEntry <VALUETYPE> buildCacheEntry (@Nullable final KEYTYPE aKey,
+                                                          @Nullable final VALUETYPE aValue)
   {
     _checkNullValuePolicy (aKey, aValue);
     if (m_aTimeToLive == null)
@@ -261,8 +262,8 @@ public abstract class AbstractMapBasedCache <KEYTYPE, VALUETYPE> extends Abstrac
    * @return Never <code>null</code>.
    */
   @NonNull
-  protected final CacheEntry <VALUETYPE> buildCacheEntry (final KEYTYPE aKey,
-                                                          final VALUETYPE aValue,
+  protected final CacheEntry <VALUETYPE> buildCacheEntry (@Nullable final KEYTYPE aKey,
+                                                          @Nullable final VALUETYPE aValue,
                                                           @NonNull final Duration aTimeToLive)
   {
     _checkNullValuePolicy (aKey, aValue);
@@ -282,8 +283,8 @@ public abstract class AbstractMapBasedCache <KEYTYPE, VALUETYPE> extends Abstrac
    * @return Never <code>null</code>.
    */
   @NonNull
-  protected final CacheEntry <VALUETYPE> buildCacheEntry (final KEYTYPE aKey,
-                                                          final VALUETYPE aValue,
+  protected final CacheEntry <VALUETYPE> buildCacheEntry (@Nullable final KEYTYPE aKey,
+                                                          @Nullable final VALUETYPE aValue,
                                                           @NonNull final LocalDateTime aExpirationDT)
   {
     _checkNullValuePolicy (aKey, aValue);
@@ -394,7 +395,7 @@ public abstract class AbstractMapBasedCache <KEYTYPE, VALUETYPE> extends Abstrac
    *        The key to check. May be <code>null</code>.
    * @return <code>true</code> if the value is already in the cache, <code>false</code> if not.
    */
-  public final boolean isInCache (final KEYTYPE aKey)
+  public final boolean isInCache (@Nullable final KEYTYPE aKey)
   {
     // Determine the internal key - may resolve to null when aKey is null and the
     // subclass key provider tolerates that.

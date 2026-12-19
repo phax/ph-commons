@@ -21,11 +21,13 @@ import java.io.Reader;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.WillClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.io.stream.StreamHelper;
 
 /**
  * @author Apache Abdera
  */
+@NotThreadSafe
 public class CodepointIteratorReader extends CodepointIteratorCharArray
 {
   /**

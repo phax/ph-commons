@@ -21,6 +21,7 @@ import java.nio.charset.Charset;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.codec.IDecoder;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -30,6 +31,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@Immutable
 public class URLParameterDecoder implements IDecoder <String, String>
 {
   private final Charset m_aCharset;

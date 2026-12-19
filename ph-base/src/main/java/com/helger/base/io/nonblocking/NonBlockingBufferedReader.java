@@ -31,6 +31,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillCloseWhenClosed;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 
@@ -40,6 +41,7 @@ import com.helger.base.string.StringHelper;
  * @author Philip Helger
  * @see java.io.BufferedReader
  */
+@NotThreadSafe
 public class NonBlockingBufferedReader extends Reader
 {
   private static final int INVALIDATED = -2;

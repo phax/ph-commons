@@ -36,6 +36,7 @@ public interface IHasID <IDTYPE>
    *
    * @return The ID of this object. May not be <code>null</code>.
    */
+  @NonNull
   IDTYPE getID ();
 
   @NonNull

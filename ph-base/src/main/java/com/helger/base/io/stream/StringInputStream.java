@@ -21,6 +21,7 @@ import java.nio.charset.StandardCharsets;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
 
 /**
@@ -28,6 +29,7 @@ import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class StringInputStream extends NonBlockingByteArrayInputStream
 {
   /**

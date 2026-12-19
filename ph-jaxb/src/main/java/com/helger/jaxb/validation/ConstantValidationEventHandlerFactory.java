@@ -20,12 +20,15 @@ import org.jspecify.annotations.Nullable;
 
 import jakarta.xml.bind.ValidationEventHandler;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * Implementation of {@link IValidationEventHandlerFactory} using a constant
  * {@link jakarta.xml.bind.ValidationEventHandler} object.
  *
  * @author Philip Helger
  */
+@Immutable
 public class ConstantValidationEventHandlerFactory implements IValidationEventHandlerFactory
 {
   private final ValidationEventHandler m_aEventHandler;

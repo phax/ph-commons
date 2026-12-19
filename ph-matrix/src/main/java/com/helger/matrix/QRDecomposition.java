@@ -18,6 +18,7 @@ package com.helger.matrix;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.numeric.MathHelper;
 
@@ -33,6 +34,7 @@ import com.helger.base.numeric.MathHelper;
  * nonsquare systems of simultaneous linear equations. This will fail if isFullRank() returns false.
  * </P>
  */
+@Immutable
 public class QRDecomposition
 {
   /**

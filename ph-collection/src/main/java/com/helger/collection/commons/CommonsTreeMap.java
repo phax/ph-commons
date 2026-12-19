@@ -25,6 +25,7 @@ import java.util.function.Function;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 
 /**
@@ -36,6 +37,7 @@ import com.helger.annotation.style.ReturnsMutableCopy;
  * @param <VALUETYPE>
  *        Map value type
  */
+@NotThreadSafe
 public class CommonsTreeMap <KEYTYPE, VALUETYPE> extends TreeMap <KEYTYPE, VALUETYPE> implements
                             ICommonsNavigableMap <KEYTYPE, VALUETYPE>
 {

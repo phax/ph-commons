@@ -25,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.CollectionHelper;
 
@@ -37,6 +38,7 @@ import com.helger.collection.CollectionHelper;
  * @param <VALUETYPE>
  *        Map value type
  */
+@ThreadSafe
 public class CommonsConcurrentHashMap <KEYTYPE, VALUETYPE> extends ConcurrentHashMap <KEYTYPE, VALUETYPE> implements
                                       ICommonsMap <KEYTYPE, VALUETYPE>
 {

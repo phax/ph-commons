@@ -25,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.collection.base.EmptyIterator;
 import com.helger.collection.commons.ICommonsSortedSet;
@@ -36,6 +37,7 @@ import com.helger.collection.commons.ICommonsSortedSet;
  * @param <T>
  *        Content type
  */
+@Immutable
 public final class EmptySortedSet <T> extends AbstractSet <T> implements ICommonsSortedSet <T>
 {
   /**

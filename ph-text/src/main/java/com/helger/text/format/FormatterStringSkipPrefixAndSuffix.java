@@ -19,6 +19,7 @@ package com.helger.text.format;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.string.StringHelper;
@@ -29,6 +30,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@Immutable
 public class FormatterStringSkipPrefixAndSuffix extends AbstractFormatterString
 {
   private final String m_sPrefix;

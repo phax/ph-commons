@@ -23,6 +23,7 @@ import java.net.URL;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.io.resource.IReadableResource;
@@ -32,6 +33,7 @@ import com.helger.io.resource.IReadableResource;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractWrappedReadableResource implements IWrappedReadableResource
 {
   private final IReadableResource m_aBaseResource;

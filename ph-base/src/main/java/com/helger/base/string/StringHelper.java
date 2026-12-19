@@ -2122,6 +2122,7 @@ public class StringHelper
    * @return The passed collection and never <code>null</code>.
    */
   @NonNull
+  @ReturnsMutableCopy
   public static String [] getExplodedArray (final char cSep,
                                             @Nullable final String sElements,
                                             @CheckForSigned final int nMaxItems)
@@ -2187,6 +2188,7 @@ public class StringHelper
    * @return The passed collection and never <code>null</code>.
    */
   @NonNull
+  @ReturnsMutableCopy
   public static String [] getExplodedArray (final char cSep, @Nullable final String sElements)
   {
     return getExplodedArray (cSep, sElements, -1);

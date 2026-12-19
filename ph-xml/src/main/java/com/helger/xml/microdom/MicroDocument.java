@@ -19,6 +19,7 @@ package com.helger.xml.microdom;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ETriState;
 import com.helger.base.tostring.ToStringGenerator;
@@ -29,6 +30,7 @@ import com.helger.collection.commons.ICommonsList;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class MicroDocument extends AbstractMicroNodeWithChildren implements IMicroDocument
 {
   public static final ETriState DEFAULT_STANDALONE = ETriState.UNDEFINED;

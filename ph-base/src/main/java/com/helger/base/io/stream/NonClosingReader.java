@@ -21,6 +21,7 @@ import java.io.Reader;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 
 /**
  * A special {@link Reader} that does not close the stream. This is e.g. helpful for reading from
@@ -28,6 +29,7 @@ import com.helger.annotation.WillNotClose;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class NonClosingReader extends WrappedReader
 {
   /**

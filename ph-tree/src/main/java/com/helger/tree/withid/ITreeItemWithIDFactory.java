@@ -49,6 +49,7 @@ public interface ITreeItemWithIDFactory <KEYTYPE, DATATYPE, ITEMTYPE extends ITr
    *        The data ID of the new element
    * @return The created non-root entry. May not be <code>null</code>.
    */
+  @NonNull
   ITEMTYPE create (@NonNull ITEMTYPE aParent, @NonNull KEYTYPE aDataID);
 
   /**

@@ -21,6 +21,7 @@ import java.time.ZoneId;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -30,6 +31,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @author Philip Helger
  * @since 9.0.0
  */
+@Immutable
 public class WithZoneId
 {
   private final String m_sStr;

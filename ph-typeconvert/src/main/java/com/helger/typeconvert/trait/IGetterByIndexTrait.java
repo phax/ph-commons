@@ -33,6 +33,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.reflection.GenericReflection;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.CommonsLinkedHashSet;
@@ -910,6 +911,7 @@ public interface IGetterByIndexTrait
    * @return <code>null</code> if no such attribute value exists
    */
   @Nullable
+  @ReturnsMutableCopy
   default ICommonsList <String> getAsStringList (@Nonnegative final int nIndex)
   {
     return getAsStringList (nIndex, null);
@@ -925,6 +927,7 @@ public interface IGetterByIndexTrait
    * @return <code>aDefault</code> if no such attribute value exists
    */
   @Nullable
+  @ReturnsMutableCopy
   default ICommonsList <String> getAsStringList (@Nonnegative final int nIndex,
                                                  @Nullable final ICommonsList <String> aDefault)
   {
@@ -953,6 +956,7 @@ public interface IGetterByIndexTrait
    * @return <code>null</code> if no such attribute value exists
    */
   @Nullable
+  @ReturnsMutableCopy
   default ICommonsOrderedSet <String> getAsStringSet (@Nonnegative final int nIndex)
   {
     return getAsStringSet (nIndex, null);
@@ -968,6 +972,7 @@ public interface IGetterByIndexTrait
    * @return <code>aDefault</code> if no such attribute value exists
    */
   @Nullable
+  @ReturnsMutableCopy
   default ICommonsOrderedSet <String> getAsStringSet (@Nonnegative final int nIndex,
                                                       @Nullable final ICommonsOrderedSet <String> aDefault)
   {

@@ -21,6 +21,7 @@ import java.util.function.IntPredicate;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -29,6 +30,7 @@ import com.helger.base.enforce.ValueEnforcer;
  *
  * @author Apache Abdera
  */
+@NotThreadSafe
 public class DelegatingCodepointIterator implements ICodepointIterator
 {
   private final AbstractCodepointIterator m_aInternal;

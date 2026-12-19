@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 
 /**
@@ -44,6 +45,7 @@ import com.helger.annotation.style.ReturnsMutableCopy;
  * @see <a href="http://www.ietf.org/rfc/rfc1522.txt">MIME (Multipurpose Internet Mail Extensions)
  *      Part Two: Message Header Extensions for Non-ASCII Text</a>
  */
+@NotThreadSafe
 public class RFC1522QCodec extends AbstractRFC1522Codec
 {
   public static final boolean DEFAULT_ENCODE_BLANKS = false;

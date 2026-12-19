@@ -18,6 +18,7 @@ package com.helger.unittest.junit4;
 
 import org.junit.rules.ExternalResource;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.debug.GlobalDebug;
 
 /**
@@ -25,6 +26,7 @@ import com.helger.base.debug.GlobalDebug;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class DebugModeTestRule extends ExternalResource
 {
   /** When this rule is used, global debug is enabled. */

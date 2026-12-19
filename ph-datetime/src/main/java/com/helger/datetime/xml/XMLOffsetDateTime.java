@@ -106,6 +106,7 @@ public class XMLOffsetDateTime implements Temporal, TemporalAdjuster, Comparable
    * @see #isBefore
    * @see #isEqual
    */
+  @NonNull
   public static Comparator <XMLOffsetDateTime> timeLineOrder ()
   {
     return XMLOffsetDateTime::compareInstant;

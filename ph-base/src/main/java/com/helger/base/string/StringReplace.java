@@ -61,6 +61,7 @@ public final class StringReplace
    * @return The input string as is, if the input string is empty or if the string to be replaced is
    *         not contained.
    */
+  @Nullable
   public static String replaceAllSafe (@Nullable final String sInputString,
                                        @NonNull final String sSearchText,
                                        @Nullable final CharSequence aReplacementText)

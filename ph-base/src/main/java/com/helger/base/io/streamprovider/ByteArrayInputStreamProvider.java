@@ -19,6 +19,7 @@ package com.helger.base.io.streamprovider;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.array.bytes.ByteArrayWrapper;
 import com.helger.base.enforce.ValueEnforcer;
@@ -30,6 +31,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@NotThreadSafe ("Hands out the internal byte array")
 public class ByteArrayInputStreamProvider implements IHasByteArray
 {
   public static final boolean DEFAULT_COPY_NEEDED = false;

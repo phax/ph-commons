@@ -20,6 +20,7 @@ import java.util.EnumMap;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 
 /**
@@ -31,6 +32,7 @@ import com.helger.annotation.style.ReturnsMutableCopy;
  * @param <VALUETYPE>
  *        Map value type
  */
+@NotThreadSafe
 public class CommonsEnumMap <KEYTYPE extends Enum <KEYTYPE>, VALUETYPE> extends EnumMap <KEYTYPE, VALUETYPE> implements
                             ICommonsMap <KEYTYPE, VALUETYPE>
 {

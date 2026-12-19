@@ -21,6 +21,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.builder.IBuilder;
 import com.helger.base.enforce.ValueEnforcer;
@@ -36,6 +37,7 @@ import com.helger.cli.Option.EOptionMultiplicity;
  * Option option = Option.builder ("a").required (true).longOpt ("arg-name").build ();
  * </pre>
  */
+@NotThreadSafe
 public class OptionBuilder implements IBuilder <Option>
 {
   /** the name of the option */

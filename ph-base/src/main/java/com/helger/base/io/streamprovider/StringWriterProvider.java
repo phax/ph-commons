@@ -18,6 +18,7 @@ package com.helger.base.io.streamprovider;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.io.iface.IHasWriter;
 import com.helger.base.io.nonblocking.NonBlockingStringWriter;
@@ -28,6 +29,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@Immutable
 public class StringWriterProvider implements IHasWriter
 {
   /**

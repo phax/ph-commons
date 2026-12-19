@@ -24,6 +24,7 @@ import java.io.IOException;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.io.EAppend;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.statistics.api.IMutableStatisticsHandlerCounter;
@@ -36,6 +37,7 @@ import com.helger.statistics.impl.StatisticsManager;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class CountingFileOutputStream extends FileOutputStream
 {
   /** By default append is enabled */

@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xml.sax.InputSource;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.iface.IHasInputStream;
 import com.helger.base.tostring.ToStringGenerator;
@@ -36,6 +37,7 @@ import com.helger.io.resource.IReadableResource;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class ReadableResourceSAXInputSource extends InputSource
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (ReadableResourceSAXInputSource.class);

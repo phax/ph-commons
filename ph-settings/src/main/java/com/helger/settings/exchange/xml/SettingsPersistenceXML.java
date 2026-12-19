@@ -25,6 +25,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.WillClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
@@ -48,6 +49,7 @@ import com.helger.xml.serialize.write.XMLWriterSettings;
  * @param <T>
  *        Effective data type
  */
+@NotThreadSafe ("The XML writer settings are handed in and out without a copy")
 public class SettingsPersistenceXML <T extends ISettings> implements ISettingsPersistence
 {
   public static final boolean DEFAULT_MARSHAL_TYPES = true;

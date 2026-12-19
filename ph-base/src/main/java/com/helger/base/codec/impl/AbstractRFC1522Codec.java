@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.charset.CharsetHelper;
 import com.helger.base.codec.DecodeException;
@@ -45,6 +46,7 @@ import com.helger.base.string.StringHelper;
  * @see <a href="http://www.ietf.org/rfc/rfc1522.txt">MIME (Multipurpose Internet Mail Extensions)
  *      Part Two: Message Header Extensions for Non-ASCII Text</a>
  */
+@Immutable
 public abstract class AbstractRFC1522Codec implements ICodec <String>
 {
   /** Separator. */
@@ -59,7 +61,7 @@ public abstract class AbstractRFC1522Codec implements ICodec <String>
   /**
    * The default charset used for string decoding and encoding.
    */
-  private Charset m_aCharset;
+  private final Charset m_aCharset;
 
   /**
    * Constructor which allows for the selection of a default charset

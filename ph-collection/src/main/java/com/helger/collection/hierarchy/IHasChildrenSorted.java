@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsList;
 
 /**
@@ -38,6 +39,7 @@ public interface IHasChildrenSorted <CHILDTYPE> extends IHasChildren <CHILDTYPE>
    * @return A ordered list of child elements. May be <code>null</code> if no children are present.
    */
   @Nullable
+  @ReturnsMutableCopy
   ICommonsList <? extends CHILDTYPE> getAllChildren ();
 
   /**

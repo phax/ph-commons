@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.CGlobal;
 import com.helger.base.codec.DecodeException;
 import com.helger.base.codec.IByteArrayStreamDecoder;
@@ -35,6 +36,7 @@ import com.helger.base.string.StringHex;
  *
  * @author Philip Helger
  */
+@Immutable
 public class ASCIIHexCodec implements IByteArrayStreamDecoder
 {
   /**

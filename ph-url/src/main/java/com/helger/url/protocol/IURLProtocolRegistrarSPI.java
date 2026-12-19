@@ -19,6 +19,7 @@ package com.helger.url.protocol;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.style.IsSPIInterface;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsSet;
 
 /**
@@ -35,5 +36,6 @@ public interface IURLProtocolRegistrarSPI
    *         <code>null</code> but may not contain <code>null</code> elements!
    */
   @Nullable
+  @ReturnsMutableCopy
   ICommonsSet <? extends IURLProtocol> getAllProtocols ();
 }

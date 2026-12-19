@@ -21,7 +21,9 @@ import java.util.function.Function;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
@@ -35,6 +37,7 @@ import com.helger.collection.commons.ICommonsOrderedMap;
  * @param <KEYTYPE>
  *        The key type for the map.
  */
+@NotThreadSafe
 public abstract class AbstractQValueList <KEYTYPE>
 {
   // Maps something to quality
@@ -47,7 +50,7 @@ public abstract class AbstractQValueList <KEYTYPE>
   {}
 
   @NonNull
-  @ReturnsMutableCopy
+  @ReturnsMutableObject
   protected final ICommonsOrderedMap <KEYTYPE, QValue> qvalueMap ()
   {
     return m_aMap;

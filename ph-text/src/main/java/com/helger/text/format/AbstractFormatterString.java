@@ -21,6 +21,7 @@ import java.util.function.Function;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.typeconvert.impl.TypeConverter;
@@ -31,6 +32,7 @@ import com.helger.typeconvert.impl.TypeConverter;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractFormatterString implements Function <Object, String>
 {
   /**

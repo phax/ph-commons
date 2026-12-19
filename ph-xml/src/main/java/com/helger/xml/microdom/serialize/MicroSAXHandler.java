@@ -40,6 +40,7 @@ import org.xml.sax.ext.Locator2;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.location.SimpleLocation;
 import com.helger.base.string.StringHelper;
 import com.helger.diagnostics.error.level.EErrorLevel;
@@ -59,6 +60,7 @@ import com.helger.xml.sax.AbstractSAXErrorHandler;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class MicroSAXHandler implements EntityResolver2, DTDHandler, ContentHandler, ErrorHandler, LexicalHandler
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (MicroSAXHandler.class);

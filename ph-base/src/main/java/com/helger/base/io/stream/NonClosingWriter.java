@@ -21,12 +21,14 @@ import java.io.Writer;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 
 /**
  * A special {@link Writer} that does not close the stream.
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class NonClosingWriter extends WrappedWriter
 {
   /**

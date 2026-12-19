@@ -22,6 +22,7 @@ import java.time.ZoneOffset;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.CommonsArrayList;
@@ -34,6 +35,7 @@ import com.helger.collection.commons.ICommonsList;
  * @author Philip Helger
  * @since 8.6.5
  */
+@Immutable
 public class PDTZoneID
 {
   private static final ICommonsList <PDTZoneID> ZONES = new CommonsArrayList <> ();
@@ -139,9 +141,10 @@ public class PDTZoneID
    * @return An iterable of all default zone IDs. Never <code>null</code>.
    */
   @NonNull
+  @ReturnsMutableCopy
   public static ICommonsIterable <PDTZoneID> getDefaultZoneIDs ()
   {
-    return ZONES;
+    return ZONES.getClone ();
   }
 
   /**

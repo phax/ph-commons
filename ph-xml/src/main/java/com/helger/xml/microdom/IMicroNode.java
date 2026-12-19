@@ -60,6 +60,7 @@ public interface IMicroNode extends
    *         currently implemented for {@link IMicroText}, {@link IMicroComment} and
    *         {@link IMicroEntityReference}.
    */
+  @NonNull
   default String getNodeValue ()
   {
     return "";
@@ -71,6 +72,7 @@ public interface IMicroNode extends
    * @return May be <code>null</code> if the node has no children.
    */
   @Nullable
+  @ReturnsMutableCopy
   ICommonsList <IMicroNode> getAllChildren ();
 
   /**
@@ -111,6 +113,7 @@ public interface IMicroNode extends
    *         this node has no children.
    */
   @Nullable
+  @ReturnsMutableCopy
   default ICommonsList <IMicroNode> getAllChildrenRecursive ()
   {
     if (hasNoChildren ())

@@ -28,6 +28,7 @@ import java.time.temporal.TemporalQuery;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.datetime.rt.OffsetDate;
@@ -42,6 +43,7 @@ import com.helger.datetime.xml.XMLOffsetDateTime;
  *        Temporal type to use.
  * @since 8.6.5
  */
+@Immutable
 public class PDTMask <T extends Temporal>
 {
   private final String m_sPattern;

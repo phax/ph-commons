@@ -26,11 +26,13 @@ import java.nio.charset.Charset;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.WillClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayOutputStream;
 
 /**
  * @author Apache Abdera
  */
+@NotThreadSafe
 public class CodepointIteratorReadableByteChannel extends CodepointIteratorByteBuffer
 {
   @NonNull

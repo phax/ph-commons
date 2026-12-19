@@ -53,12 +53,14 @@ public interface ITreeItemWithID <KEYTYPE, DATATYPE, ITEMTYPE extends ITreeItemW
   /**
    * @return The data ID of this item. May be <code>null</code> depending on the validator.
    */
+  @Nullable
   KEYTYPE getID ();
 
   /**
    * @return The data ID of the parent item. May be <code>null</code> if no parent is present or
    *         depending on the validator.
    */
+  @Nullable
   KEYTYPE getParentID ();
 
   /**
@@ -113,6 +115,7 @@ public interface ITreeItemWithID <KEYTYPE, DATATYPE, ITEMTYPE extends ITreeItemW
    *        The data associated with this item.
    * @return the created tree item. May be null in certain implementations
    */
+  @Nullable
   ITEMTYPE createChildItem (@Nullable final KEYTYPE aDataID, @Nullable final DATATYPE aData);
 
   /**

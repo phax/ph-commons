@@ -36,6 +36,7 @@ package com.helger.xml.util.mime;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsLinkedHashSet;
 import com.helger.collection.commons.ICommonsOrderedSet;
@@ -55,6 +56,7 @@ import com.helger.xml.util.mime.MimeTypeInfo.MimeTypeWithSource;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class MimeTypeInfoMicroTypeConverter implements IMicroTypeConverter <MimeTypeInfo>
 {
   private static final String ELEMENT_MIMETYPE = "mime-type";

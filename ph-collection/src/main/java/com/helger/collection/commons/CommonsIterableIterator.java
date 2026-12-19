@@ -22,6 +22,7 @@ import java.util.Iterator;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.reflection.GenericReflection;
 import com.helger.base.tostring.ToStringGenerator;
@@ -34,6 +35,7 @@ import com.helger.collection.base.EmptyIterator;
  * @param <ELEMENTTYPE>
  *        The type of elements to iterate.
  */
+@NotThreadSafe
 public class CommonsIterableIterator <ELEMENTTYPE> implements ICommonsIterableIterator <ELEMENTTYPE>
 {
   private static final CommonsIterableIterator <Object> EMPTY_ITERATOR = new CommonsIterableIterator <> (new EmptyIterator <> ());

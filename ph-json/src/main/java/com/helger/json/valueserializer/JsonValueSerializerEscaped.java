@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.json.convert.JsonEscapeHelper;
@@ -32,6 +33,7 @@ import com.helger.json.convert.JsonEscapeHelper;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class JsonValueSerializerEscaped implements IJsonValueSerializer
 {
   private static final JsonValueSerializerEscaped INSTANCE = new JsonValueSerializerEscaped ();

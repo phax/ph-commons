@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.xml.sax.SAXException;
 import org.xml.sax.SAXParseException;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.location.SimpleLocation;
 import com.helger.base.tostring.ToStringGenerator;
@@ -33,6 +34,7 @@ import com.helger.diagnostics.error.level.IErrorLevel;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractSAXErrorHandler implements ISAXErrorHandler
 {
   /**

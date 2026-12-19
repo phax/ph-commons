@@ -19,11 +19,13 @@ package com.helger.text.codepoint;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
  * @author Apache Abdera
  */
+@NotThreadSafe
 public class CodepointIteratorCharSequence extends AbstractCodepointIterator
 {
   private final CharSequence m_aBuffer;

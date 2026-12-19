@@ -20,6 +20,7 @@ import java.util.Arrays;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.equals.EqualsHelper;
@@ -38,6 +39,7 @@ import com.helger.base.numeric.MathHelper;
  * equals V.times(D). The matrix V may be badly conditioned, or even singular, so the validity of
  * the equation A = V*D*inverse(V) depends upon V.cond().
  **/
+@NotThreadSafe ("Hands out the internal arrays")
 public class EigenvalueDecomposition
 {
   private static final double EPSILON = Math.pow (2.0, -52.0);
@@ -1088,10 +1090,15 @@ public class EigenvalueDecomposition
   /**
    * Return the eigenvector matrix
    *
+   * <p>
+   * <b>Warning:</b> for speed, the returned matrix shares its data with this decomposition and is
+   * not a copy. Changing the returned matrix also changes this decomposition.
+   * </p>
+   *
    * @return V
    */
   @NonNull
-  @ReturnsMutableCopy
+  @ReturnsMutableObject ("For speed")
   public Matrix getV ()
   {
     return new Matrix (m_aEigenVector, m_nDim, m_nDim);
@@ -1100,9 +1107,14 @@ public class EigenvalueDecomposition
   /**
    * Return the real parts of the eigenvalues
    *
+   * <p>
+   * <b>Warning:</b> for speed, the internal array is returned and not a copy. Changing the returned
+   * array also changes this decomposition.
+   * </p>
+   *
    * @return real(diag(D))
    */
-  @ReturnsMutableObject ("took code as is")
+  @ReturnsMutableObject ("For speed")
   public double @NonNull [] directGetRealEigenvalues ()
   {
     return m_aEVd;
@@ -1111,9 +1123,14 @@ public class EigenvalueDecomposition
   /**
    * Return the imaginary parts of the eigenvalues
    *
+   * <p>
+   * <b>Warning:</b> for speed, the internal array is returned and not a copy. Changing the returned
+   * array also changes this decomposition.
+   * </p>
+   *
    * @return imag(diag(D))
    */
-  @ReturnsMutableObject ("took code as is")
+  @ReturnsMutableObject ("For speed")
   public double @NonNull [] directGetImagEigenvalues ()
   {
     return m_aEVe;

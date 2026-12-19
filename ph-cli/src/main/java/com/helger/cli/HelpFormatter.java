@@ -28,6 +28,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.compare.IComparator;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingBufferedReader;
@@ -78,6 +79,7 @@ import com.helger.collection.commons.ICommonsSet;
  * Please report issues at http://example.com/issues
  * </pre>
  */
+@NotThreadSafe
 public class HelpFormatter
 {
   /** default number of characters per line */
@@ -618,8 +620,8 @@ public class HelpFormatter
    */
   public void printUsage (@NonNull final PrintWriter aPW,
                           final int nWidth,
-                          final String sAppName,
-                          final Options aOptions)
+                          @NonNull final String sAppName,
+                          @NonNull final Options aOptions)
   {
     // initialise the string buffer
     final StringBuilder aSB = new StringBuilder (getSyntaxPrefix ()).append (sAppName).append (' ');
@@ -743,7 +745,7 @@ public class HelpFormatter
    * @param sCmdLineSyntax
    *        The usage statement.
    */
-  public void printUsage (@NonNull final PrintWriter aPW, final int nWidth, final String sCmdLineSyntax)
+  public void printUsage (@NonNull final PrintWriter aPW, final int nWidth, @NonNull final String sCmdLineSyntax)
   {
     final int nArgPos = sCmdLineSyntax.indexOf (' ') + 1;
 
@@ -830,6 +832,7 @@ public class HelpFormatter
    *        the number of characters of padding to be prefixed to each description line
    * @return the StringBuilder with the rendered Options contents.
    */
+  @NonNull
   protected StringBuilder renderOptions (@NonNull final StringBuilder ret,
                                          final int nWidth,
                                          @NonNull final Options aOptions,
@@ -923,10 +926,11 @@ public class HelpFormatter
    *        The text to be rendered.
    * @return the StringBuilder with the rendered Options contents.
    */
-  protected StringBuilder renderWrappedText (final StringBuilder aSB,
+  @NonNull
+  protected StringBuilder renderWrappedText (@NonNull final StringBuilder aSB,
                                              final int nWidth,
                                              final int nNextLineTabStop,
-                                             final String sText)
+                                             @NonNull final String sText)
   {
     String text = sText;
     int pos = findWrapPos (text, nWidth, 0);
@@ -1025,7 +1029,7 @@ public class HelpFormatter
    *         the text
    */
   @CheckForSigned
-  protected static int findWrapPos (final String sText, final int nWidth, final int nStartPos)
+  protected static int findWrapPos (@NonNull final String sText, final int nWidth, final int nStartPos)
   {
     // the line ends before the max wrap pos or a new line char found
     int pos = sText.indexOf ('\n', nStartPos);

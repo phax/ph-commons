@@ -23,6 +23,7 @@ import java.util.zip.GZIPOutputStream;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.io.EAppend;
 import com.helger.io.resource.IWritableResource;
 
@@ -31,6 +32,7 @@ import com.helger.io.resource.IWritableResource;
  *
  * @author Philip Helger
  */
+@Immutable
 public class GZIPWritableResource extends AbstractWrappedWritableResource
 {
   /**

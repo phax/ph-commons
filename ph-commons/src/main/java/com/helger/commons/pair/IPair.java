@@ -16,6 +16,8 @@
  */
 package com.helger.commons.pair;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Represents a basic read-only pair.
  *
@@ -30,6 +32,7 @@ public interface IPair <DATA1TYPE, DATA2TYPE>
   /**
    * @return The first element. May be <code>null</code> depending on the implementation.
    */
+  @Nullable
   DATA1TYPE getFirst ();
 
   /**
@@ -43,6 +46,7 @@ public interface IPair <DATA1TYPE, DATA2TYPE>
   /**
    * @return The second element. May be <code>null</code> depending on the implementation.
    */
+  @Nullable
   DATA2TYPE getSecond ();
 
   /**

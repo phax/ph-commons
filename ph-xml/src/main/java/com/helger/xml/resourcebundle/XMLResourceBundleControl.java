@@ -25,6 +25,7 @@ import java.util.ResourceBundle;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.classloader.ClassLoaderHelper;
@@ -39,6 +40,7 @@ import com.helger.io.resource.URLResource;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class XMLResourceBundleControl extends ResourceBundle.Control
 {
   private static final String FORMAT_XML = "xml";

@@ -22,6 +22,7 @@ import java.util.Iterator;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.CommonsArrayList;
@@ -33,6 +34,7 @@ import com.helger.collection.commons.ICommonsList;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class Options implements ICommonsIterable <IOptionBase>
 {
   private final ICommonsList <IOptionBase> m_aOptions = new CommonsArrayList <> ();
@@ -51,7 +53,7 @@ public class Options implements ICommonsIterable <IOptionBase>
    * @return The matching {@link Option}, or <code>null</code> if no match was found.
    */
   @Nullable
-  public Option _getFromName (final String s)
+  public Option _getFromName (@Nullable final String s)
   {
     for (final IOptionBase aOB : m_aOptions)
     {

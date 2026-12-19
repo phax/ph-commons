@@ -243,6 +243,7 @@ public interface ICommonsCollection <ELEMENTTYPE> extends Collection <ELEMENTTYP
    * @return A non-<code>null</code> list of element. Never <code>null</code>.
    */
   @NonNull
+  @ReturnsMutableCopy
   default ICommonsList <ELEMENTTYPE> getSorted (@NonNull final Comparator <? super ELEMENTTYPE> aComparator)
   {
     return new CommonsArrayList <> (this).getSortedInline (aComparator);

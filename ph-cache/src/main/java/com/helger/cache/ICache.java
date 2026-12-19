@@ -51,7 +51,7 @@ public interface ICache <KEYTYPE, VALUETYPE> extends IHasName, IHasSize
    * @return <code>true</code> if the value is already in the cache, <code>false</code> if not.
    * @since 12.3.0 in this interface
    */
-  boolean isInCache (KEYTYPE aKey);
+  boolean isInCache (@Nullable KEYTYPE aKey);
 
   /**
    * Get the cached value associated with the passed key. If the value is not in the cache, it might

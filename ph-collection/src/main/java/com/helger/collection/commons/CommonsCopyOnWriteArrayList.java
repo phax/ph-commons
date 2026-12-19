@@ -25,6 +25,7 @@ import java.util.function.Predicate;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 
 /**
@@ -34,6 +35,7 @@ import com.helger.annotation.style.ReturnsMutableCopy;
  * @param <ELEMENTTYPE>
  *        List element type
  */
+@ThreadSafe
 public class CommonsCopyOnWriteArrayList <ELEMENTTYPE> extends CopyOnWriteArrayList <ELEMENTTYPE> implements
                                          ICommonsList <ELEMENTTYPE>
 {

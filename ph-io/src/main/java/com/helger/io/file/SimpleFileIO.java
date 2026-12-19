@@ -33,6 +33,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.io.nonblocking.NonBlockingBufferedReader;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.base.state.ESuccess;
@@ -116,6 +117,7 @@ public final class SimpleFileIO
    *         if an I/O error occurs reading from the file or a malformed or unmappable byte sequence
    *         is read
    */
+  @NonNull
   public static List <String> readAllLines (@NonNull final Path aPath,
                                             @NonNull final Charset aCharset) throws IOException
   {
@@ -160,6 +162,7 @@ public final class SimpleFileIO
    * @return <code>null</code> if the file does not exist, the content otherwise.
    */
   @Nullable
+  @ReturnsMutableCopy
   public static ICommonsList <String> getAllFileLines (@Nullable final File aFile, @NonNull final Charset aCharset)
   {
     return aFile == null ? null : StreamHelperExt.readStreamLines (FileHelper.getInputStream (aFile), aCharset);

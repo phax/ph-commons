@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.CommonsArrayList;
@@ -34,6 +35,7 @@ import com.helger.collection.commons.ICommonsList;
  * @author Philip Helger
  * @since 10.1.7
  */
+@NotThreadSafe
 public class RecursiveNodeIterator implements ICommonsIterableIterator <Node>
 {
   private final ICommonsList <Node> m_aOpen = new CommonsArrayList <> ();

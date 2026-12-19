@@ -21,11 +21,13 @@ import java.util.function.IntPredicate;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
  * @author Apache Abdera
  */
+@NotThreadSafe
 public class CodepointIteratorRestricted extends DelegatingCodepointIterator
 {
   private final IntPredicate m_aFilter;

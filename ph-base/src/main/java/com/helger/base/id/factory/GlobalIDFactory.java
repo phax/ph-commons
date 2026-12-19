@@ -24,6 +24,7 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
@@ -400,7 +401,8 @@ public final class GlobalIDFactory
    *        The number of IDs to retrieve. Must be &gt; 0.
    * @return An array of new int IDs
    */
-  public static int [] getBulkNewIntIDs (@Nonnegative (zeroAllowed = false) final int nCount)
+  @ReturnsMutableCopy
+  public static int @NonNull [] getBulkNewIntIDs (@Nonnegative (zeroAllowed = false) final int nCount)
   {
     ValueEnforcer.isGT0 (nCount, "Count");
 
@@ -421,7 +423,8 @@ public final class GlobalIDFactory
    *        The number of IDs to retrieve. Must be &gt; 0.
    * @return An array of new persistent int IDs
    */
-  public static int [] getBulkNewPersistentIntIDs (@Nonnegative (zeroAllowed = false) final int nCount)
+  @ReturnsMutableCopy
+  public static int @NonNull [] getBulkNewPersistentIntIDs (@Nonnegative (zeroAllowed = false) final int nCount)
   {
     ValueEnforcer.isGT0 (nCount, "Count");
 
@@ -442,7 +445,8 @@ public final class GlobalIDFactory
    *        The number of IDs to retrieve. Must be &gt; 0.
    * @return An array of new long IDs
    */
-  public static long [] getBulkNewLongIDs (@Nonnegative (zeroAllowed = false) final int nCount)
+  @ReturnsMutableCopy
+  public static long @NonNull [] getBulkNewLongIDs (@Nonnegative (zeroAllowed = false) final int nCount)
   {
     ValueEnforcer.isGT0 (nCount, "Count");
 
@@ -463,7 +467,8 @@ public final class GlobalIDFactory
    *        The number of IDs to retrieve. Must be &gt; 0.
    * @return An array of new persistent long IDs
    */
-  public static long [] getBulkNewPersistentLongIDs (@Nonnegative (zeroAllowed = false) final int nCount)
+  @ReturnsMutableCopy
+  public static long @NonNull [] getBulkNewPersistentLongIDs (@Nonnegative (zeroAllowed = false) final int nCount)
   {
     ValueEnforcer.isGT0 (nCount, "Count");
 
@@ -485,6 +490,7 @@ public final class GlobalIDFactory
    * @return An array of new String IDs
    */
   @NonNull
+  @ReturnsMutableCopy
   public static String [] getBulkNewStringIDs (@Nonnegative (zeroAllowed = false) final int nCount)
   {
     ValueEnforcer.isGT0 (nCount, "Count");
@@ -514,6 +520,7 @@ public final class GlobalIDFactory
    * @return An array of new persistent String IDs
    */
   @NonNull
+  @ReturnsMutableCopy
   public static String [] getBulkNewPersistentStringIDs (@Nonnegative (zeroAllowed = false) final int nCount)
   {
     ValueEnforcer.isGT0 (nCount, "Count");

@@ -23,7 +23,10 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableObject;
+import com.helger.base.concurrent.SimpleLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -33,6 +36,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @author Philip Helger
  * @since 11.1.10
  */
+@NotThreadSafe ("Hands out the mutable password arrays")
 public class KeyStoreAndKeyDescriptor implements IKeyStoreAndKeyDescriptor
 {
   final IKeyStoreType m_aType;
@@ -41,8 +45,11 @@ public class KeyStoreAndKeyDescriptor implements IKeyStoreAndKeyDescriptor
   final Provider m_aProvider;
   final String m_sKeyAlias;
   final char [] m_aKeyPassword;
+  private final SimpleLock m_aLock = new SimpleLock ();
   // Lazily initialised
+  @GuardedBy ("m_aLock")
   private LoadedKeyStore m_aLKS;
+  @GuardedBy ("m_aLock")
   private LoadedKey <PrivateKeyEntry> m_aLK;
 
   /**
@@ -124,10 +131,11 @@ public class KeyStoreAndKeyDescriptor implements IKeyStoreAndKeyDescriptor
   @NonNull
   public LoadedKeyStore loadKeyStore ()
   {
-    LoadedKeyStore ret = m_aLKS;
-    if (ret == null)
-      ret = m_aLKS = KeyStoreHelper.loadKeyStore (m_aType, m_sPath, m_aPassword, m_aProvider);
-    return ret;
+    return m_aLock.lockedGet (() -> {
+      if (m_aLKS == null)
+        m_aLKS = KeyStoreHelper.loadKeyStore (m_aType, m_sPath, m_aPassword, m_aProvider);
+      return m_aLKS;
+    });
   }
 
   /**
@@ -155,15 +163,11 @@ public class KeyStoreAndKeyDescriptor implements IKeyStoreAndKeyDescriptor
   @NonNull
   public LoadedKey <PrivateKeyEntry> loadKey ()
   {
-    LoadedKey <PrivateKeyEntry> ret = m_aLK;
-    if (ret == null)
-    {
-      ret = m_aLK = KeyStoreHelper.loadPrivateKey (loadKeyStore ().getKeyStore (),
-                                                   m_sPath,
-                                                   m_sKeyAlias,
-                                                   m_aKeyPassword);
-    }
-    return ret;
+    return m_aLock.lockedGet (() -> {
+      if (m_aLK == null)
+        m_aLK = KeyStoreHelper.loadPrivateKey (loadKeyStore ().getKeyStore (), m_sPath, m_sKeyAlias, m_aKeyPassword);
+      return m_aLK;
+    });
   }
 
   @Override

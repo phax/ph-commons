@@ -23,12 +23,15 @@ import java.util.concurrent.locks.Lock;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.ThreadSafe;
+
 /**
  * Non reentrant lock. Copied from Netty 3.7 sources.
  *
  * @author Philip Helger
  * @since 5.6.1
  */
+@ThreadSafe
 public class NonReentrantLock extends AbstractQueuedSynchronizer implements Lock
 {
   private transient Thread m_aOwner;

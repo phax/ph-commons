@@ -267,7 +267,7 @@ public final class MathHelper
    *        The remaining values.
    * @return The maximum of all passed values.
    */
-  public static int getMaxInt (final int nValue, final int... aValues)
+  public static int getMaxInt (final int nValue, final int @NonNull ... aValues)
   {
     int ret = nValue;
     for (final int n : aValues)
@@ -284,7 +284,7 @@ public final class MathHelper
    *        The remaining values.
    * @return The maximum of all passed values.
    */
-  public static long getMaxLong (final long nValue, final long... aValues)
+  public static long getMaxLong (final long nValue, final long @NonNull ... aValues)
   {
     long ret = nValue;
     for (final long n : aValues)
@@ -301,7 +301,7 @@ public final class MathHelper
    *        The remaining values.
    * @return The maximum of all passed values.
    */
-  public static double getMaxFloat (final float fValue, final float... aValues)
+  public static double getMaxFloat (final float fValue, final float @NonNull ... aValues)
   {
     float ret = fValue;
     for (final float f : aValues)
@@ -318,7 +318,7 @@ public final class MathHelper
    *        The remaining values.
    * @return The maximum of all passed values.
    */
-  public static double getMaxDouble (final double dValue, final double... aValues)
+  public static double getMaxDouble (final double dValue, final double @NonNull ... aValues)
   {
     double ret = dValue;
     for (final double d : aValues)
@@ -335,7 +335,7 @@ public final class MathHelper
    *        The remaining values.
    * @return The minimum of all passed values.
    */
-  public static int getMinInt (final int nValue, final int... aValues)
+  public static int getMinInt (final int nValue, final int @NonNull ... aValues)
   {
     int ret = nValue;
     for (final int n : aValues)
@@ -352,7 +352,7 @@ public final class MathHelper
    *        The remaining values.
    * @return The minimum of all passed values.
    */
-  public static long getMinLong (final long nValue, final long... aValues)
+  public static long getMinLong (final long nValue, final long @NonNull ... aValues)
   {
     long ret = nValue;
     for (final long n : aValues)
@@ -369,7 +369,7 @@ public final class MathHelper
    *        The remaining values.
    * @return The minimum of all passed values.
    */
-  public static double getMinFloat (final float fValue, final float... aValues)
+  public static double getMinFloat (final float fValue, final float @NonNull ... aValues)
   {
     float ret = fValue;
     for (final float f : aValues)
@@ -386,7 +386,7 @@ public final class MathHelper
    *        The remaining values.
    * @return The minimum of all passed values.
    */
-  public static double getMinDouble (final double dValue, final double... aValues)
+  public static double getMinDouble (final double dValue, final double @NonNull ... aValues)
   {
     double ret = dValue;
     for (final double d : aValues)

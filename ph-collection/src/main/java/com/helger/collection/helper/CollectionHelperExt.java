@@ -77,6 +77,7 @@ public final class CollectionHelperExt extends CollectionHelper
    * @return The object as a collection. Never <code>null</code>.
    */
   @NonNull
+  @ReturnsMutableObject ("Returns the passed object if it is already a CommonsArrayList")
   public static CommonsArrayList <?> getAsList (@NonNull final Object aObj)
   {
     ValueEnforcer.notNull (aObj, "Object");

@@ -33,6 +33,7 @@ import org.w3c.dom.NodeList;
 import org.w3c.dom.ProcessingInstruction;
 import org.w3c.dom.Text;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.state.ETriState;
 import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsLinkedHashMap;
@@ -46,6 +47,7 @@ import com.helger.xml.XMLHelper;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class XMLSerializer extends AbstractXMLSerializer <Node>
 {
   /**

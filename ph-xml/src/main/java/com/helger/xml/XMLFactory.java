@@ -37,6 +37,7 @@ import org.w3c.dom.DocumentType;
 import org.xml.sax.SAXException;
 
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
@@ -50,6 +51,7 @@ import com.helger.xml.stax.EmptyXMLResolver;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public final class XMLFactory
 {
   /** DocumentBuilderFactory is by default not namespace aware */
@@ -646,7 +648,7 @@ public final class XMLFactory
    */
   public static void setProperty (@NonNull final XMLInputFactory aFactory,
                                   @NonNull final String sProperty,
-                                  final Object aValue)
+                                  @Nullable final Object aValue)
   {
     ValueEnforcer.notNull (aFactory, "Factory");
     ValueEnforcer.notNull (sProperty, "Property");

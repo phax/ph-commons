@@ -28,6 +28,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
 import com.helger.collection.commons.CommonsArrayList;
@@ -92,6 +93,7 @@ public final class CRLHelper
    *         {@link IllegalArgumentException} instead.
    */
   @NonNull
+  @ReturnsMutableCopy
   public static ICommonsList <String> getAllDistributionPoints (@NonNull final X509Certificate aCert)
   {
     ValueEnforcer.notNull (aCert, "Certificate");

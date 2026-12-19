@@ -25,6 +25,7 @@ import java.util.function.Supplier;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.functional.IThrowingSupplier;
 import com.helger.base.iface.IThrowingRunnable;
 
@@ -36,6 +37,7 @@ import com.helger.base.iface.IThrowingRunnable;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public class SimpleReadWriteLock extends ReentrantReadWriteLock
 {
   /**

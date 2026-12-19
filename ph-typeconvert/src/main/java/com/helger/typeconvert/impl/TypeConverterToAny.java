@@ -19,6 +19,7 @@ package com.helger.typeconvert.impl;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.trait.ITypeConverterTo;
 
 /**
@@ -30,6 +31,7 @@ import com.helger.base.trait.ITypeConverterTo;
  *        Target type
  * @since 12.0.0
  */
+@Immutable
 public class TypeConverterToAny <DST> implements ITypeConverterTo <DST>
 {
   private final Class <DST> m_aDestClass;

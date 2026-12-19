@@ -18,6 +18,7 @@ package com.helger.xml.util.statistics;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.helper.CollectionSort;
 import com.helger.statistics.api.IStatisticsHandlerCache;
@@ -36,6 +37,7 @@ import com.helger.xml.microdom.IMicroElement;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class StatisticsVisitorCallbackToXML implements IStatisticsVisitorCallback
 {
   private final IMicroElement m_eRoot;

@@ -26,6 +26,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.misc.DevelopersNote;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -44,6 +45,7 @@ import com.helger.xml.EXMLVersion;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class XMLMaskHelper
 {
   private static final char TAB = '\t';

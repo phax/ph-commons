@@ -28,6 +28,7 @@ import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
@@ -82,6 +83,7 @@ public final class HttpDigestAuth
    *         they are contained.
    */
   @Nullable
+  @ReturnsMutableCopy
   public static ICommonsOrderedMap <String, String> getDigestAuthParams (@Nullable final String sAuthHeader)
   {
     final String sRealHeader = StringHelper.trim (sAuthHeader);

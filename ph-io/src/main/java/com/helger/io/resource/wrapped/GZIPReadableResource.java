@@ -23,6 +23,7 @@ import java.util.zip.GZIPInputStream;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.io.resource.IReadableResource;
 
 /**
@@ -30,6 +31,7 @@ import com.helger.io.resource.IReadableResource;
  *
  * @author Philip Helger
  */
+@Immutable
 public class GZIPReadableResource extends AbstractWrappedReadableResource
 {
   /**

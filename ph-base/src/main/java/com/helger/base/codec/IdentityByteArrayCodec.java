@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.Immutable;
 
 /**
  * Special implementation of {@link IByteArrayCodec} that does nothing. This is a separate class to
@@ -32,6 +33,7 @@ import com.helger.annotation.WillNotClose;
  * @author Philip Helger
  * @since 9.1.7
  */
+@Immutable
 public class IdentityByteArrayCodec extends IdentityCodec <byte []> implements IByteArrayCodec
 {
   /** Default instance that can be used. */

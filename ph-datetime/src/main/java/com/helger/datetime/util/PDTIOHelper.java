@@ -76,6 +76,7 @@ public final class PDTIOHelper
    * @return The current date formatted for usage in a file name. It uses the pattern
    *         <code>YYYYMMDD</code>.
    */
+  @NonNull
   public static String getCurrentDateForFilename ()
   {
     return getDateForFilename (PDTFactory.getCurrentLocalDate ());
@@ -89,6 +90,7 @@ public final class PDTIOHelper
    *        The date to be formatted. May not be <code>null</code>.
    * @return The formatted string.
    */
+  @NonNull
   public static String getDateForFilename (@NonNull final LocalDate aLocalDate)
   {
     return PDTToString.getAsString (PATTERN_DATE, aLocalDate);
@@ -98,6 +100,7 @@ public final class PDTIOHelper
    * @return The current time formatted for usage in a file name. It uses the pattern
    *         <code>HHMMSS</code>.
    */
+  @NonNull
   public static String getCurrentTimeForFilename ()
   {
     return getTimeForFilename (PDTFactory.getCurrentLocalTime ());
@@ -111,6 +114,7 @@ public final class PDTIOHelper
    *        The time to be formatted. May not be <code>null</code>.
    * @return The formatted string.
    */
+  @NonNull
   public static String getTimeForFilename (@NonNull final LocalTime aLocalTime)
   {
     return PDTToString.getAsString (PATTERN_TIME, aLocalTime);

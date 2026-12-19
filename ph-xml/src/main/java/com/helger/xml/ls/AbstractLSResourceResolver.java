@@ -22,6 +22,7 @@ import org.w3c.dom.ls.LSInput;
 import org.w3c.dom.ls.LSResourceResolver;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -29,6 +30,7 @@ import com.helger.base.enforce.ValueEnforcer;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractLSResourceResolver implements LSResourceResolver
 {
   /** Internal debug flag for console debugging */

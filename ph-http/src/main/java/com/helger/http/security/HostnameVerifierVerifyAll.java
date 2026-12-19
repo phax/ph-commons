@@ -22,6 +22,7 @@ import javax.net.ssl.SSLSession;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -30,6 +31,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@Immutable
 public class HostnameVerifierVerifyAll implements HostnameVerifier
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (HostnameVerifierVerifyAll.class);

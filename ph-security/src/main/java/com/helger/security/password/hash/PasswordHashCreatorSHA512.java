@@ -21,6 +21,7 @@ import java.nio.charset.StandardCharsets;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.security.messagedigest.EMessageDigestAlgorithm;
 import com.helger.security.messagedigest.MessageDigestValue;
@@ -40,6 +41,7 @@ import com.helger.security.password.salt.IPasswordSalt;
  *             existing password hashes.
  */
 @Deprecated (since = "12.3.2")
+@Immutable
 public final class PasswordHashCreatorSHA512 extends AbstractPasswordHashCreator
 {
   /** Hashing algorithm to use for user passwords - never change it! */

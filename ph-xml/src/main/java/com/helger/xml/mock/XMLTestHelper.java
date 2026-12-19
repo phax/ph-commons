@@ -54,6 +54,7 @@ public final class XMLTestHelper
    *        The object to test
    * @return The object read after conversion
    */
+  @NonNull
   public static <T> T testMicroTypeConversion (@NonNull final T aObj)
   {
     assertNotNull (aObj);

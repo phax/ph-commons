@@ -21,6 +21,7 @@ import org.jspecify.annotations.Nullable;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.ICommonsIterableIterator;
 
@@ -30,6 +31,7 @@ import com.helger.collection.commons.ICommonsIterableIterator;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class ChildElementIterator implements ICommonsIterableIterator <Element>
 {
   /** The nodes to iterate. */

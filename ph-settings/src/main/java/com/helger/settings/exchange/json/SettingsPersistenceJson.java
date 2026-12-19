@@ -29,6 +29,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.WillClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.base.state.ESuccess;
@@ -50,6 +51,7 @@ import com.helger.typeconvert.impl.TypeConverter;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class SettingsPersistenceJson implements ISettingsPersistence
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (SettingsPersistenceJson.class);

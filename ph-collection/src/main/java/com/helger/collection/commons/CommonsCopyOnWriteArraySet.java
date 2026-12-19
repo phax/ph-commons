@@ -24,6 +24,7 @@ import java.util.function.Function;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 
 /**
@@ -33,6 +34,7 @@ import com.helger.annotation.style.ReturnsMutableCopy;
  * @param <ELEMENTTYPE>
  *        Set element type
  */
+@ThreadSafe
 public class CommonsCopyOnWriteArraySet <ELEMENTTYPE> extends CopyOnWriteArraySet <ELEMENTTYPE> implements
                                         ICommonsSet <ELEMENTTYPE>
 {

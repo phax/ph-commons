@@ -22,6 +22,7 @@ import javax.xml.crypto.KeySelectorResult;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.tostring.ToStringGenerator;
 
 /**
@@ -29,6 +30,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class ConstantKeySelectorResult implements KeySelectorResult
 {
   private final Key m_aKey;

@@ -20,6 +20,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsList;
 
 /**
@@ -37,6 +38,7 @@ public final class ChildrenProviderHasChildrenSorted <CHILDTYPE extends IHasChil
 {
   @Override
   @Nullable
+  @ReturnsMutableCopy
   public ICommonsList <? extends CHILDTYPE> getAllChildren (@Nullable final CHILDTYPE aCurrent)
   {
     return aCurrent == null ? null : aCurrent.getAllChildren ();

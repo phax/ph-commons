@@ -16,10 +16,12 @@
  */
 package com.helger.typeconvert.impl;
 
+import java.lang.ref.WeakReference;
 import java.util.function.Function;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -31,12 +33,15 @@ import com.helger.base.tostring.ToStringGenerator;
  * @param <SRC>
  *        Source type
  */
+@ThreadSafe ("The destination class remembered by canConvert is stored per thread")
 public class TypeConverterRuleFixedSourceAnyDestination <SRC> extends AbstractTypeConverterRule <SRC, Object>
 {
   private final Class <SRC> m_aSrcClass;
   private final Function <? super SRC, ? extends Object> m_aInBetweenConverter;
-  // Status vars
-  private Class <?> m_aEffectiveDstClass;
+  // The destination class from the last canConvert call of the current thread. The registry
+  // returns this rule and the caller applies it in the same thread. Weak, so that the threads of a
+  // pool do not keep the class (and its class loader) alive after the last conversion.
+  private final ThreadLocal <WeakReference <Class <?>>> m_aEffectiveDstClass = new ThreadLocal <> ();
 
   /**
    * Constructor.
@@ -55,6 +60,15 @@ public class TypeConverterRuleFixedSourceAnyDestination <SRC> extends AbstractTy
     m_aInBetweenConverter = ValueEnforcer.notNull (aInBetweenConverter, "InBetweenConverter");
   }
 
+  /**
+   * @return The fixed source class. Never <code>null</code>.
+   */
+  @NonNull
+  public final Class <?> getSourceClass ()
+  {
+    return m_aSrcClass;
+  }
+
   /** {@inheritDoc} */
   public final boolean canConvert (@NonNull final Class <?> aSrcClass, @NonNull final Class <?> aDstClass)
   {
@@ -62,7 +76,7 @@ public class TypeConverterRuleFixedSourceAnyDestination <SRC> extends AbstractTy
     if (!m_aSrcClass.equals (aSrcClass))
       return false;
     // Remember destination class for target conversion
-    m_aEffectiveDstClass = aDstClass;
+    m_aEffectiveDstClass.set (new WeakReference <> (aDstClass));
     return true;
   }
 
@@ -75,17 +89,11 @@ public class TypeConverterRuleFixedSourceAnyDestination <SRC> extends AbstractTy
   /** {@inheritDoc} */
   public final Object apply (@NonNull final SRC aSource)
   {
+    // Read it first, as the conversion below may use this rule again in the same thread
+    final WeakReference <Class <?>> aDstClassRef = m_aEffectiveDstClass.get ();
+    final Class <?> aDstClass = aDstClassRef == null ? null : aDstClassRef.get ();
     final Object aInBetweenValue = getInBetweenValue (aSource);
-    return TypeConverter.convert (aInBetweenValue, m_aEffectiveDstClass);
-  }
-
-  /**
-   * @return The fixed source class. Never <code>null</code>.
-   */
-  @NonNull
-  public final Class <?> getSourceClass ()
-  {
-    return m_aSrcClass;
+    return TypeConverter.convert (aInBetweenValue, aDstClass);
   }
 
   @Override

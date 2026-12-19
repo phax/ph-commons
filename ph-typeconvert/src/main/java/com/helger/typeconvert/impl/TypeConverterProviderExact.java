@@ -19,6 +19,7 @@ package com.helger.typeconvert.impl;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.reflection.GenericReflection;
 import com.helger.typeconvert.ITypeConverter;
 import com.helger.typeconvert.ITypeConverterProvider;
@@ -28,6 +29,7 @@ import com.helger.typeconvert.ITypeConverterProvider;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class TypeConverterProviderExact implements ITypeConverterProvider
 {
   private static final TypeConverterProviderExact INSTANCE = new TypeConverterProviderExact ();

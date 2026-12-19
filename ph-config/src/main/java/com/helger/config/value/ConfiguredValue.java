@@ -18,6 +18,7 @@ package com.helger.config.value;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.config.source.IConfigurationSource;
@@ -29,6 +30,7 @@ import com.helger.config.source.IConfigurationSource;
  * @author Philip Helger
  * @since 9.4.5
  */
+@Immutable
 public class ConfiguredValue
 {
   private final IConfigurationSource m_aConfigSrc;

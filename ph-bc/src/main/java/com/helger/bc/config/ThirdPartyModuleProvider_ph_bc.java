@@ -19,6 +19,7 @@ package com.helger.bc.config;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.base.thirdparty.ELicense;
 import com.helger.base.thirdparty.IThirdPartyModule;
@@ -31,6 +32,7 @@ import com.helger.base.thirdparty.ThirdPartyModule;
  * @author Philip Helger
  */
 @IsSPIImplementation
+@Immutable
 public final class ThirdPartyModuleProvider_ph_bc implements IThirdPartyModuleProviderSPI
 {
   public static final IThirdPartyModule BOUNCY_CASTLE = ThirdPartyModule.builder ()

@@ -23,6 +23,7 @@ import java.util.function.Function;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 
 /**
@@ -32,6 +33,7 @@ import com.helger.annotation.style.ReturnsMutableCopy;
  * @param <ELEMENTTYPE>
  *        List element type
  */
+@NotThreadSafe
 public class CommonsLinkedList <ELEMENTTYPE> extends LinkedList <ELEMENTTYPE> implements ICommonsList <ELEMENTTYPE>
 {
   /**

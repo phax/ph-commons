@@ -20,9 +20,12 @@ import java.nio.CharBuffer;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * @author Apache Abdera
  */
+@NotThreadSafe
 public class CodepointIteratorCharBuffer extends AbstractCodepointIterator
 {
   private final char [] m_aBuffer;

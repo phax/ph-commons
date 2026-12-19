@@ -21,6 +21,7 @@ import java.security.Provider;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.builder.IBuilder;
 import com.helger.base.string.StringHelper;
 
@@ -29,6 +30,7 @@ import com.helger.base.string.StringHelper;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class TrustStoreDescriptorBuilder implements IBuilder <TrustStoreDescriptor>
 {
   private IKeyStoreType m_aType;

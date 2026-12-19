@@ -25,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
 
@@ -246,6 +247,7 @@ final class CRLDistributionPointParser
    *         If the provided data is not a valid DER encoded "CRL Distribution Points" extension.
    */
   @NonNull
+  @ReturnsMutableCopy
   public static ICommonsList <String> parse (final byte @NonNull [] aExtensionValue)
   {
     try

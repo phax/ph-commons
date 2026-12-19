@@ -229,7 +229,9 @@ public final class RoundHelper
    * @return The formatted string representation. Never <code>null</code>.
    */
   @NonNull
-  public static String getFormattedFix (final double dValue, @Nonnegative final int nScale, final Locale aLocale)
+  public static String getFormattedFix (final double dValue,
+                                        @Nonnegative final int nScale,
+                                        @NonNull final Locale aLocale)
   {
     return getFormatted (dValue, nScale, EDecimalType.FIX, aLocale);
   }
@@ -244,7 +246,7 @@ public final class RoundHelper
    * @return The formatted string representation. Never <code>null</code>.
    */
   @NonNull
-  public static String getFormattedFix2 (final double dValue, final Locale aLocale)
+  public static String getFormattedFix2 (final double dValue, @NonNull final Locale aLocale)
   {
     return getFormattedFix (dValue, 2, aLocale);
   }
@@ -261,7 +263,9 @@ public final class RoundHelper
    * @return The formatted string representation. Never <code>null</code>.
    */
   @NonNull
-  public static String getFormattedExp (final double dValue, @Nonnegative final int nScale, final Locale aLocale)
+  public static String getFormattedExp (final double dValue,
+                                        @Nonnegative final int nScale,
+                                        @NonNull final Locale aLocale)
   {
     return getFormatted (dValue, nScale, EDecimalType.EXP, aLocale);
   }
@@ -276,7 +280,7 @@ public final class RoundHelper
    * @return The formatted string representation. Never <code>null</code>.
    */
   @NonNull
-  public static String getFormattedExp2 (final double dValue, final Locale aLocale)
+  public static String getFormattedExp2 (final double dValue, @NonNull final Locale aLocale)
   {
     return getFormattedExp (dValue, 2, aLocale);
   }

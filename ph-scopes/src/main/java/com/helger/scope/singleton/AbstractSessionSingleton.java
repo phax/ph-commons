@@ -23,6 +23,7 @@ import java.io.ObjectOutputStream;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.MustImplementEqualsAndHashcode;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsList;
@@ -36,6 +37,7 @@ import com.helger.scope.mgr.ScopeManager;
  * @author Philip Helger
  */
 @MustImplementEqualsAndHashcode
+@ThreadSafe
 public abstract class AbstractSessionSingleton extends AbstractSingleton
 {
   protected AbstractSessionSingleton ()

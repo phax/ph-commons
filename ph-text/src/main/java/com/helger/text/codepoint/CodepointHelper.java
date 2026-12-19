@@ -68,7 +68,7 @@ public final class CodepointHelper
    *        high index
    * @return <code>true</code> if all the characters in chars are within the set [low,high]
    */
-  public static boolean inRange (final char [] aChars, final int nLow, final int nHigh)
+  public static boolean inRange (final char @NonNull [] aChars, final int nLow, final int nHigh)
   {
     for (int i = 0; i < aChars.length; i++)
     {
@@ -168,7 +168,7 @@ public final class CodepointHelper
    * @param aCodepoint
    *        codepoint to be inserted
    */
-  public static void insert (final CharSequence aSeq, final int nIndex, @NonNull final Codepoint aCodepoint)
+  public static void insert (@NonNull final CharSequence aSeq, final int nIndex, @NonNull final Codepoint aCodepoint)
   {
     insert (aSeq, nIndex, aCodepoint.getValue ());
   }
@@ -951,7 +951,7 @@ public final class CodepointHelper
    * @param aFilter
    *        filter
    */
-  public static void verify (final AbstractCodepointIterator aIter, final IntPredicate aFilter)
+  public static void verify (@NonNull final AbstractCodepointIterator aIter, @NonNull final IntPredicate aFilter)
   {
     final CodepointIteratorRestricted rci = aIter.restrict (aFilter, false);
     while (rci.hasNext ())
@@ -966,7 +966,7 @@ public final class CodepointHelper
    * @param eProfile
    *        profile to use
    */
-  public static void verify (final AbstractCodepointIterator aIter, @NonNull final ECodepointProfile eProfile)
+  public static void verify (@NonNull final AbstractCodepointIterator aIter, @NonNull final ECodepointProfile eProfile)
   {
     verify (aIter, eProfile.getFilter ());
   }
@@ -1007,7 +1007,7 @@ public final class CodepointHelper
    * @param aFilter
    *        Filter to use
    */
-  public static void verifyNot (final ICodepointIterator aIter, final IntPredicate aFilter)
+  public static void verifyNot (@NonNull final ICodepointIterator aIter, @NonNull final IntPredicate aFilter)
   {
     final CodepointIteratorRestricted rci = aIter.restrict (aFilter, false, true);
     while (rci.hasNext ())
@@ -1022,7 +1022,7 @@ public final class CodepointHelper
    * @param eProfile
    *        profile to use
    */
-  public static void verifyNot (final ICodepointIterator aIter, @NonNull final ECodepointProfile eProfile)
+  public static void verifyNot (@NonNull final ICodepointIterator aIter, @NonNull final ECodepointProfile eProfile)
   {
     final CodepointIteratorRestricted rci = aIter.restrict (eProfile.getFilter (), false, true);
     while (rci.hasNext ())
@@ -1037,7 +1037,7 @@ public final class CodepointHelper
    * @param eProfile
    *        profile to use
    */
-  public static void verifyNot (final char [] aArray, @NonNull final ECodepointProfile eProfile)
+  public static void verifyNot (final char @NonNull [] aArray, @NonNull final ECodepointProfile eProfile)
   {
     verifyNot (new CodepointIteratorCharArray (aArray), eProfile);
   }

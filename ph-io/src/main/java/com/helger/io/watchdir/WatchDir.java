@@ -37,6 +37,7 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.array.ArrayHelper;
@@ -53,6 +54,7 @@ import com.helger.collection.commons.ICommonsMap;
  * @author Philip Helger
  * @since 9.0.0
  */
+@NotThreadSafe
 public class WatchDir implements AutoCloseable
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (WatchDir.class);

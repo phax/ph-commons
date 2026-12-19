@@ -19,6 +19,7 @@ package com.helger.scope.singleton;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.scope.IGlobalScope;
@@ -31,6 +32,7 @@ import com.helger.scope.mgr.ScopeManager;
  * @see com.helger.scope.mgr.EScope#GLOBAL
  * @author Philip Helger
  */
+@ThreadSafe
 public abstract class AbstractGlobalSingleton extends AbstractSingleton
 {
   protected AbstractGlobalSingleton ()

@@ -19,11 +19,14 @@ package com.helger.xml.microdom;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * Default implementation of the {@link IMicroContainer} interface.
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public final class MicroContainer extends AbstractMicroNodeWithChildren implements IMicroContainer
 {
   /**

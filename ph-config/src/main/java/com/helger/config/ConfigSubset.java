@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
@@ -45,6 +46,7 @@ import com.helger.config.value.IConfigurationValueProviderWithPriorityCallback;
  * @author Philip Helger
  * @since 12.2.0
  */
+@Immutable
 public class ConfigSubset implements IConfig
 {
   private final IConfig m_aParent;

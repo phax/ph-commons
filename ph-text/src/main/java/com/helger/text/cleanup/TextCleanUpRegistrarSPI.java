@@ -18,6 +18,7 @@ package com.helger.text.cleanup;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.base.cleanup.ICleanUpRegistrarSPI;
 import com.helger.base.cleanup.ICleanUpRegistry;
@@ -34,6 +35,7 @@ import com.helger.text.resolve.DefaultTextResolver;
  * @author Philip Helger
  */
 @IsSPIImplementation
+@Immutable
 public final class TextCleanUpRegistrarSPI implements ICleanUpRegistrarSPI
 {
   /**

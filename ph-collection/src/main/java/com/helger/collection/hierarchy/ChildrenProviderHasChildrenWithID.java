@@ -20,6 +20,7 @@ import java.util.Collection;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.equals.EqualsHelper;
 import com.helger.base.id.IHasID;
 
@@ -33,6 +34,7 @@ import com.helger.base.id.IHasID;
  * @param <CHILDTYPE>
  *        The data type of the child objects.
  */
+@Immutable
 public class ChildrenProviderHasChildrenWithID <KEYTYPE, CHILDTYPE extends IHasChildren <CHILDTYPE> & IHasID <KEYTYPE>>
                                                extends
                                                ChildrenProviderHasChildren <CHILDTYPE> implements

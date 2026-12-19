@@ -55,6 +55,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.datetime.xml.XMLOffsetDate;
@@ -82,6 +83,7 @@ import com.helger.datetime.xml.XMLOffsetDateTime;
  * @since v10.0.0
  * @see XMLOffsetDate
  */
+@Immutable
 public class OffsetDate implements Temporal, TemporalAdjuster, Comparable <OffsetDate>, Serializable
 {
   /**
@@ -237,7 +239,7 @@ public class OffsetDate implements Temporal, TemporalAdjuster, Comparable <Offse
    */
   @NonNull
   public static OffsetDate of (final int year,
-                               final Month month,
+                               @NonNull final Month month,
                                final int dayOfMonth,
                                @NonNull final ZoneOffset offset)
   {
@@ -367,6 +369,7 @@ public class OffsetDate implements Temporal, TemporalAdjuster, Comparable <Offse
    *
    * @return the valid object, not null
    */
+  @NonNull
   protected Object readResolve ()
   {
     return of (m_aDate, m_aOffset);

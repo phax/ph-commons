@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
+import com.helger.annotation.concurrent.NotThreadSafe;
 
 /**
  * The default implementation of the {@link IHierarchyVisitorCallback} interface doing nothing
@@ -29,6 +30,7 @@ import com.helger.annotation.OverridingMethodsMustInvokeSuper;
  * @param <DATATYPE>
  *        The type of object in the hierarchy to be iterated
  */
+@NotThreadSafe
 public class DefaultHierarchyVisitorCallback <DATATYPE> implements IHierarchyVisitorCallback <DATATYPE>
 {
   private int m_nLevel;

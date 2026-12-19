@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.CGlobal;
 import com.helger.base.enforce.ValueEnforcer;
@@ -43,6 +44,7 @@ import com.helger.collection.commons.ICommonsList;
  * @param <DATATYPE>
  *        Element type to be combined
  */
+@NotThreadSafe
 public class CombinationGenerator <DATATYPE> implements ICommonsIterableIterator <ICommonsList <DATATYPE>>
 {
   private final DATATYPE [] m_aElements;
@@ -176,6 +178,7 @@ public class CombinationGenerator <DATATYPE> implements ICommonsIterableIterator
    *         contain duplicates if the input list contains duplicate elements!
    */
   @NonNull
+  @ReturnsMutableCopy
   public static <DATATYPE> ICommonsList <ICommonsList <DATATYPE>> getAllPermutations (@NonNull @Nonempty final ICommonsList <DATATYPE> aInput,
                                                                                       @Nonnegative final int nSlotCount)
   {

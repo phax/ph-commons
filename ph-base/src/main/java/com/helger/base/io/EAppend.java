@@ -22,6 +22,8 @@ import java.util.function.BooleanSupplier;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.style.ReturnsMutableCopy;
+
 /**
  * Small enum for determining the append or truncate state of output streams.
  *
@@ -65,6 +67,7 @@ public enum EAppend implements BooleanSupplier
    *         <code>null</code>.
    */
   @NonNull
+  @ReturnsMutableCopy
   public OpenOption [] getAsOpenOptions ()
   {
     return this == APPEND ? new OpenOption [] { StandardOpenOption.CREATE, StandardOpenOption.APPEND }

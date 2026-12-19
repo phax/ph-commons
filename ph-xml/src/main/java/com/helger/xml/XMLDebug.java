@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.w3c.dom.DOMImplementation;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
@@ -40,6 +41,7 @@ import com.helger.xml.dom.EXMLDOMNodeType;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class XMLDebug
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (XMLDebug.class);

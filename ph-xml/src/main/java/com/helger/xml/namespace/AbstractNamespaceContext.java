@@ -23,6 +23,7 @@ import javax.xml.XMLConstants;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.collection.base.EmptyIterator;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -33,6 +34,7 @@ import com.helger.collection.commons.ICommonsList;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractNamespaceContext implements IIterableNamespaceContext
 {
   private static final ICommonsList <String> XML_NS = new CommonsArrayList <> (XMLConstants.XML_NS_PREFIX);

@@ -365,7 +365,7 @@ public interface IFileRelativeIO extends IPathRelativeIO
    * @return {@link ESuccess}
    */
   @NonNull
-  default ESuccess saveFile (@NonNull final String sRelativePath, final byte [] aBytes)
+  default ESuccess saveFile (@NonNull final String sRelativePath, final byte @NonNull [] aBytes)
   {
     return writeFile (sRelativePath, EAppend.TRUNCATE, aBytes);
   }

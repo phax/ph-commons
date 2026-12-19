@@ -19,6 +19,7 @@ package com.helger.security.password.hash;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -27,6 +28,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractPasswordHashCreator implements IPasswordHashCreator
 {
   private final String m_sAlgorithmName;

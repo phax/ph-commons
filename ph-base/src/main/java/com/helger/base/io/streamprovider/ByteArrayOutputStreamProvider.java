@@ -20,6 +20,7 @@ import java.nio.charset.Charset;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.io.EAppend;
 import com.helger.base.io.iface.IHasOutputStreamAndWriter;
@@ -31,6 +32,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@NotThreadSafe ("Hands out the internal mutable output stream")
 public class ByteArrayOutputStreamProvider implements IHasOutputStreamAndWriter
 {
   private final NonBlockingByteArrayOutputStream m_aOS = new NonBlockingByteArrayOutputStream ();

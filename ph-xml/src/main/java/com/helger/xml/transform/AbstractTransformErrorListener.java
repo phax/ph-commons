@@ -21,6 +21,7 @@ import javax.xml.transform.TransformerException;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.location.ILocation;
 import com.helger.base.location.SimpleLocation;
@@ -36,6 +37,7 @@ import com.helger.text.IMultilingualText;
  *
  * @author Philip Helger
  */
+@Immutable
 public abstract class AbstractTransformErrorListener implements ITransformErrorListener
 {
   protected AbstractTransformErrorListener ()

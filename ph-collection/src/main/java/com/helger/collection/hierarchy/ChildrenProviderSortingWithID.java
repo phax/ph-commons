@@ -21,6 +21,7 @@ import java.util.Comparator;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.reflection.GenericReflection;
 
 /**
@@ -33,6 +34,7 @@ import com.helger.base.reflection.GenericReflection;
  * @param <CHILDTYPE>
  *        The data type of the child objects.
  */
+@Immutable
 public class ChildrenProviderSortingWithID <KEYTYPE, CHILDTYPE> extends ChildrenProviderSorting <CHILDTYPE> implements
                                            IChildrenProviderWithID <KEYTYPE, CHILDTYPE>
 {

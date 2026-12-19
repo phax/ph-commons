@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
@@ -35,6 +36,7 @@ import com.helger.dao.IDAO;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 public class DefaultDAOContainer extends AbstractDAOContainer
 {
   private final ICommonsList <IDAO> m_aDAOs;

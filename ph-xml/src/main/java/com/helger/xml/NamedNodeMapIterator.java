@@ -25,6 +25,7 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.ICommonsIterableIterator;
@@ -34,6 +35,7 @@ import com.helger.collection.commons.ICommonsIterableIterator;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class NamedNodeMapIterator implements ICommonsIterableIterator <Node>
 {
   private final NamedNodeMap m_aNL;

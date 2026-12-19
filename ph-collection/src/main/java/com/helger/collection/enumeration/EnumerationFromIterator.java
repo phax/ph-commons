@@ -21,6 +21,7 @@ import java.util.Iterator;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -31,6 +32,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @param <ELEMENTTYPE>
  *        Type to be enumerated
  */
+@NotThreadSafe
 public final class EnumerationFromIterator <ELEMENTTYPE> implements Enumeration <ELEMENTTYPE>
 {
   private final Iterator <? extends ELEMENTTYPE> m_aIter;

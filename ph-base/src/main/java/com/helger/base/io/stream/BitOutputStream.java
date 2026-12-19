@@ -23,6 +23,7 @@ import java.nio.ByteOrder;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.WillCloseWhenClosed;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.concurrent.SimpleLock;
 import com.helger.base.io.nonblocking.NonBlockingBitOutputStream;
 
@@ -37,6 +38,7 @@ import com.helger.base.io.nonblocking.NonBlockingBitOutputStream;
  * @author Andreas Jakl
  * @author Philip Helger
  */
+@ThreadSafe ("Each single bit access is guarded by a lock; writeBits may interleave with other threads")
 public class BitOutputStream extends NonBlockingBitOutputStream
 {
   private final SimpleLock m_aLock = new SimpleLock ();

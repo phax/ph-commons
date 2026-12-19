@@ -25,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.enforce.ValueEnforcer;
@@ -36,6 +37,7 @@ import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class ByteBufferOutputStream extends OutputStream implements IWriteToStream
 {
   public static final int DEFAULT_BUF_SIZE = 1024;

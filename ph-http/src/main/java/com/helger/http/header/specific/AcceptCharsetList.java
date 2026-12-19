@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.http.header.AbstractQValueList;
 import com.helger.http.header.QValue;
@@ -33,6 +34,7 @@ import com.helger.http.header.QValue;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class AcceptCharsetList extends AbstractQValueList <String>
 {
   /**

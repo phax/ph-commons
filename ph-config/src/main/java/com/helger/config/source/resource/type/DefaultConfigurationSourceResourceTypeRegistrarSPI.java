@@ -20,6 +20,7 @@ import java.nio.charset.StandardCharsets;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.config.source.resource.properties.ConfigurationSourceProperties;
@@ -30,6 +31,7 @@ import com.helger.config.source.resource.properties.ConfigurationSourcePropertie
  * @author Philip Helger
  */
 @IsSPIImplementation
+@Immutable
 public class DefaultConfigurationSourceResourceTypeRegistrarSPI implements IConfigurationSourceResourceTypeRegistrarSPI
 {
   /** {@inheritDoc} */

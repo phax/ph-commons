@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 import org.xml.sax.InputSource;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingStringReader;
 import com.helger.base.tostring.ToStringGenerator;
@@ -32,6 +33,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class StringSAXInputSource extends InputSource
 {
   private final String m_sText;

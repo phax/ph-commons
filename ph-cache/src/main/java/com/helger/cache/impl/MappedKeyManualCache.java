@@ -27,6 +27,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EChange;
 import com.helger.cache.IMutableCacheWithExpiration;
@@ -44,6 +45,7 @@ import com.helger.cache.IMutableCacheWithExpiration;
  *        Value type
  * @since 12.3.0
  */
+@ThreadSafe ("Relies on the thread safety of the wrapped ManualCache")
 public class MappedKeyManualCache <KEYTYPE, KEYSTORETYPE, VALUETYPE> implements
                                   IMutableCacheWithExpiration <KEYTYPE, VALUETYPE>
 {

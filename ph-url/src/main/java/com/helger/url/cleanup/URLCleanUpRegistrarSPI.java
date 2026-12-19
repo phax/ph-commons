@@ -18,6 +18,7 @@ package com.helger.url.cleanup;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.base.cleanup.ICleanUpRegistrarSPI;
 import com.helger.base.cleanup.ICleanUpRegistry;
@@ -29,6 +30,7 @@ import com.helger.url.protocol.URLProtocolRegistry;
  * @author Philip Helger
  */
 @IsSPIImplementation
+@Immutable
 public final class URLCleanUpRegistrarSPI implements ICleanUpRegistrarSPI
 {
   /**

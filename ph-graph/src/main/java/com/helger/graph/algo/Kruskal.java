@@ -23,6 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.enforce.ValueEnforcer;
@@ -40,6 +41,7 @@ import com.helger.graph.simple.SimpleGraphObjectFastFactory;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class Kruskal
 {
   /**

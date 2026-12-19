@@ -20,6 +20,7 @@ import java.nio.ByteBuffer;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.iface.IHasInputStreamAndReader;
@@ -31,6 +32,7 @@ import com.helger.base.tostring.ToStringGenerator;
  *
  * @author Philip Helger
  */
+@NotThreadSafe ("Hands out the mutable ByteBuffer passed in")
 public class ByteBufferInputStreamProvider implements IHasInputStreamAndReader
 {
   private final ByteBuffer m_aBuffer;

@@ -53,7 +53,7 @@ public final class LocaleParser
    * @return The parsed number or <code>null</code> if parsing failed.
    */
   @Nullable
-  public static Number parse (final String sStr, @NonNull final Locale aParseLocale)
+  public static Number parse (@Nullable final String sStr, @NonNull final Locale aParseLocale)
   {
     return parse (sStr, aParseLocale, (Number) null);
   }
@@ -70,7 +70,7 @@ public final class LocaleParser
    * @return The parsed number or the default value if parsing failed.
    */
   @Nullable
-  public static Number parse (final String sStr, @NonNull final Locale aParseLocale, @Nullable final Number aDefault)
+  public static Number parse (@Nullable final String sStr, @NonNull final Locale aParseLocale, @Nullable final Number aDefault)
   {
     return parse (sStr, NumberFormat.getInstance (aParseLocale), aDefault);
   }

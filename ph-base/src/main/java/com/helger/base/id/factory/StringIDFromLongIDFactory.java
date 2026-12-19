@@ -18,12 +18,15 @@ package com.helger.base.id.factory;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * A factory that creates String IDs based on a specified {@link ILongIDFactory} . The
  * implementation is as thread-safe as the used {@link ILongIDFactory}.
  *
  * @author Philip Helger
  */
+@Immutable
 public class StringIDFromLongIDFactory extends StringIDFactory
 {
   /**

@@ -22,6 +22,7 @@ import java.security.SecureRandom;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.exception.InitializationException;
 import com.helger.security.random.VerySecureRandom;
 
@@ -78,6 +79,7 @@ import com.helger.security.random.VerySecureRandom;
  * @author Damien Miller
  * @version 0.2
  */
+@NotThreadSafe
 public class BCrypt
 {
   // BCrypt parameters

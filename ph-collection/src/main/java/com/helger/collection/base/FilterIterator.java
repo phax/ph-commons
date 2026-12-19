@@ -23,6 +23,7 @@ import java.util.function.Predicate;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -34,6 +35,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @param <ELEMENTTYPE>
  *        The type to iterate
  */
+@NotThreadSafe
 public class FilterIterator <ELEMENTTYPE> implements IIterableIterator <ELEMENTTYPE>
 {
   // base iterator

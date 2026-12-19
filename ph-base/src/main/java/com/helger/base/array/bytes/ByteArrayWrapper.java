@@ -23,6 +23,7 @@ import java.util.Arrays;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.MustImplementEqualsAndHashcode;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.ReturnsMutableObject;
@@ -40,6 +41,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @since 9.1.3
  */
 @MustImplementEqualsAndHashcode
+@NotThreadSafe ("Hands out the internal byte array, which is shared with the caller if no copy was made")
 public final class ByteArrayWrapper implements IHasByteArray
 {
   private final byte [] m_aBytes;

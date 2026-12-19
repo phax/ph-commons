@@ -21,6 +21,7 @@ import java.util.function.Function;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.collection.base.IIterableIterator;
 import com.helger.collection.base.MapperIterator;
 
@@ -33,6 +34,7 @@ import com.helger.collection.base.MapperIterator;
  * @param <ELEMENTTYPE>
  *        The type of this iterator
  */
+@NotThreadSafe
 public class CommonsMapperIterator <SRCTYPE, ELEMENTTYPE> extends MapperIterator <SRCTYPE, ELEMENTTYPE> implements
                                    ICommonsIterableIterator <ELEMENTTYPE>
 {

@@ -26,6 +26,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.codec.DecodeException;
 import com.helger.base.codec.EncodeException;
 import com.helger.base.codec.IByteArrayCodec;
@@ -38,6 +39,7 @@ import com.helger.base.io.stream.StreamHelper;
  *
  * @author Philip Helger
  */
+@Immutable
 public class GZIPCodec implements IByteArrayCodec
 {
   /**

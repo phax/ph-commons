@@ -27,6 +27,7 @@ import com.helger.annotation.Nonnegative;
 import com.helger.annotation.RegEx;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.CGlobal;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
@@ -61,6 +62,7 @@ public final class RegExHelper
    *         returned as well since the text parameter is checked first.
    */
   @NonNull
+  @ReturnsMutableCopy
   public static String [] getSplitToArray (@Nullable final CharSequence sText, @NonNull @RegEx final String sRegEx)
   {
     if (sText == null)
@@ -85,6 +87,7 @@ public final class RegExHelper
    *         returned as well since the text parameter is checked first.
    */
   @NonNull
+  @ReturnsMutableCopy
   public static String [] getSplitToArray (@Nullable final CharSequence sText,
                                            @NonNull @RegEx final String sRegEx,
                                            @Nonnegative final int nLimit)
@@ -108,6 +111,7 @@ public final class RegExHelper
    *         returned as well since the text parameter is checked first.
    */
   @NonNull
+  @ReturnsMutableCopy
   public static ICommonsList <String> getSplitToList (@Nullable final CharSequence sText,
                                                       @NonNull @RegEx final String sRegEx)
   {
@@ -130,6 +134,7 @@ public final class RegExHelper
    *         returned as well since the text parameter is checked first.
    */
   @NonNull
+  @ReturnsMutableCopy
   public static ICommonsList <String> getSplitToList (@Nullable final CharSequence sText,
                                                       @NonNull @RegEx final String sRegEx,
                                                       @Nonnegative final int nLimit)
@@ -377,6 +382,7 @@ public final class RegExHelper
    *         array if the regular expression contains no capturing group.
    */
   @Nullable
+  @ReturnsMutableCopy
   public static String [] getAllMatchingGroupValues (@NonNull @RegEx final String sRegEx, @NonNull final String sValue)
   {
     final Matcher aMatcher = getMatcher (sRegEx, sValue);

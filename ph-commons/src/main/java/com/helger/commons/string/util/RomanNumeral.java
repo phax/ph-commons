@@ -212,7 +212,7 @@ public final class RomanNumeral
    * @return The integer value of the Roman numeral.
    */
   @Nonnegative
-  public static int romanStringToInt (final String sRoman)
+  public static int romanStringToInt (@NonNull final String sRoman)
   {
     return new RomanNumeral (sRoman)._asInt ();
   }

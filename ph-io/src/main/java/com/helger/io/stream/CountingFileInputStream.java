@@ -23,6 +23,7 @@ import java.io.IOException;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.statistics.api.IMutableStatisticsHandlerCounter;
 import com.helger.statistics.api.IMutableStatisticsHandlerSize;
 import com.helger.statistics.impl.StatisticsManager;
@@ -33,6 +34,7 @@ import com.helger.statistics.impl.StatisticsManager;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class CountingFileInputStream extends FileInputStream
 {
   private static final IMutableStatisticsHandlerSize STATS_READ_SIZE = StatisticsManager.getSizeHandler (CountingFileInputStream.class.getName () +

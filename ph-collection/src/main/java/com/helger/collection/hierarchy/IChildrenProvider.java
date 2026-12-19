@@ -19,6 +19,7 @@ package com.helger.collection.hierarchy;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.collection.commons.ICommonsCollection;
 
 /**
@@ -77,5 +78,6 @@ public interface IChildrenProvider <CHILDTYPE>
    *         {@link #hasChildren(Object)} with the same object returned <code>true</code>.
    */
   @Nullable
+  @ReturnsMutableCopy
   ICommonsCollection <? extends CHILDTYPE> getAllChildren (CHILDTYPE aCurrent);
 }

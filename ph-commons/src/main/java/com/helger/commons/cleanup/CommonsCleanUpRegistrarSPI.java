@@ -18,6 +18,7 @@ package com.helger.commons.cleanup;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.base.cleanup.ICleanUpRegistrarSPI;
 import com.helger.base.cleanup.ICleanUpRegistry;
@@ -30,6 +31,7 @@ import com.helger.commons.serialize.convert.SerializationConverterRegistry;
  * @author Philip Helger
  */
 @IsSPIImplementation
+@Immutable
 public final class CommonsCleanUpRegistrarSPI implements ICleanUpRegistrarSPI
 {
   /**

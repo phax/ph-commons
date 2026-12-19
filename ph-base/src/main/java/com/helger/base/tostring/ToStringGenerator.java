@@ -780,7 +780,7 @@ public final class ToStringGenerator
    * @return this for chaining
    */
   @NonNull
-  public ToStringGenerator appendPasswordIf (@NonNull final String sField, final BooleanSupplier aFilter)
+  public ToStringGenerator appendPasswordIf (@NonNull final String sField, @NonNull final BooleanSupplier aFilter)
   {
     return aFilter.getAsBoolean () ? appendPassword (sField) : this;
   }

@@ -125,7 +125,7 @@ public class XMLOffsetTime implements Temporal, TemporalAdjuster, Comparable <XM
    * @return the current time using the system clock, not null
    */
   @NonNull
-  public static XMLOffsetTime now (final ZoneId zone)
+  public static XMLOffsetTime now (@NonNull final ZoneId zone)
   {
     return now (Clock.system (zone));
   }

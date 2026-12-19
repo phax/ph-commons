@@ -22,6 +22,7 @@ import java.util.function.BiPredicate;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.UsedInGeneratedCode;
 
 /**
@@ -30,6 +31,7 @@ import com.helger.annotation.style.UsedInGeneratedCode;
  *
  * @author Philip Helger
  */
+@Immutable
 public class EqualsHelper
 {
   protected EqualsHelper ()

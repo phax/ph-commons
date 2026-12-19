@@ -21,6 +21,7 @@ import java.util.function.Predicate;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.collection.base.FilterIterator;
 import com.helger.collection.base.IIterableIterator;
 
@@ -31,6 +32,7 @@ import com.helger.collection.base.IIterableIterator;
  * @param <ELEMENTTYPE>
  *        The type to iterate
  */
+@NotThreadSafe
 public class CommonsFilterIterator <ELEMENTTYPE> extends FilterIterator <ELEMENTTYPE> implements
                                    ICommonsIterableIterator <ELEMENTTYPE>
 {

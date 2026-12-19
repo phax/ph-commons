@@ -21,6 +21,7 @@ import java.util.concurrent.ThreadFactory;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.builder.IResettableBuilder;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.ETriState;
@@ -39,6 +40,7 @@ import com.helger.base.state.ETriState;
  *
  * @version $Id: BasicThreadFactory.java 1583482 2014-03-31 22:54:57Z niallp $
  */
+@NotThreadSafe
 public class BasicThreadFactoryBuilder implements IResettableBuilder <BasicThreadFactory>
 {
   /** The wrapped factory. */

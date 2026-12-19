@@ -26,6 +26,7 @@ import javax.xml.stream.util.StreamReaderDelegate;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
@@ -44,6 +45,7 @@ import com.helger.collection.commons.ICommonsList;
  * @author Philip Helger
  * @since 12.9.0
  */
+@NotThreadSafe
 public class ShallowXMLStreamReader extends StreamReaderDelegate
 {
   private final IShallowElementSelector m_aSelector;

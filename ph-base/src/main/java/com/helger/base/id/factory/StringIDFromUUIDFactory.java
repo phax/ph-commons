@@ -20,6 +20,7 @@ import java.util.UUID;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -29,6 +30,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @author Philip Helger
  * @since 11.2.4
  */
+@Immutable
 public class StringIDFromUUIDFactory implements IStringIDFactory
 {
   public static final StringIDFromUUIDFactory INSTANCE = new StringIDFromUUIDFactory ();

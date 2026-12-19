@@ -28,6 +28,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.annotation.style.UsedInGeneratedCode;
 import com.helger.base.enforce.ValueEnforcer;
 
@@ -164,6 +165,7 @@ public final class GenericReflection
    * @return A non-<code>null</code> array of classes.
    */
   @NonNull
+  @ReturnsMutableCopy
   public static Class <?> [] getClassArray (@Nullable final Object... aObjs)
   {
     if (aObjs == null || aObjs.length == 0)
@@ -376,7 +378,7 @@ public final class GenericReflection
    */
   @NonNull
   public static <DATATYPE> Constructor <DATATYPE> findConstructor (@NonNull final DATATYPE aObj,
-                                                                   final Class <?>... aCtorArgs) throws NoSuchMethodException
+                                                                   final Class <?> @Nullable ... aCtorArgs) throws NoSuchMethodException
   {
     return uncheckedCast (aObj.getClass ().getConstructor (aCtorArgs));
   }

@@ -25,6 +25,7 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
@@ -35,6 +36,7 @@ import com.helger.collection.CollectionHelper;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class CollectionCommonsHelper
 {
   @PresentForCodeCoverage

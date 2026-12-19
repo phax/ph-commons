@@ -26,6 +26,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.codec.DecodeException;
 import com.helger.base.codec.EncodeException;
 import com.helger.base.codec.ICharArrayCodec;
@@ -38,6 +39,7 @@ import com.helger.base.string.StringHelper;
  * @author Philip Helger
  * @since 9.3.6
  */
+@Immutable
 public class RFC2616Codec implements ICharArrayCodec
 {
   private static final char QUOTE_CHAR = '"';

@@ -23,6 +23,8 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.CommonsArrayList;
@@ -36,6 +38,7 @@ import com.helger.collection.commons.ICommonsList;
  * @author Rainer Pruy
  * @author Philip Helger
  */
+@NotThreadSafe
 public class CSVParser
 {
   /**
@@ -259,6 +262,7 @@ public class CSVParser
    *         if bad things happen during the read
    */
   @Nullable
+  @ReturnsMutableCopy
   public ICommonsList <String> parseLineMulti (@Nullable final String sNextLine) throws IOException
   {
     return _parseLine (sNextLine, true);
@@ -275,6 +279,7 @@ public class CSVParser
    *         if bad things happen during the read
    */
   @Nullable
+  @ReturnsMutableCopy
   public ICommonsList <String> parseLine (@Nullable final String sNextLine) throws IOException
   {
     return _parseLine (sNextLine, false);

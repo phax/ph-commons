@@ -19,6 +19,7 @@ package com.helger.graph.simple;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.graph.IMutableGraphNode;
 import com.helger.graph.IMutableGraphObjectFactory;
 import com.helger.graph.IMutableGraphRelation;
@@ -31,6 +32,7 @@ import com.helger.graph.impl.GraphRelationFast;
  *
  * @author Philip Helger
  */
+@Immutable
 public class SimpleGraphObjectFastFactory implements IMutableGraphObjectFactory
 {
   /** {@inheritDoc} */

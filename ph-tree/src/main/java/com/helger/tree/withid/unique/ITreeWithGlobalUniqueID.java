@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.state.EChange;
 import com.helger.collection.commons.ICommonsCollection;
 import com.helger.collection.hierarchy.IChildrenProviderWithID;
@@ -83,12 +84,14 @@ public interface ITreeWithGlobalUniqueID <KEYTYPE, DATATYPE, ITEMTYPE extends IT
    * @return A non-<code>null</code> collection of all items.
    */
   @NonNull
+  @ReturnsMutableCopy
   ICommonsCollection <ITEMTYPE> getAllItems ();
 
   /**
    * @return A non-<code>null</code> collection of all item datas.
    */
   @NonNull
+  @ReturnsMutableCopy
   ICommonsCollection <DATATYPE> getAllItemDatas ();
 
   /**

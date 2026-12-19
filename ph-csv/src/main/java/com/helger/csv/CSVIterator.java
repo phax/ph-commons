@@ -23,6 +23,8 @@ import java.util.NoSuchElementException;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.commons.ICommonsList;
 
@@ -32,6 +34,7 @@ import com.helger.collection.commons.ICommonsList;
  * @author OpenCSV
  * @author Philip Helger
  */
+@NotThreadSafe
 public class CSVIterator implements Iterator <ICommonsList <String>>
 {
   private final CSVReader m_aReader;
@@ -67,6 +70,7 @@ public class CSVIterator implements Iterator <ICommonsList <String>>
    * @return The next element of the iterator. Never <code>null</code>.
    */
   @NonNull
+  @ReturnsMutableCopy
   public ICommonsList <String> next ()
   {
     final ICommonsList <String> ret = m_aNextLine;

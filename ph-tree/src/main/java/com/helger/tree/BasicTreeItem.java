@@ -112,7 +112,7 @@ public class BasicTreeItem <DATATYPE, ITEMTYPE extends ITreeItem <DATATYPE, ITEM
    * @return <code>true</code> if the ID is valid, <code>false</code> otherwise.
    */
   @OverrideOnDemand
-  protected boolean isValidData (final DATATYPE aData)
+  protected boolean isValidData (@Nullable final DATATYPE aData)
   {
     return true;
   }

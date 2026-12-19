@@ -22,6 +22,7 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.settings.ISettings;
@@ -41,6 +42,7 @@ import com.helger.xml.microdom.convert.IMicroTypeConverter;
  * @param <T>
  *        The concrete settings type.
  */
+@Immutable
 public class SettingsMicroDocumentConverter <T extends ISettings> implements IMicroTypeConverter <T>
 {
   private static final String ELEMENT_SETTING = "setting";

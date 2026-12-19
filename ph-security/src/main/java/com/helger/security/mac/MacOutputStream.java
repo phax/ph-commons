@@ -25,6 +25,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillCloseWhenClosed;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.stream.WrappedOutputStream;
 import com.helger.base.tostring.ToStringGenerator;
@@ -43,6 +44,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @author Philip Helger
  * @since 9.1.7
  */
+@NotThreadSafe
 public class MacOutputStream extends WrappedOutputStream
 {
   public static final boolean DEFAULT_ON = true;

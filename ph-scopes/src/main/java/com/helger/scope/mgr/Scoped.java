@@ -19,6 +19,7 @@ package com.helger.scope.mgr;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.scope.IRequestScope;
 
 /**
@@ -28,6 +29,7 @@ import com.helger.scope.IRequestScope;
  * @author Philip Helger
  * @since 9.0.0
  */
+@NotThreadSafe
 public class Scoped implements AutoCloseable
 {
   private IRequestScope m_aRequestScope;

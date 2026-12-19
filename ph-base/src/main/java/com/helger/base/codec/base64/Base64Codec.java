@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.codec.DecodeException;
@@ -39,6 +40,7 @@ import com.helger.base.numeric.MathHelper;
  *
  * @author Philip Helger
  */
+@Immutable
 public class Base64Codec implements IByteArrayCodec
 {
   /**

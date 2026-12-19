@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.string.StringHex;
 
@@ -28,6 +29,7 @@ import com.helger.base.string.StringHex;
  *
  * @author Philip Helger
  */
+@Immutable
 public final class ObjectHelper
 {
   @PresentForCodeCoverage

@@ -23,6 +23,7 @@ import java.security.cert.X509Certificate;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
 import com.helger.base.io.stream.StringInputStream;
 
@@ -33,6 +34,7 @@ import com.helger.base.io.stream.StringInputStream;
  * @author Philip Helger
  * @since 12.1.1
  */
+@NotThreadSafe
 public class CertificateDecodeHelper
 {
   public static final boolean DEFAULT_PEM_ENCODED = false;

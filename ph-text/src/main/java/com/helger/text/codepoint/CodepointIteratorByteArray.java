@@ -21,9 +21,12 @@ import java.nio.charset.Charset;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * @author Apache Abdera
  */
+@NotThreadSafe
 public class CodepointIteratorByteArray extends CodepointIteratorByteBuffer
 {
   /**

@@ -25,6 +25,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
 import com.helger.base.string.StringImplode;
@@ -40,6 +41,7 @@ import com.helger.collection.commons.ICommonsSet;
  *
  * @author Philip Helger
  */
+@NotThreadSafe ("Uses the passed mutable Options without a copy")
 public class CmdLineParser
 {
   public static final String PREFIX_SHORT_OPT = "-";

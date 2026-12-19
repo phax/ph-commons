@@ -19,6 +19,7 @@ package com.helger.json;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.trait.ITypeConverterTo;
 import com.helger.json.convert.JsonConverter;
 
@@ -27,6 +28,7 @@ import com.helger.json.convert.JsonConverter;
  *
  * @author Philip Helger
  */
+@Immutable
 public class TypeConverterToIJson implements ITypeConverterTo <IJson>
 {
   public static final TypeConverterToIJson INSTANCE = new TypeConverterToIJson ();

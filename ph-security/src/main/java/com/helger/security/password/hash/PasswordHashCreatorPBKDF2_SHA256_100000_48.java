@@ -16,6 +16,8 @@
  */
 package com.helger.security.password.hash;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * The recommended implementation of {@link IPasswordHashCreator} that requires a salt and uses the
  * PBKDF2 algorithm with 100000 iterations and 48 bytes hash size.<br>
@@ -24,6 +26,7 @@ package com.helger.security.password.hash;
  * @author Philip Helger
  * @since 12.2.1
  */
+@Immutable
 public final class PasswordHashCreatorPBKDF2_SHA256_100000_48 extends AbstractPasswordHashCreatorPBKDF2
 {
   public static final String ALGORITHM = "PBKDF2_SHA256_100000_48";

@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.ICommonsIterableIterator;
@@ -33,6 +34,7 @@ import com.helger.collection.commons.ICommonsIterableIterator;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class NodeListIterator implements ICommonsIterableIterator <Node>
 {
   private final NodeList m_aNL;

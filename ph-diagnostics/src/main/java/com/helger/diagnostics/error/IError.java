@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.style.MustImplementEqualsAndHashcode;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.location.ILocation;
 import com.helger.base.location.SimpleLocation;
 import com.helger.diagnostics.error.level.IHasErrorLevelComparable;
@@ -167,6 +168,7 @@ public interface IError extends IHasErrorLevelComparable <IError>, IHasErrorID, 
    * @see #getLinkedException()
    */
   @Nullable
+  @ReturnsMutableCopy
   default StackTraceElement [] getLinkedExceptionStackTrace ()
   {
     final Throwable t = getLinkedException ();

@@ -18,6 +18,7 @@ package com.helger.xml.microdom.serialize;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.xml.EXMLParserFeature;
 import com.helger.xml.serialize.read.SAXReaderSettings;
 
@@ -27,6 +28,7 @@ import com.helger.xml.serialize.read.SAXReaderSettings;
  * @author Philip Helger
  * @since 12.2.2
  */
+@NotThreadSafe
 public class MicroReaderSettings extends SAXReaderSettings implements IMicroReaderSettings
 {
   private boolean m_bSaveNamespaceDeclarations = false;

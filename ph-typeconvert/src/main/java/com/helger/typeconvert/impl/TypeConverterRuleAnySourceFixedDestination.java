@@ -21,6 +21,7 @@ import java.util.function.Function;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -32,6 +33,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @param <DST>
  *        Destination type
  */
+@Immutable
 public class TypeConverterRuleAnySourceFixedDestination <DST> extends AbstractTypeConverterRule <Object, DST>
 {
   private final Class <DST> m_aDstClass;

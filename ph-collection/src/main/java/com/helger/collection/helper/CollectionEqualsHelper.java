@@ -166,7 +166,7 @@ public final class CollectionEqualsHelper
    * @return <code>true</code> if both iterators have the same number of elements and all elements
    *         are equal in order.
    */
-  public static <T> boolean equalsIterator (@NonNull final Iterator <T> aIter1, final Iterator <?> aIter2)
+  public static <T> boolean equalsIterator (@NonNull final Iterator <T> aIter1, @NonNull final Iterator <?> aIter2)
   {
     while (aIter1.hasNext ())
     {
@@ -197,7 +197,8 @@ public final class CollectionEqualsHelper
    *         elements are equal in order.
    * @since 12.6.0
    */
-  public static <T> boolean equalsEnumeration (@NonNull final Enumeration <T> aEnum1, final Enumeration <?> aEnum2)
+  public static <T> boolean equalsEnumeration (@NonNull final Enumeration <T> aEnum1,
+                                               @NonNull final Enumeration <?> aEnum2)
   {
     while (aEnum1.hasMoreElements ())
     {
@@ -230,7 +231,8 @@ public final class CollectionEqualsHelper
    *             contains a typo
    */
   @Deprecated (forRemoval = true, since = "12.6.0")
-  public static <T> boolean equalsEumeration (@NonNull final Enumeration <T> aEnum1, final Enumeration <?> aEnum2)
+  public static <T> boolean equalsEumeration (@NonNull final Enumeration <T> aEnum1,
+                                              @NonNull final Enumeration <?> aEnum2)
   {
     return equalsEnumeration (aEnum1, aEnum2);
   }

@@ -158,7 +158,7 @@ public class IntObjectMap <T> implements IHasSize, ICloneable <IntObjectMap <T>>
    * @return The associated value or the default value if not found.
    */
   @Nullable
-  public T get (final int key, final T aDefault)
+  public T get (final int key, @Nullable final T aDefault)
   {
     if (key == FREE_KEY)
       return m_bHasFreeKey ? m_aFreeValue : aDefault;
@@ -205,7 +205,7 @@ public class IntObjectMap <T> implements IHasSize, ICloneable <IntObjectMap <T>>
    * @return The previous value associated with the key, or <code>null</code> if there was none.
    */
   @Nullable
-  public T put (final int key, final T value)
+  public T put (final int key, @Nullable final T value)
   {
     if (key == FREE_KEY)
     {

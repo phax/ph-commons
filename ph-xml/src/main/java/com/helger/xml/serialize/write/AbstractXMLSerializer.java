@@ -32,6 +32,7 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.nonblocking.NonBlockingBufferedWriter;
@@ -54,6 +55,7 @@ import com.helger.xml.namespace.IIterableNamespaceContext;
  * @param <NODETYPE>
  *        The DOM node type to use
  */
+@NotThreadSafe
 public abstract class AbstractXMLSerializer <NODETYPE>
 {
   /**

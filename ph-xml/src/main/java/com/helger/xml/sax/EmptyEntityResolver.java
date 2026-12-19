@@ -20,11 +20,14 @@ import org.jspecify.annotations.NonNull;
 import org.xml.sax.EntityResolver;
 import org.xml.sax.InputSource;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * Special {@link EntityResolver} implementation that always delivers an empty document.
  *
  * @author Philip Helger
  */
+@Immutable
 public class EmptyEntityResolver implements EntityResolver
 {
   /** {@inheritDoc} */

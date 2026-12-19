@@ -23,11 +23,14 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
+
 /**
  * A logging implementation of the {@link IFileOperationCallback} interface.
  *
  * @author Philip Helger
  */
+@Immutable
 public class LoggingFileOperationCallback implements IFileOperationCallback
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (LoggingFileOperationCallback.class);

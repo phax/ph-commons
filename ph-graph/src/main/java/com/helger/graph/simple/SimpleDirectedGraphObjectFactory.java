@@ -19,6 +19,7 @@ package com.helger.graph.simple;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.graph.IMutableDirectedGraphNode;
 import com.helger.graph.IMutableDirectedGraphObjectFactory;
 import com.helger.graph.IMutableDirectedGraphRelation;
@@ -31,6 +32,7 @@ import com.helger.graph.impl.DirectedGraphRelation;
  *
  * @author Philip Helger
  */
+@Immutable
 public class SimpleDirectedGraphObjectFactory implements IMutableDirectedGraphObjectFactory
 {
   /** {@inheritDoc} */

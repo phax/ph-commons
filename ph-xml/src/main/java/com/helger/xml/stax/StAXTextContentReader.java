@@ -25,6 +25,7 @@ import javax.xml.stream.XMLStreamReader;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -45,6 +46,7 @@ import com.helger.base.enforce.ValueEnforcer;
  * @author Philip Helger
  * @since 12.9.0
  */
+@NotThreadSafe
 public class StAXTextContentReader extends Reader
 {
   private final XMLStreamReader m_aReader;

@@ -32,6 +32,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.WillNotClose;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.io.nonblocking.NonBlockingBufferedWriter;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.base.string.StringHex;
@@ -73,6 +74,7 @@ import com.helger.base.system.ENewLineMode;
  * @author Xueming Shen
  * @author Philip Helger
  */
+@NotThreadSafe
 public class NonBlockingProperties extends LinkedHashMap <String, String>
 {
   // No logger here!
@@ -125,7 +127,7 @@ public class NonBlockingProperties extends LinkedHashMap <String, String>
    * @since 1.2
    */
   @Nullable
-  public String setProperty (final String sKey, final String sValue)
+  public String setProperty (@NonNull final String sKey, @Nullable final String sValue)
   {
     return put (sKey, sValue);
   }
@@ -261,7 +263,7 @@ public class NonBlockingProperties extends LinkedHashMap <String, String>
    *         if a malformed Unicode escape appears in the input.
    * @since 1.6
    */
-  public void load (@WillNotClose final Reader aReader) throws IOException
+  public void load (@NonNull @WillNotClose final Reader aReader) throws IOException
   {
     _load (new LineReader (aReader));
   }
@@ -284,7 +286,7 @@ public class NonBlockingProperties extends LinkedHashMap <String, String>
    *         if the input stream contains a malformed Unicode escape sequence.
    * @since 1.2
    */
-  public void load (@WillNotClose final InputStream aIS) throws IOException
+  public void load (@NonNull @WillNotClose final InputStream aIS) throws IOException
   {
     _load (new LineReader (aIS));
   }

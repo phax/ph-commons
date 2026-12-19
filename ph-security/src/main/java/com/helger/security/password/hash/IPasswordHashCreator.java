@@ -17,6 +17,7 @@
 package com.helger.security.password.hash;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.security.password.salt.IPasswordSalt;
@@ -52,5 +53,5 @@ public interface IPasswordHashCreator
    * @return The String representation of the password hash. Must be valid to encode in UTF-8.
    */
   @NonNull
-  String createPasswordHash (IPasswordSalt aSalt, @NonNull String sPlainTextPassword);
+  String createPasswordHash (@Nullable IPasswordSalt aSalt, @NonNull String sPlainTextPassword);
 }

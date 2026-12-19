@@ -22,11 +22,14 @@ import org.slf4j.LoggerFactory;
 import org.w3c.dom.ls.LSInput;
 import org.w3c.dom.ls.LSResourceResolver;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+
 /**
  * A logging only {@link LSResourceResolver} implementation.
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class LoggingLSResourceResolver extends AbstractLSResourceResolver
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (LoggingLSResourceResolver.class);

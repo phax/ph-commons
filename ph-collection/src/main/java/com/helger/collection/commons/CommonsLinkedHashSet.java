@@ -24,6 +24,7 @@ import java.util.function.Predicate;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.array.ArrayHelper;
 import com.helger.collection.CollectionHelper;
@@ -35,6 +36,7 @@ import com.helger.collection.CollectionHelper;
  * @param <ELEMENTTYPE>
  *        Set element type
  */
+@NotThreadSafe
 public class CommonsLinkedHashSet <ELEMENTTYPE> extends LinkedHashSet <ELEMENTTYPE> implements
                                   ICommonsOrderedSet <ELEMENTTYPE>
 {

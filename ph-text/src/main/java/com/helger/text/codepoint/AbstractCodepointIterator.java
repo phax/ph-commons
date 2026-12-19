@@ -24,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 
 /**
@@ -32,6 +33,7 @@ import com.helger.base.enforce.ValueEnforcer;
  * @author Apache Abdera
  * @author Philip Helger
  */
+@NotThreadSafe
 public abstract class AbstractCodepointIterator implements ICodepointIterator
 {
   protected int m_nPosition = -1;

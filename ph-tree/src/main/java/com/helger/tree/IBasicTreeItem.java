@@ -20,6 +20,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.state.ESuccess;
 import com.helger.base.trait.IGenericImplTrait;
 import com.helger.collection.commons.ICommonsList;
@@ -71,6 +72,7 @@ public interface IBasicTreeItem <DATATYPE, ITEMTYPE extends IBasicTreeItem <DATA
    *         check for the existence.
    */
   @Nullable
+  @ReturnsMutableCopy
   ICommonsList <DATATYPE> getAllChildDatas ();
 
   /**

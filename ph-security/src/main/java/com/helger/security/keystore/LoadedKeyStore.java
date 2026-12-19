@@ -22,6 +22,8 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.state.ISuccessIndicator;
 import com.helger.base.tostring.ToStringGenerator;
@@ -32,6 +34,7 @@ import com.helger.text.util.TextHelper;
  *
  * @author Philip Helger
  */
+@NotThreadSafe ("Hands out the mutable key store")
 public class LoadedKeyStore implements ISuccessIndicator
 {
   private final KeyStore m_aKeyStore;
@@ -54,7 +57,7 @@ public class LoadedKeyStore implements ISuccessIndicator
   {
     m_aKeyStore = aKeyStore;
     m_eError = eError;
-    m_aErrorParams = aErrorParams;
+    m_aErrorParams = ArrayHelper.getCopy (aErrorParams);
   }
 
   /**
@@ -91,6 +94,7 @@ public class LoadedKeyStore implements ISuccessIndicator
    *         <code>null</code> in case of success.
    */
   @Nullable
+  @ReturnsMutableCopy
   public String [] getErrorParams ()
   {
     return m_eError == null ? null : ArrayHelper.getCopy (m_aErrorParams);

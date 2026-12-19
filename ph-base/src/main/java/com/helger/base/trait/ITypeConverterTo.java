@@ -16,6 +16,8 @@
  */
 package com.helger.base.trait;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * A generic dummy interface to convert any data type and especially primitive types to a certain
  * destination type.
@@ -105,5 +107,5 @@ public interface ITypeConverterTo <DSTTYPE>
    *        Source value
    * @return Converted destination type
    */
-  DSTTYPE convert (Object value);
+  DSTTYPE convert (@Nullable Object value);
 }

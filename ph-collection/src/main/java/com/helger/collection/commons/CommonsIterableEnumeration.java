@@ -21,6 +21,7 @@ import java.util.NoSuchElementException;
 
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.tostring.ToStringGenerator;
 
 /**
@@ -30,6 +31,7 @@ import com.helger.base.tostring.ToStringGenerator;
  * @param <ELEMENTTYPE>
  *        The element type to be enumerated.
  */
+@NotThreadSafe
 public class CommonsIterableEnumeration <ELEMENTTYPE> implements ICommonsIterableIterator <ELEMENTTYPE>
 {
   private final Enumeration <? extends ELEMENTTYPE> m_aEnum;

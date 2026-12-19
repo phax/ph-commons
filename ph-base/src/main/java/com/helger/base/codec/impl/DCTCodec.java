@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.codec.DecodeException;
 import com.helger.base.codec.IByteArrayDecoder;
@@ -36,6 +37,7 @@ import com.helger.base.io.nonblocking.NonBlockingByteArrayInputStream;
  *
  * @author Philip Helger
  */
+@Immutable
 public class DCTCodec implements IByteArrayDecoder
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (DCTCodec.class);

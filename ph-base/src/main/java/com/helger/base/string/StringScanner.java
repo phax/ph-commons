@@ -112,7 +112,7 @@ public class StringScanner
    *        The characters to search for.
    * @return The index of the first match, or -1 if none of the characters was found.
    */
-  public int findFirstIndex (final char... aChars)
+  public int findFirstIndex (final char @NonNull ... aChars)
   {
     int ret = -1;
     for (final char c : aChars)

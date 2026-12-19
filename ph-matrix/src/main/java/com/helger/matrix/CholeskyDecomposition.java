@@ -18,7 +18,9 @@ package com.helger.matrix;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.equals.EqualsHelper;
 
 /**
@@ -30,6 +32,7 @@ import com.helger.base.equals.EqualsHelper;
  * If the matrix is not symmetric or positive definite, the constructor returns a partial
  * decomposition and sets an internal flag that may be queried by the isSPD() method.
  */
+@NotThreadSafe ("getL () shares the internal array")
 public class CholeskyDecomposition
 {
   /**
@@ -128,10 +131,15 @@ public class CholeskyDecomposition
   /**
    * Return triangular factor.
    *
+   * <p>
+   * <b>Warning:</b> for speed, the returned matrix shares its data with this decomposition and is
+   * not a copy. Changing the returned matrix also changes this decomposition.
+   * </p>
+   *
    * @return L
    */
   @NonNull
-  @ReturnsMutableCopy
+  @ReturnsMutableObject ("For speed")
   public Matrix getL ()
   {
     return new Matrix (m_aData, m_nDim, m_nDim);

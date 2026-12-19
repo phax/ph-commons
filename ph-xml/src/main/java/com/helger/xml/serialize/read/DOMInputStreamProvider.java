@@ -21,6 +21,7 @@ import java.nio.charset.Charset;
 import org.jspecify.annotations.NonNull;
 import org.w3c.dom.Node;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.io.streamprovider.StringInputStreamProvider;
 import com.helger.xml.serialize.write.IXMLWriterSettings;
 import com.helger.xml.serialize.write.XMLWriter;
@@ -32,6 +33,7 @@ import com.helger.xml.serialize.write.XMLWriterSettings;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class DOMInputStreamProvider extends StringInputStreamProvider
 {
   /**

@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
@@ -37,6 +38,7 @@ import com.helger.collection.base.IIterableIterator;
  * @param <ELEMENTTYPE>
  *        Type of object to iterate.
  */
+@NotThreadSafe
 public final class ArrayIterator <ELEMENTTYPE> implements IIterableIterator <ELEMENTTYPE>
 {
   private final ELEMENTTYPE [] m_aArray;

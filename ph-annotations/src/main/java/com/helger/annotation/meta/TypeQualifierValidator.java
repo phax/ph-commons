@@ -20,6 +20,7 @@ package com.helger.annotation.meta;
 import java.lang.annotation.Annotation;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 /**
  * @author Findbugs JSR 305
@@ -41,5 +42,5 @@ public interface TypeQualifierValidator <A extends Annotation>
    *         type qualifier
    */
   @NonNull
-  When forConstantValue (@NonNull A annotation, Object value);
+  When forConstantValue (@NonNull A annotation, @Nullable Object value);
 }

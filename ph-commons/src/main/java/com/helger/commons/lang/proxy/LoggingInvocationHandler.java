@@ -28,6 +28,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.reflection.GenericReflection;
 import com.helger.base.string.StringHex;
@@ -38,6 +39,7 @@ import com.helger.base.string.StringHex;
  *
  * @author Philip Helger
  */
+@NotThreadSafe
 public class LoggingInvocationHandler implements InvocationHandler
 {
   public static final boolean DEFAULT_PROXY_RETURN_VALUES = true;

@@ -28,6 +28,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.annotation.style.ReturnsMutableCopy;
+import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.clone.ICloneable;
 import com.helger.base.state.EChange;
 
@@ -307,6 +308,7 @@ public interface ICommonsList <ELEMENTTYPE> extends
    * @return this for chaining
    */
   @NonNull
+  @ReturnsMutableObject
   default ICommonsList <ELEMENTTYPE> getSortedInline (@NonNull final Comparator <? super ELEMENTTYPE> aComparator)
   {
     sort (aComparator);
@@ -319,6 +321,7 @@ public interface ICommonsList <ELEMENTTYPE> extends
    * @return this for chaining
    */
   @NonNull
+  @ReturnsMutableObject
   default ICommonsList <ELEMENTTYPE> reverse ()
   {
     Collections.reverse (this);
@@ -336,6 +339,7 @@ public interface ICommonsList <ELEMENTTYPE> extends
    * @since 8.6.0
    */
   @NonNull
+  @ReturnsMutableObject
   default ICommonsList <ELEMENTTYPE> swapItems (final int nFirstIndex, final int nSecondIndex)
   {
     if (nFirstIndex != nSecondIndex)

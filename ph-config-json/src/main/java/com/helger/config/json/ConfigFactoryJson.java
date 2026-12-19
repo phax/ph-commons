@@ -20,6 +20,7 @@ import java.nio.charset.StandardCharsets;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.classloader.ClassLoaderHelper;
 import com.helger.base.enforce.ValueEnforcer;
@@ -35,6 +36,7 @@ import com.helger.io.resource.URLResource;
  * @author Philip Helger
  * @since v12.0.0
  */
+@Immutable
 public final class ConfigFactoryJson
 {
   public static final String PRIVATE_APPLICATION_JSON_NAME = "private-application.json";
