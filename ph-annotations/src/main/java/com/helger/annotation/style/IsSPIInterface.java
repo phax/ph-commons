@@ -28,6 +28,8 @@ import java.lang.annotation.Target;
  * {@link java.util.ServiceLoader}. This implies that the package and source file name should never
  * change. SPI interfaces should also have the suffix SPI in their name (e.g.
  * <code>IServiceSPI</code>).
+ * <p>
+ * The optional {@link #threadSafety()} states whether implementations must be thread-safe.
  *
  * @author Philip Helger
  * @see IsSPIImplementation
@@ -38,4 +40,11 @@ import java.lang.annotation.Target;
 public @interface IsSPIInterface
 {
   String value() default "";
+
+  /**
+   * @return The thread-safety requirement for all implementations of the annotated SPI interface.
+   *         Defaults to {@link ESPIThreadSafety#UNSPECIFIED}. Never <code>null</code>.
+   * @since 12.9.5
+   */
+  ESPIThreadSafety threadSafety() default ESPIThreadSafety.UNSPECIFIED;
 }

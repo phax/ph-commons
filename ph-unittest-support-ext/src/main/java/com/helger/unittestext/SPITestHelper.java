@@ -25,6 +25,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.annotation.style.ESPIThreadSafety;
 import com.helger.annotation.style.IsSPIImplementation;
 import com.helger.annotation.style.IsSPIInterface;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -89,6 +92,45 @@ public final class SPITestHelper
   }
 
   /**
+   * Check if an SPI implementation fulfils the thread-safety requirement of its SPI interface
+   * ({@link IsSPIInterface#threadSafety()}). If the interface requires thread-safe implementations,
+   * the implementation class or its nearest superclass with a thread-safety annotation must be
+   * annotated {@link ThreadSafe} or {@link Immutable}. A subclass without an own annotation keeps
+   * the contract of its superclass.
+   *
+   * @param aInterfaceClass
+   *        The SPI interface. May not be <code>null</code>.
+   * @param aImplClass
+   *        The SPI implementation class. May not be <code>null</code>.
+   * @return <code>true</code> if the requirement is fulfilled or the interface has no requirement,
+   *         <code>false</code> if the interface requires thread-safe implementations and the
+   *         implementation is not declared thread-safe.
+   * @since 12.9.5
+   */
+  public static boolean isThreadSafetyRequirementFulfilled (@NonNull final Class <?> aInterfaceClass,
+                                                            @NonNull final Class <?> aImplClass)
+  {
+    ValueEnforcer.notNull (aInterfaceClass, "InterfaceClass");
+    ValueEnforcer.notNull (aImplClass, "ImplClass");
+
+    final IsSPIInterface aSPIInterface = aInterfaceClass.getAnnotation (IsSPIInterface.class);
+    if (aSPIInterface == null || aSPIInterface.threadSafety () != ESPIThreadSafety.REQUIRED)
+      return true;
+
+    // The nearest class with a thread-safety annotation decides
+    Class <?> aClass = aImplClass;
+    while (aClass != null && aClass != Object.class)
+    {
+      if (aClass.getAnnotation (ThreadSafe.class) != null || aClass.getAnnotation (Immutable.class) != null)
+        return true;
+      if (aClass.getAnnotation (NotThreadSafe.class) != null)
+        return false;
+      aClass = aClass.getSuperclass ();
+    }
+    return false;
+  }
+
+  /**
    * Test if all SPI configurations and implementations are correctly configured.
    *
    * @param sBaseDir
@@ -122,10 +164,11 @@ public final class SPITestHelper
           final String sInterfaceClassName = aFile.getName ();
 
           // Check if interface exists
+          Class <?> aInterfaceClass = null;
           if (bDoResolve)
             try
             {
-              final Class <?> aInterfaceClass = aCL.loadClass (sInterfaceClassName);
+              aInterfaceClass = aCL.loadClass (sInterfaceClassName);
               if (sInterfaceClassName.startsWith ("com.helger.") &&
                   aInterfaceClass.getAnnotation (IsSPIInterface.class) == null)
                 LOGGER.warn (aInterfaceClass + " should have the @IsSPIInterface annotation");
@@ -162,6 +205,11 @@ public final class SPITestHelper
                     final Class <?> aImplClass = aCL.loadClass (sImplClassName);
                     if (aImplClass.getAnnotation (IsSPIImplementation.class) == null)
                       LOGGER.warn (aImplClass + " should have the @IsSPIImplementation annotation");
+                    if (aInterfaceClass != null && !isThreadSafetyRequirementFulfilled (aInterfaceClass, aImplClass))
+                      LOGGER.warn (aImplClass +
+                                   " should have the @ThreadSafe or @Immutable annotation, because " +
+                                   aInterfaceClass +
+                                   " requires thread-safe implementations");
                     ++nCount;
                     aAllImplementations.computeIfAbsent (sInterfaceClassName, x -> new CommonsTreeSet <> ())
                                        .add (sImplClassName);

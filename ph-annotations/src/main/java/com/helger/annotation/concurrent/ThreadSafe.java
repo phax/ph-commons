@@ -28,6 +28,9 @@ import java.lang.annotation.Target;
  * accesses (reads and writes to public fields, calls to public methods) may put the object into an
  * invalid state, regardless of the interleaving of those actions by the runtime, and without
  * requiring any additional synchronization or coordination on the part of the caller.
+ * <p>
+ * Since 12.9.5 the annotation has runtime retention, so that it can be checked via reflection
+ * (e.g. by the SPI test helper of ph-unittest-support-ext).
  *
  * @author Findbugs JSR 305
  * @since 12.0.0 in this package
@@ -35,7 +38,7 @@ import java.lang.annotation.Target;
  */
 @Documented
 @Target (ElementType.TYPE)
-@Retention (RetentionPolicy.CLASS)
+@Retention (RetentionPolicy.RUNTIME)
 public @interface ThreadSafe
 {
   /**

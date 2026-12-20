@@ -34,13 +34,16 @@ import java.lang.annotation.Target;
  * <p>
  * Immutable objects are inherently thread-safe; they may be passed between threads or published
  * without synchronization.
+ * <p>
+ * Since 12.9.5 the annotation has runtime retention, so that it can be checked via reflection
+ * (e.g. by the SPI test helper of ph-unittest-support-ext).
  *
  * @author Findbugs JSR 305
  * @since 12.0.0 in this package
  */
 @Documented
 @Target (ElementType.TYPE)
-@Retention (RetentionPolicy.CLASS)
+@Retention (RetentionPolicy.RUNTIME)
 public @interface Immutable
 {
   /**
