@@ -31,6 +31,7 @@ import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.annotation.style.VisibleForTesting;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EChange;
@@ -243,6 +244,7 @@ public class MappedCache <KEYTYPE, KEYSTORETYPE, VALUETYPE> implements IMutableC
    * </p>
    */
   @Deprecated (forRemoval = true, since = "12.3.0")
+  @UnsupportedOperation
   public void iterateCacheKey (@NonNull final Consumer <? super KEYTYPE> aConsumer)
   {
     throw new UnsupportedOperationException ("The cache '" +
@@ -259,6 +261,7 @@ public class MappedCache <KEYTYPE, KEYSTORETYPE, VALUETYPE> implements IMutableC
    * </p>
    */
   @Deprecated (forRemoval = true, since = "12.3.0")
+  @UnsupportedOperation
   public void iterateCache (@NonNull final BiConsumer <? super KEYTYPE, ? super VALUETYPE> aConsumer)
   {
     throw new UnsupportedOperationException ("The cache '" +

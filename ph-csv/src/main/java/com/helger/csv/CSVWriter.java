@@ -111,7 +111,8 @@ public class CSVWriter implements Closeable, Flushable
   public CSVWriter setSeparatorChar (final char cSeparator)
   {
     if (cSeparator == CCSV.NULL_CHARACTER)
-      throw new UnsupportedOperationException ("The separator character must be defined!");
+      throw new IllegalArgumentException ("The separator character must be defined!");
+
     m_cSeparatorChar = cSeparator;
     return this;
   }

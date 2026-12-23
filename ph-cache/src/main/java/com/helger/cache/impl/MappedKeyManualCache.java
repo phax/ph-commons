@@ -28,6 +28,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EChange;
 import com.helger.cache.IMutableCacheWithExpiration;
@@ -110,6 +111,7 @@ public class MappedKeyManualCache <KEYTYPE, KEYSTORETYPE, VALUETYPE> implements
    * Use {@link #iterateStorageCacheKey(Consumer)} to iterate the storage keys instead.
    * </p>
    */
+  @UnsupportedOperation
   public void iterateCacheKey (@NonNull final Consumer <? super KEYTYPE> aConsumer)
   {
     throw new UnsupportedOperationException ("The cache '" +
@@ -137,6 +139,7 @@ public class MappedKeyManualCache <KEYTYPE, KEYSTORETYPE, VALUETYPE> implements
    * Use {@link #iterateStorageCache(BiConsumer)} to iterate the storage keys instead.
    * </p>
    */
+  @UnsupportedOperation
   public void iterateCache (@NonNull final BiConsumer <? super KEYTYPE, ? super VALUETYPE> aConsumer)
   {
     throw new UnsupportedOperationException ("The cache '" +

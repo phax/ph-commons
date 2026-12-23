@@ -33,6 +33,7 @@ import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableObject;
+import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.equals.EqualsHelper;
@@ -168,6 +169,7 @@ public abstract class AbstractSoftMap <K, V> extends AbstractMap <K, V> implemen
      * This operation is not supported, as with all JDK Map implementations. Use
      * {@link AbstractSoftMap#put(Object, Object)} instead.
      */
+    @UnsupportedOperation
     public boolean add (final Map.@NonNull Entry <K, V> aEntry)
     {
       throw new UnsupportedOperationException ();
@@ -177,6 +179,7 @@ public abstract class AbstractSoftMap <K, V> extends AbstractMap <K, V> implemen
      * This operation is not supported, as with all JDK Map implementations. Use
      * {@link AbstractSoftMap#putAll(Map)} instead.
      */
+    @UnsupportedOperation
     public boolean addAll (@NonNull final Collection <? extends Map.Entry <K, V>> c)
     {
       throw new UnsupportedOperationException ();
@@ -335,6 +338,7 @@ public abstract class AbstractSoftMap <K, V> extends AbstractMap <K, V> implemen
     }
 
     /** {@inheritDoc} */
+    @UnsupportedOperation
     public boolean retainAll (final Collection <?> c)
     {
       throw new UnsupportedOperationException ();

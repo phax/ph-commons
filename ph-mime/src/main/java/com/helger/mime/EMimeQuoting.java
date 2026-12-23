@@ -22,6 +22,7 @@ import java.util.BitSet;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.base.codec.impl.QuotedPrintableCodec;
 import com.helger.base.codec.impl.RFC3986Codec;
 import com.helger.mime.parse.MimeTypeParser;
@@ -65,6 +66,7 @@ public enum EMimeQuoting
     @Override
     @NonNull
     @Nonempty
+    @UnsupportedOperation
     public String getUnquotedString (@NonNull @Nonempty final String sQuotedString)
     {
       throw new UnsupportedOperationException ("This is handled directly inside the MimeTypeParser!");

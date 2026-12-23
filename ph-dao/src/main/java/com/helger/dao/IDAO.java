@@ -125,10 +125,10 @@ public interface IDAO extends IAutoSaveAware
     if (isReloadable ())
     {
       // Needs to be implemented by subclasses
-      throw new UnsupportedOperationException ("Reloadable is specified, but 'reload' is not implemented!");
+      throw new IllegalStateException ("Reloadable is specified, but 'reload' is not implemented!");
     }
 
     // Not reloadable - don't call
-    throw new UnsupportedOperationException ("This class is not reloadable. Call this method only if 'isReloadable' returns true!");
+    throw new IllegalStateException ("This class is not reloadable. Call this method only if 'isReloadable' returns true!");
   }
 }

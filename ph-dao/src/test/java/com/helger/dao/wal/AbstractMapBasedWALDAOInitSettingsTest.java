@@ -230,7 +230,7 @@ public final class AbstractMapBasedWALDAOInitSettingsTest
       aDAO.reload ();
       fail ();
     }
-    catch (final UnsupportedOperationException | DAOException ex)
+    catch (final IllegalStateException | DAOException ex)
     {
       // expected
     }
@@ -303,7 +303,7 @@ public final class AbstractMapBasedWALDAOInitSettingsTest
       aDAO.reload ();
       fail ();
     }
-    catch (final UnsupportedOperationException | DAOException ex)
+    catch (final IllegalStateException | DAOException ex)
     {
       // expected
     }

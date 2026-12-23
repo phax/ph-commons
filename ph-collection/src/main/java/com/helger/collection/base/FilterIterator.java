@@ -24,6 +24,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.concurrent.NotThreadSafe;
+import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.tostring.ToStringGenerator;
 
@@ -143,6 +144,7 @@ public class FilterIterator <ELEMENTTYPE> implements IIterableIterator <ELEMENTT
    *         always
    */
   @Override
+  @UnsupportedOperation
   public void remove ()
   {
     throw new UnsupportedOperationException ("remove is not supported by a filtering iterator");

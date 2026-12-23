@@ -94,10 +94,11 @@ public class CSVParser
   public CSVParser setSeparatorChar (final char cSeparator)
   {
     if (cSeparator == CCSV.NULL_CHARACTER)
-      throw new UnsupportedOperationException ("The separator character must be defined!");
+      throw new IllegalArgumentException ("The separator character must be defined!");
+
     m_cSeparatorChar = cSeparator;
     if (_anyCharactersAreTheSame ())
-      throw new UnsupportedOperationException ("The separator, quote, and escape characters must be different!");
+      throw new IllegalStateException ("The separator, quote, and escape characters must be different!");
     return this;
   }
 
@@ -121,7 +122,7 @@ public class CSVParser
   {
     m_cQuoteChar = cQuoteChar;
     if (_anyCharactersAreTheSame ())
-      throw new UnsupportedOperationException ("The separator, quote, and escape characters must be different!");
+      throw new IllegalStateException ("The separator, quote, and escape characters must be different!");
     return this;
   }
 
@@ -145,7 +146,7 @@ public class CSVParser
   {
     m_cEscapeChar = cEscapeChar;
     if (_anyCharactersAreTheSame ())
-      throw new UnsupportedOperationException ("The separator, quote, and escape characters must be different!");
+      throw new IllegalStateException ("The separator, quote, and escape characters must be different!");
     return this;
   }
 
@@ -390,18 +391,15 @@ public class CSVParser
     // line is done - check status
     if (bInQuotes && !m_bIgnoreQuotations)
     {
-      if (bMulti)
-      {
-        // continuing a quoted section, re-append newline
-        aSB.append ('\n');
-        m_sPending = aSB.toString ();
-        // this partial content is not to be added to field list yet
-        aSB = null;
-      }
-      else
+      if (!bMulti)
       {
         throw new IOException ("Un-terminated quoted field at end of CSV line");
       }
+      // continuing a quoted section, re-append newline
+      aSB.append ('\n');
+      m_sPending = aSB.toString ();
+      // this partial content is not to be added to field list yet
+      aSB = null;
     }
     else
     {

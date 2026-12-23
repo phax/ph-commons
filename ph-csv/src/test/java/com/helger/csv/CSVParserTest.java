@@ -582,7 +582,7 @@ public final class CSVParserTest
     assertEquals ("C:\\foo.txt", nextItem.get (3));
   }
 
-  @Test (expected = UnsupportedOperationException.class)
+  @Test (expected = IllegalStateException.class)
   public void testQuoteAndEscapeCannotBeTheSame ()
   {
     new CSVParser ().setQuoteChar (CCSV.DEFAULT_QUOTE_CHARACTER).setEscapeChar (CCSV.DEFAULT_QUOTE_CHARACTER);
@@ -594,19 +594,19 @@ public final class CSVParserTest
     new CSVParser ().setQuoteChar (CCSV.NULL_CHARACTER).setEscapeChar (CCSV.NULL_CHARACTER);
   }
 
-  @Test (expected = UnsupportedOperationException.class)
+  @Test (expected = IllegalArgumentException.class)
   public void testSeparatorCharacterCannotBeNull ()
   {
     new CSVParser ().setSeparatorChar (CCSV.NULL_CHARACTER);
   }
 
-  @Test (expected = UnsupportedOperationException.class)
+  @Test (expected = IllegalStateException.class)
   public void testSeparatorAndEscapeCannotBeTheSame ()
   {
     new CSVParser ().setQuoteChar (CCSV.DEFAULT_QUOTE_CHARACTER).setEscapeChar (CCSV.DEFAULT_SEPARATOR);
   }
 
-  @Test (expected = UnsupportedOperationException.class)
+  @Test (expected = IllegalStateException.class)
   public void testSeparatorAndQuoteCannotBeTheSame ()
   {
     new CSVParser ().setQuoteChar (CCSV.DEFAULT_SEPARATOR);

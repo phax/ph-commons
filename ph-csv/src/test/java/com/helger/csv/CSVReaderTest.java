@@ -534,7 +534,7 @@ public final class CSVReaderTest
   }
 
   @SuppressWarnings ("resource")
-  @Test (expected = UnsupportedOperationException.class)
+  @Test (expected = IllegalStateException.class)
   public void testQuoteAndEscapeMustBeDifferent ()
   {
     final StringBuilder aSB = new StringBuilder (CCSV.INITIAL_STRING_SIZE);
@@ -544,7 +544,7 @@ public final class CSVReaderTest
     new CSVReader (new NonBlockingStringReader (aSB.toString ())).setEscapeChar (CCSV.DEFAULT_QUOTE_CHARACTER);
   }
 
-  @Test (expected = UnsupportedOperationException.class)
+  @Test (expected = IllegalStateException.class)
   @SuppressWarnings ("resource")
   public void testSeparatorAndEscapeMustBeDifferent ()
   {
@@ -555,7 +555,7 @@ public final class CSVReaderTest
     new CSVReader (new NonBlockingStringReader (aSB.toString ())).setEscapeChar (CCSV.DEFAULT_SEPARATOR);
   }
 
-  @Test (expected = UnsupportedOperationException.class)
+  @Test (expected = IllegalStateException.class)
   @SuppressWarnings ("resource")
   public void testSeparatorAndQuoteMustBeDifferent ()
   {

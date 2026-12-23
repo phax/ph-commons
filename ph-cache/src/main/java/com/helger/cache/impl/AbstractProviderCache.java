@@ -31,6 +31,7 @@ import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.ThreadSafe;
+import com.helger.annotation.style.UnsupportedOperation;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EChange;
 import com.helger.base.tostring.ToStringGenerator;
@@ -182,6 +183,7 @@ public abstract class AbstractProviderCache <KEYTYPE, KEYSTORETYPE, VALUETYPE> i
    * {@link ProviderCache}) override this method.
    * </p>
    */
+  @UnsupportedOperation
   public void iterateCacheKey (@NonNull final Consumer <? super KEYTYPE> aConsumer)
   {
     throw new UnsupportedOperationException ("The cache '" +
@@ -197,6 +199,7 @@ public abstract class AbstractProviderCache <KEYTYPE, KEYSTORETYPE, VALUETYPE> i
    * {@link ProviderCache}) override this method.
    * </p>
    */
+  @UnsupportedOperation
   public void iterateCache (@NonNull final BiConsumer <? super KEYTYPE, ? super VALUETYPE> aConsumer)
   {
     throw new UnsupportedOperationException ("The cache '" +
