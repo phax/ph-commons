@@ -24,6 +24,7 @@ import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.compare.ESortOrder;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.hashcode.HashCodeGenerator;
+import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
 
 /**
@@ -38,6 +39,15 @@ import com.helger.base.tostring.ToStringGenerator;
 @Immutable
 public class SortField
 {
+  /**
+   * The separator between the field name and the sort order in the textual representation.
+   *
+   * @see #getAsString()
+   * @see #parseOrNull(String)
+   * @since 12.9.5
+   */
+  public static final char SEPARATOR = ':';
+
   private final String m_sFieldName;
   private final ESortOrder m_eSortOrder;
 
@@ -105,6 +115,24 @@ public class SortField
     return new SortField (m_sFieldName, m_eSortOrder.getAlternate ());
   }
 
+  /**
+   * Get the textual representation of this sort field, consisting of the field name, the
+   * {@link #SEPARATOR} and the ID of the sort order - e.g. <code>name:asc</code> or
+   * <code>name:desc</code>. This is the representation to be used in textual protocols like HTTP
+   * query parameters.
+   *
+   * @return The textual representation. Never <code>null</code> nor empty.
+   * @see #parseOrNull(String)
+   * @see ESortOrder#getID()
+   * @since 12.9.5
+   */
+  @NonNull
+  @Nonempty
+  public String getAsString ()
+  {
+    return m_sFieldName + SEPARATOR + m_eSortOrder.getID ();
+  }
+
   @Override
   public boolean equals (final Object o)
   {
@@ -128,6 +156,46 @@ public class SortField
     return new ToStringGenerator (null).append ("FieldName", m_sFieldName)
                                        .append ("SortOrder", m_eSortOrder)
                                        .getToString ();
+  }
+
+  /**
+   * Parse the textual representation of a sort field, as created by {@link #getAsString()}. The sort
+   * order part is optional: <code>name</code> is the same as <code>name:asc</code>. The text is
+   * split at the last {@link #SEPARATOR}, so a field name may contain the separator as long as the
+   * sort order is given explicitly.<br>
+   * The field name is taken as is - the consumer must still treat it as untrusted input and resolve
+   * it against the fields it knows.
+   *
+   * @param sText
+   *        The text to parse. May be <code>null</code>.
+   * @return <code>null</code> if the text is <code>null</code> or empty, if the field name is empty
+   *         or if the sort order is not one of <code>asc</code> and <code>desc</code> (case
+   *         sensitive).
+   * @see #getAsString()
+   * @since 12.9.5
+   */
+  @Nullable
+  public static SortField parseOrNull (@Nullable final String sText)
+  {
+    if (StringHelper.isEmpty (sText))
+      return null;
+
+    final int nIndex = sText.lastIndexOf (SEPARATOR);
+    if (nIndex < 0)
+    {
+      // No sort order - use the default
+      return new SortField (sText, ESortOrder.DEFAULT);
+    }
+
+    final String sFieldName = sText.substring (0, nIndex);
+    if (sFieldName.isEmpty ())
+      return null;
+
+    final ESortOrder eSortOrder = ESortOrder.getFromIDOrNull (sText.substring (nIndex + 1));
+    if (eSortOrder == null)
+      return null;
+
+    return new SortField (sFieldName, eSortOrder);
   }
 
   /**

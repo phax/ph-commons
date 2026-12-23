@@ -16,6 +16,7 @@
  */
 package com.helger.base.compare;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
@@ -43,8 +44,17 @@ public final class ESortOrderTest
       assertSame (e, ESortOrder.getFromValue (e.getValue (), null));
       assertSame (e, ESortOrder.getFromValueOrDefault (e.getValue ()));
       assertSame (e, ESortOrder.valueOf (e.name ()));
+      assertTrue (StringHelper.isNotEmpty (e.getID ()));
+      assertSame (e, ESortOrder.getFromIDOrNull (e.getID ()));
+      assertSame (e, ESortOrder.getFromIDOrDefault (e.getID (), null));
     }
     assertNull (ESortOrder.getFromValue (CGlobal.ILLEGAL_UINT, null));
+    assertEquals ("asc", ESortOrder.ASCENDING.getID ());
+    assertEquals ("desc", ESortOrder.DESCENDING.getID ());
+    assertNull (ESortOrder.getFromIDOrNull (null));
+    assertNull (ESortOrder.getFromIDOrNull ("ASC"));
+    assertNull (ESortOrder.getFromIDOrNull ("ascending"));
+    assertSame (ESortOrder.DESCENDING, ESortOrder.getFromIDOrDefault ("x", ESortOrder.DESCENDING));
     assertTrue (ESortOrder.ASCENDING.isAscending ());
     assertFalse (ESortOrder.ASCENDING.isDescending ());
     assertFalse (ESortOrder.DESCENDING.isAscending ());

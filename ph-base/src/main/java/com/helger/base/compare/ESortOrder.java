@@ -19,26 +19,44 @@ package com.helger.base.compare;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
+import com.helger.base.id.IHasID;
+import com.helger.base.lang.EnumHelper;
 
 /**
  * Defines possible sort orders. The default is {@link #ASCENDING} sorting.
  *
  * @author Philip Helger
  */
-public enum ESortOrder implements ISortOrderIndicator
+public enum ESortOrder implements ISortOrderIndicator, IHasID <String>
 {
-  ASCENDING (1),
-  DESCENDING (0);
+  ASCENDING (1, "asc"),
+  DESCENDING (0, "desc");
 
   /** The default sort order is {@link #ASCENDING} */
   public static final ESortOrder DEFAULT = ASCENDING;
 
   private final int m_nValue;
+  private final String m_sID;
 
-  ESortOrder (@Nonnegative final int nValue)
+  ESortOrder (@Nonnegative final int nValue, @NonNull @Nonempty final String sID)
   {
     m_nValue = nValue;
+    m_sID = sID;
+  }
+
+  /**
+   * @return The textual ID of this sort order: <code>asc</code> or <code>desc</code>. This is the
+   *         representation to be used in textual protocols like HTTP query parameters. Never
+   *         <code>null</code> nor empty.
+   * @since 12.9.5
+   */
+  @NonNull
+  @Nonempty
+  public String getID ()
+  {
+    return m_sID;
   }
 
   /**
@@ -109,5 +127,38 @@ public enum ESortOrder implements ISortOrderIndicator
     if (nValue == DESCENDING.m_nValue)
       return DESCENDING;
     return eDefault;
+  }
+
+  /**
+   * Get the {@link ESortOrder} with the provided textual ID. The ID is case sensitive.
+   *
+   * @param sID
+   *        The ID to search for. May be <code>null</code>.
+   * @return <code>null</code> if no such sort order exists.
+   * @see #getID()
+   * @since 12.9.5
+   */
+  @Nullable
+  public static ESortOrder getFromIDOrNull (@Nullable final String sID)
+  {
+    return EnumHelper.getFromIDOrNull (ESortOrder.class, sID);
+  }
+
+  /**
+   * Get the {@link ESortOrder} with the provided textual ID, with a custom default. The ID is case
+   * sensitive.
+   *
+   * @param sID
+   *        The ID to search for. May be <code>null</code>.
+   * @param eDefault
+   *        The default value to return if no match is found. May be <code>null</code>.
+   * @return The matching enum value or the provided default.
+   * @see #getID()
+   * @since 12.9.5
+   */
+  @Nullable
+  public static ESortOrder getFromIDOrDefault (@Nullable final String sID, @Nullable final ESortOrder eDefault)
+  {
+    return EnumHelper.getFromIDOrDefault (ESortOrder.class, sID, eDefault);
   }
 }

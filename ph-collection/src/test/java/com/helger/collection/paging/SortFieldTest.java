@@ -18,6 +18,7 @@ package com.helger.collection.paging;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -54,6 +55,31 @@ public final class SortFieldTest
     TestHelper.testDefaultImplementationWithEqualContentObject (aAsc, SortField.ascending ("name"));
     TestHelper.testDefaultImplementationWithDifferentContentObject (aAsc, SortField.descending ("name"));
     TestHelper.testDefaultImplementationWithDifferentContentObject (aAsc, SortField.ascending ("other"));
+  }
+
+  @Test
+  public void testAsStringAndParse ()
+  {
+    assertEquals ("name:asc", SortField.ascending ("name").getAsString ());
+    assertEquals ("name:desc", SortField.descending ("name").getAsString ());
+
+    // Round trip
+    for (final SortField aSF : new SortField [] { SortField.ascending ("name"),
+                                                SortField.descending ("name"),
+                                                SortField.descending ("a:b") })
+      assertEquals (aSF, SortField.parseOrNull (aSF.getAsString ()));
+
+    // The sort order is optional
+    assertEquals (SortField.ascending ("name"), SortField.parseOrNull ("name"));
+
+    // Invalid
+    assertNull (SortField.parseOrNull (null));
+    assertNull (SortField.parseOrNull (""));
+    assertNull (SortField.parseOrNull (":asc"));
+    assertNull (SortField.parseOrNull ("name:"));
+    assertNull (SortField.parseOrNull ("name:ASC"));
+    assertNull (SortField.parseOrNull ("name:ascending"));
+    assertNull (SortField.parseOrNull ("a:b"));
   }
 
   @Test
