@@ -66,7 +66,7 @@ public class CSVParser
    * Skip over quotation characters when parsing.
    */
   private boolean m_bIgnoreQuotations = CCSV.DEFAULT_IGNORE_QUOTATIONS;
-  private String m_sPending;
+  private StringBuilder m_aPending;
   private boolean m_bInField = false;
 
   /**
@@ -249,7 +249,7 @@ public class CSVParser
    */
   public boolean isPending ()
   {
-    return m_sPending != null;
+    return m_aPending != null;
   }
 
   /**
@@ -300,29 +300,25 @@ public class CSVParser
   @Nullable
   private ICommonsList <String> _parseLine (@Nullable final String sNextLine, final boolean bMulti) throws IOException
   {
-    if (!bMulti && m_sPending != null)
-      m_sPending = null;
+    if (!bMulti && m_aPending != null)
+      m_aPending = null;
 
     if (sNextLine == null)
     {
-      if (m_sPending != null)
+      if (m_aPending != null)
       {
-        final String s = m_sPending;
-        m_sPending = null;
+        final String s = m_aPending.toString ();
+        m_aPending = null;
         return new CommonsArrayList <> (s);
       }
       return null;
     }
 
     final ICommonsList <String> aTokensOnThisLine = new CommonsArrayList <> ();
-    StringBuilder aSB = new StringBuilder (CCSV.INITIAL_STRING_SIZE);
-    boolean bInQuotes = false;
-    if (m_sPending != null)
-    {
-      aSB.append (m_sPending);
-      m_sPending = null;
-      bInQuotes = !m_bIgnoreQuotations;
-    }
+    // Continue in the same buffer instead of copying the entire field for every line.
+    final StringBuilder aSB = m_aPending != null ? m_aPending : new StringBuilder (CCSV.INITIAL_STRING_SIZE);
+    boolean bInQuotes = m_aPending != null && !m_bIgnoreQuotations;
+    m_aPending = null;
 
     final int nLen = sNextLine.length ();
     for (int nIndex = 0; nIndex < nLen; nIndex++)
@@ -397,19 +393,12 @@ public class CSVParser
       }
       // continuing a quoted section, re-append newline
       aSB.append ('\n');
-      m_sPending = aSB.toString ();
-      // this partial content is not to be added to field list yet
-      aSB = null;
-    }
-    else
-    {
-      m_bInField = false;
+      m_aPending = aSB;
+      return aTokensOnThisLine;
     }
 
-    if (aSB != null)
-    {
-      aTokensOnThisLine.add (aSB.toString ());
-    }
+    m_bInField = false;
+    aTokensOnThisLine.add (aSB.toString ());
     return aTokensOnThisLine;
   }
 
@@ -549,7 +538,7 @@ public class CSVParser
                                        .append ("M_bStrictQuotes", m_bStrictQuotes)
                                        .append ("M_bIgnoreLeadingWhiteSpace", m_bIgnoreLeadingWhiteSpace)
                                        .append ("M_bIgnoreQuotations", m_bIgnoreQuotations)
-                                       .append ("M_sPending", m_sPending)
+                                       .append ("M_sPending", m_aPending)
                                        .append ("M_bInField", m_bInField)
                                        .getToString ();
   }

@@ -467,6 +467,25 @@ public final class CSVParserTest
   }
 
   @Test
+  public void testConsecutiveMultilineFields () throws IOException
+  {
+    assertTrue (m_aParser.parseLineMulti ("\"first").isEmpty ());
+    assertTrue (m_aParser.parseLineMulti ("").isEmpty ());
+    assertTrue (m_aParser.parseLineMulti ("middle").isEmpty ());
+
+    final ICommonsList <String> aFirst = m_aParser.parseLineMulti ("last\",\"second");
+    assertEquals (1, aFirst.size ());
+    assertEquals ("first\n\nmiddle\nlast", aFirst.get (0));
+    assertTrue (m_aParser.isPending ());
+
+    final ICommonsList <String> aSecond = m_aParser.parseLineMulti ("end\",tail");
+    assertEquals (2, aSecond.size ());
+    assertEquals ("second\nend", aSecond.get (0));
+    assertEquals ("tail", aSecond.get (1));
+    assertFalse (m_aParser.isPending ());
+  }
+
+  @Test
   public void testParseLineMultiAllowsQuotesAcrossMultipleLines () throws IOException
   {
     ICommonsList <String> aNextLine = m_aParser.parseLineMulti ("This,\"is a \"good\" line\\\\ to parse");
