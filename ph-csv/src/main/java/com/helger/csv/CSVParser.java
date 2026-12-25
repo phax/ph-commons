@@ -532,14 +532,14 @@ public class CSVParser
   @Override
   public String toString ()
   {
-    return new ToStringGenerator (null).append ("M_cSeparatorChar", m_cSeparatorChar)
-                                       .append ("M_cQuoteChar", m_cQuoteChar)
-                                       .append ("M_cEscapeChar", m_cEscapeChar)
-                                       .append ("M_bStrictQuotes", m_bStrictQuotes)
-                                       .append ("M_bIgnoreLeadingWhiteSpace", m_bIgnoreLeadingWhiteSpace)
-                                       .append ("M_bIgnoreQuotations", m_bIgnoreQuotations)
-                                       .append ("M_sPending", m_aPending)
-                                       .append ("M_bInField", m_bInField)
+    return new ToStringGenerator (null).append ("SeparatorChar", m_cSeparatorChar)
+                                       .append ("QuoteChar", m_cQuoteChar)
+                                       .append ("EscapeChar", m_cEscapeChar)
+                                       .append ("StrictQuotes", m_bStrictQuotes)
+                                       .append ("IgnoreLeadingWhiteSpace", m_bIgnoreLeadingWhiteSpace)
+                                       .append ("IgnoreQuotations", m_bIgnoreQuotations)
+                                       .append ("Pending", m_aPending)
+                                       .append ("InField", m_bInField)
                                        .getToString ();
   }
 }
