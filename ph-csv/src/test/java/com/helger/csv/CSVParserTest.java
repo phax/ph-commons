@@ -580,6 +580,24 @@ public final class CSVParserTest
   }
 
   @Test
+  public void testWhiteSpaceBeforeOpeningQuote () throws IOException
+  {
+    assertEquals ("x", m_aParser.parseLine (" \"x\"").get (0));
+    assertEquals ("x", m_aParser.parseLine (" \t\"x\"").get (0));
+
+    final ICommonsList <String> aFields = m_aParser.parseLine ("a, \"\", \",b\", \"\"\"c\"\"\", \" d \", e");
+    assertEquals (6, aFields.size ());
+    assertEquals ("", aFields.get (1));
+    assertEquals (",b", aFields.get (2));
+    assertEquals ("\"c\"", aFields.get (3));
+    assertEquals (" d ", aFields.get (4));
+    assertEquals (" e", aFields.get (5));
+
+    m_aParser.setIgnoreLeadingWhiteSpace (false);
+    assertEquals (" x", m_aParser.parseLine (" \"x\"").get (0));
+  }
+
+  @Test
   public void testWhitespaceBeforeEscape () throws IOException
   {
     final ICommonsList <String> nextItem = m_aParser.parseLine ("\"this\", \"is\",\"a test\""); // "this",

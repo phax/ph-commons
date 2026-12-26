@@ -334,6 +334,20 @@ public class CSVParser
       else
         if (c == m_cQuoteChar)
         {
+          // Ignore a whitespace-only prefix before deciding whether two quotes are an
+          // escaped quote or an empty quoted field.
+          if (!bInQuotes &&
+              !m_bIgnoreQuotations &&
+              m_bIgnoreLeadingWhiteSpace &&
+              aSB.length () > 0 &&
+              isAllWhiteSpace (aSB))
+          {
+            aSB.setLength (0);
+            bInQuotes = true;
+            m_bInField = true;
+            continue;
+          }
+
           if (_isNextCharacterEscapedQuote (sNextLine, _isInQuotes (bInQuotes), nIndex))
           {
             nIndex = _appendNextCharacterAndAdvanceLoop (sNextLine, aSB, nIndex);
