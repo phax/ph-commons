@@ -136,6 +136,7 @@ public final class SimpleURLHelper
   @NonNull
   public static URLData getAsURLData (@NonNull final String sHref, @Nullable final Charset aCharset)
   {
+    // Use lenient mode on unescaping to get close to browser behaviour
     return getAsURLData (sHref, aCharset, aCharset == null ? null : new URLParameterDecoder (aCharset, true));
   }
 

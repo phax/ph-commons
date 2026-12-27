@@ -48,7 +48,7 @@ public class URLParameterDecoder implements IDecoder <String, String>
    */
   public URLParameterDecoder (@NonNull final Charset aCharset)
   {
-    this (aCharset, false);
+    this (aCharset, RFC3986Codec.DEFAULT_LENIENT);
   }
 
   /**
@@ -81,14 +81,20 @@ public class URLParameterDecoder implements IDecoder <String, String>
   @Nullable
   public String getDecoded (@Nullable final String sInput)
   {
-    if (m_bLenient && sInput != null)
+    if (sInput == null)
+      return null;
+
+    if (m_bLenient)
+    {
+      // Will not throw a DecodeException
       return LENIENT_CODEC.getDecodedAsString (sInput, m_aCharset);
+    }
     return URLCoder.urlDecodeOrNull (sInput, m_aCharset);
   }
 
   @Override
   public String toString ()
   {
-    return new ToStringGenerator (this).append ("Charset", m_aCharset).getToString ();
+    return new ToStringGenerator (this).append ("Charset", m_aCharset).append ("Lenient", m_bLenient).getToString ();
   }
 }
