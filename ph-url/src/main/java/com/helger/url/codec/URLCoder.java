@@ -99,13 +99,13 @@ public final class URLCoder
    * determined by {@link #CHARSET_URL_OBJ}.
    *
    * @param sValue
-   *        The value to be decoded. May not be <code>null</code>.
+   *        The value to be decoded. May be <code>null</code>.
    * @return The decoded value.
    * @see #urlDecode(String, Charset)
    * @since 9.4.1
    */
   @Nullable
-  public static String urlDecodeOrNull (@NonNull final String sValue)
+  public static String urlDecodeOrNull (@Nullable final String sValue)
   {
     return urlDecodeOrNull (sValue, CHARSET_URL_OBJ);
   }
@@ -133,7 +133,7 @@ public final class URLCoder
    * determined by {@link #CHARSET_URL_OBJ}.
    *
    * @param sValue
-   *        The value to be decoded. May not be <code>null</code>.
+   *        The value to be decoded. May be <code>null</code>.
    * @param sDefault
    *        The default value to be returned if decoding fails.
    * @return The decoded value or the default.
@@ -141,7 +141,7 @@ public final class URLCoder
    * @since 9.4.1
    */
   @Nullable
-  public static String urlDecodeOrDefault (@NonNull final String sValue, @Nullable final String sDefault)
+  public static String urlDecodeOrDefault (@Nullable final String sValue, @Nullable final String sDefault)
   {
     return urlDecodeOrDefault (sValue, CHARSET_URL_OBJ, sDefault);
   }
