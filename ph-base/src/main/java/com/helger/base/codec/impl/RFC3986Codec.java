@@ -30,6 +30,7 @@ import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.codec.DecodeException;
 import com.helger.base.codec.EncodeException;
 import com.helger.base.codec.IByteArrayCodec;
+import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHex;
 
 /**
@@ -120,7 +121,8 @@ public class RFC3986Codec implements IByteArrayCodec
    * @throws IOException
    *         In case writing to the OutputStream failed
    */
-  public static final void writeEncodedURLByte (final int b, @NonNull @WillNotClose final OutputStream aOS) throws IOException
+  public static final void writeEncodedURLByte (final int b,
+                                                @NonNull @WillNotClose final OutputStream aOS) throws IOException
   {
     // Hex chars should be upper case as defined in RFC 3986 section 2.1
     final char cHigh = StringHex.getHexCharUpperCase ((b >> 4) & 0xF);
@@ -176,6 +178,8 @@ public class RFC3986Codec implements IByteArrayCodec
     if (aEncodedBuffer == null || nLen == 0)
       return;
 
+    ValueEnforcer.isArrayOfsLen (aEncodedBuffer, nOfs, nLen);
+
     try
     {
       for (int i = 0; i < nLen; i++)
@@ -188,6 +192,7 @@ public class RFC3986Codec implements IByteArrayCodec
           {
             if (i >= nLen - 2)
               throw new DecodeException ("Invalid URL encoding. Premature end of input after escape char");
+
             final char cHigh = (char) aEncodedBuffer[nOfs + i + 1];
             final char cLow = (char) aEncodedBuffer[nOfs + i + 2];
             i += 2;
@@ -205,7 +210,7 @@ public class RFC3986Codec implements IByteArrayCodec
     }
     catch (final IOException ex)
     {
-      throw new DecodeException ("Failed to decode URL", ex);
+      throw new DecodeException ("Failed to decode URL part according to RFC 3986", ex);
     }
   }
 }
