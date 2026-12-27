@@ -36,7 +36,6 @@ import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.collection.commons.ICommonsList;
-import com.helger.url.codec.URLParameterDecoder;
 import com.helger.url.data.IMutableURLData;
 import com.helger.url.data.IURLData;
 import com.helger.url.data.URLData;
@@ -141,7 +140,7 @@ public class SimpleURL implements ISimpleURL, IMutableURLData <SimpleURL>, IClon
    */
   public SimpleURL (@NonNull final String sHref, @Nullable final Charset aCharset)
   {
-    this (SimpleURLHelper.getAsURLData (sHref, aCharset, aCharset == null ? null : new URLParameterDecoder (aCharset)));
+    this (SimpleURLHelper.getAsURLData (sHref, aCharset));
   }
 
   /**
