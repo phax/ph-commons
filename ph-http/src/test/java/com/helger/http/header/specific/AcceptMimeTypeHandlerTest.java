@@ -297,4 +297,23 @@ public final class AcceptMimeTypeHandlerTest
     assertEquals (CMimeType.TEXT_CSS, aList.getPreferredMimeType (CMimeType.TEXT_CSS));
     assertNull (aList.getPreferredMimeType ());
   }
+
+  @Test
+  public void testEmptyListElements ()
+  {
+    // Empty list elements must be ignored (RFC 9110, 5.6.1)
+    for (final String sHeader : new String [] { "text/html,", "text/html,,text/plain", ",text/html", "text/html, , ;q=0.5" })
+      assertEquals (1d, AcceptMimeTypeHandler.getAcceptMimeTypes (sHeader).getQualityOfMimeType ("text/html"), 0);
+
+    for (final String sHeader : new String [] { ",", " " })
+      assertNotNull (AcceptMimeTypeHandler.getAcceptMimeTypes (sHeader));
+  }
+
+  @Test
+  public void testQualityAfterOtherParameterAndUpperCase ()
+  {
+    final AcceptMimeTypeList c = AcceptMimeTypeHandler.getAcceptMimeTypes ("text/html;level=1;q=0.4, text/plain;Q=0");
+    assertEquals (0.4d, c.getQualityOfMimeType ("text/html"), 0);
+    assertEquals (0d, c.getQualityOfMimeType ("text/plain"), 0);
+  }
 }

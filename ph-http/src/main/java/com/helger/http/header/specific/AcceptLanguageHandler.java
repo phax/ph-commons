@@ -22,7 +22,6 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.string.StringHelper;
-import com.helger.base.string.StringParser;
 import com.helger.http.header.QValue;
 
 /**
@@ -65,12 +64,13 @@ public final class AcceptLanguageHandler
       for (final String sItem : StringHelper.getExploded (',', sAcceptLanguage))
       {
         // Qualities are separated by ";"
-        final String [] aParts = StringHelper.getExplodedArray (';', sItem.trim (), 2);
+        final String [] aParts = StringHelper.getExplodedArray (';', sItem.trim ());
+        // Empty list elements must be ignored (RFC 9110, 5.6.1)
+        if (aParts.length == 0 || aParts[0].trim ().isEmpty ())
+          continue;
 
         // Default quality is 1
-        double dQuality = QValue.MAX_QUALITY;
-        if (aParts.length == 2 && aParts[1].trim ().startsWith ("q="))
-          dQuality = StringParser.parseDouble (aParts[1].trim ().substring (2), QValue.MAX_QUALITY);
+        final double dQuality = AcceptItemHelper.getQuality (aParts);
         ret.addLanguage (aParts[0], dQuality);
       }
     }
