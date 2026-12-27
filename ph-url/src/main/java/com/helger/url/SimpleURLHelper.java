@@ -136,7 +136,7 @@ public final class SimpleURLHelper
   @NonNull
   public static URLData getAsURLData (@NonNull final String sHref, @Nullable final Charset aCharset)
   {
-    return getAsURLData (sHref, aCharset, aCharset == null ? null : new URLParameterDecoder (aCharset));
+    return getAsURLData (sHref, aCharset, aCharset == null ? null : new URLParameterDecoder (aCharset, true));
   }
 
   /**

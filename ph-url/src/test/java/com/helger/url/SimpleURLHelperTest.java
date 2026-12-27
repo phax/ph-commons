@@ -94,4 +94,17 @@ public final class SimpleURLHelperTest
                                                                              new URLParameter ("c", "d&e")), null));
   }
 
+
+  @Test
+  public void testMalformedPercentEscape ()
+  {
+    final String sHref = "https://example.org/?discount=sale%20100%&q=%zz%2F&%=a%20b";
+    final ICommonsList <URLParameter> aParams = SimpleURLHelper.getAsURLData (sHref, StandardCharsets.UTF_8).params ();
+    assertEquals (3, aParams.size ());
+    assertEquals ("sale 100%", aParams.get (0).getValue ());
+    assertEquals ("%zz/", aParams.get (1).getValue ());
+    assertEquals ("%", aParams.get (2).getName ());
+    assertEquals ("a b", aParams.get (2).getValue ());
+    assertEquals (aParams, new SimpleURL (sHref).params ());
+  }
 }
