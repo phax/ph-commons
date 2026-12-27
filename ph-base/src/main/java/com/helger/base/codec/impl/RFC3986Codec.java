@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
-import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.codec.DecodeException;
 import com.helger.base.codec.EncodeException;
@@ -38,9 +38,16 @@ import com.helger.base.string.StringHex;
  *
  * @author Philip Helger
  */
-@Immutable
+@NotThreadSafe
 public class RFC3986Codec implements IByteArrayCodec
 {
+  /**
+   * By default decoding is strict.
+   *
+   * @since 12.9.5
+   */
+  public static final boolean DEFAULT_LENIENT = false;
+
   private static final byte ESCAPE_CHAR = '%';
   private static final byte SPACE = ' ';
   private static final byte PLUS = '+';
@@ -81,6 +88,7 @@ public class RFC3986Codec implements IByteArrayCodec
   }
 
   private final BitSet m_aPrintableChars;
+  private boolean m_bLenient = DEFAULT_LENIENT;
 
   /**
    * Default constructor with the RFC 3986 printable characters.
@@ -109,6 +117,34 @@ public class RFC3986Codec implements IByteArrayCodec
   public BitSet getPrintableChars ()
   {
     return (BitSet) m_aPrintableChars.clone ();
+  }
+
+  /**
+   * @return <code>true</code> if decoding is lenient, <code>false</code> if it is strict. Default is
+   *         {@link #DEFAULT_LENIENT}.
+   * @since 12.9.5
+   */
+  public boolean isLenient ()
+  {
+    return m_bLenient;
+  }
+
+  /**
+   * Enable or disable lenient decoding. In lenient mode an escape character that is not followed by
+   * two hex digits (because the input ends early or because the following characters are no hex
+   * digits) is kept as is, instead of throwing a {@link DecodeException}. The characters following
+   * such an escape character are decoded as usual.
+   *
+   * @param bLenient
+   *        <code>true</code> to enable lenient decoding, <code>false</code> to disable it.
+   * @return this for chaining
+   * @since 12.9.5
+   */
+  @NonNull
+  public RFC3986Codec setLenient (final boolean bLenient)
+  {
+    m_bLenient = bLenient;
+    return this;
   }
 
   /**
@@ -182,28 +218,49 @@ public class RFC3986Codec implements IByteArrayCodec
 
     try
     {
-      for (int i = 0; i < nLen; i++)
+      for (int nIdx = 0; nIdx < nLen; nIdx++)
       {
-        final int b = aEncodedBuffer[nOfs + i];
+        final int b = aEncodedBuffer[nOfs + nIdx];
         if (b == PLUS)
           aOS.write (SPACE);
         else
           if (b == ESCAPE_CHAR)
           {
-            if (i >= nLen - 2)
-              throw new DecodeException ("Invalid URL encoding. Premature end of input after escape char");
+            // Escape char found
+            if (nIdx >= nLen - 2)
+            {
+              // Not enough chars left for decoding
+              if (!m_bLenient)
+                throw new DecodeException ("Invalid URL encoding. Premature end of input after escape char");
 
-            final char cHigh = (char) aEncodedBuffer[nOfs + i + 1];
-            final char cLow = (char) aEncodedBuffer[nOfs + i + 2];
-            i += 2;
-            final int nDecodedValue = StringHex.getHexByte (cHigh, cLow);
-            if (nDecodedValue < 0)
-              throw new DecodeException ("Invalid URL encoding for " + (int) cHigh + " and " + (int) cLow);
+              // Keep the escape char "as is" - a remaining char is handled by the next loop iteration
+              aOS.write (b);
+            }
+            else
+            {
+              final char cHigh = (char) aEncodedBuffer[nOfs + nIdx + 1];
+              final char cLow = (char) aEncodedBuffer[nOfs + nIdx + 2];
+              final int nDecodedValue = StringHex.getHexByte (cHigh, cLow);
+              if (nDecodedValue < 0)
+              {
+                // Invalid escape sequence
+                if (!m_bLenient)
+                  throw new DecodeException ("Invalid URL encoding for " + (int) cHigh + " and " + (int) cLow);
 
-            aOS.write (nDecodedValue);
+                // Keep the escape char "as is" - the following chars are handled by the next loop
+                // iterations
+                aOS.write (b);
+              }
+              else
+              {
+                nIdx += 2;
+                aOS.write (nDecodedValue);
+              }
+            }
           }
           else
           {
+            // Printable char
             aOS.write (b);
           }
       }
