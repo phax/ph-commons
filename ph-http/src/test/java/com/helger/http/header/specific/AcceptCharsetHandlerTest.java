@@ -114,4 +114,23 @@ public final class AcceptCharsetHandlerTest
     assertNotNull (c2);
     assertEquals (c, c2);
   }
+
+  @Test
+  public void testEmptyListElements ()
+  {
+    // Empty list elements must be ignored (RFC 9110, 5.6.1)
+    for (final String sHeader : new String [] { "utf-8,", "utf-8,,iso-8859-1", ",utf-8", "utf-8, , ;q=0.5" })
+      assertEquals (1d, AcceptCharsetHandler.getAcceptCharsets (sHeader).getQualityOfCharset ("utf-8"), 0);
+
+    for (final String sHeader : new String [] { ",", " " })
+      assertNotNull (AcceptCharsetHandler.getAcceptCharsets (sHeader));
+  }
+
+  @Test
+  public void testQualityAfterOtherParameterAndUpperCase ()
+  {
+    final AcceptCharsetList c = AcceptCharsetHandler.getAcceptCharsets ("utf-8;level=1;q=0.4, iso-8859-1;Q=0");
+    assertEquals (0.4d, c.getQualityOfCharset ("utf-8"), 0);
+    assertEquals (0d, c.getQualityOfCharset ("iso-8859-1"), 0);
+  }
 }

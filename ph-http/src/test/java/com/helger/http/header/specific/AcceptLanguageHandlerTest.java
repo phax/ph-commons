@@ -100,4 +100,23 @@ public final class AcceptLanguageHandlerTest
     final AcceptLanguageList aList2 = AcceptLanguageHandler.getAcceptLanguages ("de;whatsoever");
     CommonsAssert.assertEquals (QValue.MAX_QUALITY, aList2.getQualityOfLanguage ("de"));
   }
+
+  @Test
+  public void testEmptyListElements ()
+  {
+    // Empty list elements must be ignored (RFC 9110, 5.6.1)
+    for (final String sHeader : new String [] { "de,", "de,,fr", ",de", "de, , ;q=0.5" })
+      assertEquals (1d, AcceptLanguageHandler.getAcceptLanguages (sHeader).getQualityOfLanguage ("de"), 0);
+
+    for (final String sHeader : new String [] { ",", " " })
+      assertNotNull (AcceptLanguageHandler.getAcceptLanguages (sHeader));
+  }
+
+  @Test
+  public void testQualityAfterOtherParameterAndUpperCase ()
+  {
+    final AcceptLanguageList c = AcceptLanguageHandler.getAcceptLanguages ("de;level=1;q=0.4, fr;Q=0");
+    assertEquals (0.4d, c.getQualityOfLanguage ("de"), 0);
+    assertEquals (0d, c.getQualityOfLanguage ("fr"), 0);
+  }
 }

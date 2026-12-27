@@ -83,4 +83,23 @@ public final class AcceptEncodingHandlerTest
     assertNotNull (c2);
     assertEquals (c, c2);
   }
+
+  @Test
+  public void testEmptyListElements ()
+  {
+    // Empty list elements must be ignored (RFC 9110, 5.6.1)
+    for (final String sHeader : new String [] { "gzip,", "gzip,,deflate", ",gzip", "gzip, , ;q=0.5" })
+      assertEquals (1d, AcceptEncodingHandler.getAcceptEncodings (sHeader).getQualityOfEncoding ("gzip"), 0);
+
+    for (final String sHeader : new String [] { ",", " " })
+      assertNotNull (AcceptEncodingHandler.getAcceptEncodings (sHeader));
+  }
+
+  @Test
+  public void testQualityAfterOtherParameterAndUpperCase ()
+  {
+    final AcceptEncodingList c = AcceptEncodingHandler.getAcceptEncodings ("gzip;level=1;q=0.4, deflate;Q=0");
+    assertEquals (0.4d, c.getQualityOfEncoding ("gzip"), 0);
+    assertEquals (0d, c.getQualityOfEncoding ("deflate"), 0);
+  }
 }
