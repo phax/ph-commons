@@ -316,4 +316,43 @@ public final class AcceptMimeTypeHandlerTest
     assertEquals (0.4d, c.getQualityOfMimeType ("text/html"), 0);
     assertEquals (0d, c.getQualityOfMimeType ("text/plain"), 0);
   }
+
+  @Test
+  public void testQuotedParameters ()
+  {
+    // Separators inside quoted strings
+    AcceptMimeTypeList c = AcceptMimeTypeHandler.getAcceptMimeTypes ("text/html;foo=\"a;q=0.1, b\";q=0.4, text/plain;q=0.2");
+    assertEquals (0.4d, c.getQualityOfMimeType ("text/html"), 0);
+    assertEquals (0.2d, c.getQualityOfMimeType ("text/plain"), 0);
+    assertEquals (2, c.getAllQValues ().size ());
+
+    // Escaped double quote
+    c = AcceptMimeTypeHandler.getAcceptMimeTypes ("text/html;foo=\"a\\\";q=0\";q=0.3,text/plain");
+    assertEquals (0.3d, c.getQualityOfMimeType ("text/html"), 0);
+    assertEquals (1d, c.getQualityOfMimeType ("text/plain"), 0);
+  }
+
+  @Test
+  public void testMediaTypeAndExtensionParameters ()
+  {
+    // "level" is a media type parameter and is dropped, "ext" is an extension parameter
+    final AcceptMimeTypeList c = AcceptMimeTypeHandler.getAcceptMimeTypes ("text/html;level=1;q=0.4;ext=x, application/json;q=0.3;ext=\"y,z\"");
+    assertEquals (0.4d, c.getQualityOfMimeType ("text/html"), 0);
+    assertEquals (0.3d, c.getQualityOfMimeType ("application/json"), 0);
+    assertEquals (2, c.getAllQValues ().size ());
+    assertEquals ("text/html; q=0.4, application/json; q=0.3", c.getAsHttpHeaderValue ());
+  }
+
+  @Test
+  public void testInvalidQuality ()
+  {
+    for (final String sHeader : new String [] { "text/html;q=bla", "text/html;q=NaN", "text/html;q", "text/html;q=", "text/html;q=\"0.5" })
+      assertEquals (sHeader, 1d, AcceptMimeTypeHandler.getAcceptMimeTypes (sHeader).getQualityOfMimeType ("text/html"), 0);
+
+    // Quoted quality is accepted leniently
+    assertEquals (0.5d, AcceptMimeTypeHandler.getAcceptMimeTypes ("text/html;q=\"0.5\"").getQualityOfMimeType ("text/html"), 0);
+    // Values out of range are limited
+    assertEquals (1d, AcceptMimeTypeHandler.getAcceptMimeTypes ("text/html;q=2").getQualityOfMimeType ("text/html"), 0);
+    assertEquals (0d, AcceptMimeTypeHandler.getAcceptMimeTypes ("text/html;q=-1").getQualityOfMimeType ("text/html"), 0);
+  }
 }

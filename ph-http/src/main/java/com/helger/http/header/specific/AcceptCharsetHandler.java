@@ -25,6 +25,8 @@ import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.string.StringHelper;
 import com.helger.http.header.QValue;
+import com.helger.http.header.Rfc9110HeaderElement;
+import com.helger.http.header.Rfc9110HeaderValueParser;
 
 /**
  * Handler for the request HTTP header field "Accept-Charset"
@@ -64,19 +66,10 @@ public final class AcceptCharsetHandler
     }
     else
     {
-      // Charsets are separated by "," or ", "
-      for (final String sItem : StringHelper.getExploded (',', sAcceptCharset))
-      {
-        // Qualities are separated by ";"
-        final String [] aParts = StringHelper.getExplodedArray (';', sItem.trim ());
-        // Empty list elements must be ignored (RFC 9110, 5.6.1)
-        if (aParts.length == 0 || aParts[0].trim ().isEmpty ())
-          continue;
-
-        // Default quality is 1
-        final double dQuality = AcceptItemHelper.getQuality (aParts);
-        ret.addCharset (aParts[0], dQuality);
-      }
+      // Empty list elements are ignored (RFC 9110, 5.6.1)
+      for (final Rfc9110HeaderElement aElement : Rfc9110HeaderValueParser.parseList (sAcceptCharset))
+        if (aElement.hasValue ())
+          ret.addCharset (aElement.getValue (), AcceptItemHelper.getQuality (aElement));
     }
     return ret;
   }

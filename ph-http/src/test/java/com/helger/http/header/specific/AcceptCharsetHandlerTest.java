@@ -133,4 +133,19 @@ public final class AcceptCharsetHandlerTest
     assertEquals (0.4d, c.getQualityOfCharset ("utf-8"), 0);
     assertEquals (0d, c.getQualityOfCharset ("iso-8859-1"), 0);
   }
+
+  @Test
+  public void testQuotedParameters ()
+  {
+    final AcceptCharsetList c = AcceptCharsetHandler.getAcceptCharsets ("utf-8;x=\"a,b;q=0\";q=0.4, iso-8859-1;Q=\"0.2\"");
+    assertEquals (0.4d, c.getQualityOfCharset ("utf-8"), 0);
+    assertEquals (0.2d, c.getQualityOfCharset ("iso-8859-1"), 0);
+    assertEquals (2, c.getAllQValues ().size ());
+  }
+
+  @Test
+  public void testNaNQuality ()
+  {
+    assertEquals (1d, AcceptCharsetHandler.getAcceptCharsets ("utf-8;q=NaN").getQualityOfCharset ("utf-8"), 0);
+  }
 }

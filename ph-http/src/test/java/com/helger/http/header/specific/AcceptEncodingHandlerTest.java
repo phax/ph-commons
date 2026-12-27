@@ -102,4 +102,19 @@ public final class AcceptEncodingHandlerTest
     assertEquals (0.4d, c.getQualityOfEncoding ("gzip"), 0);
     assertEquals (0d, c.getQualityOfEncoding ("deflate"), 0);
   }
+
+  @Test
+  public void testQuotedParameters ()
+  {
+    final AcceptEncodingList c = AcceptEncodingHandler.getAcceptEncodings ("gzip;x=\"a,b;q=0\";q=0.4, deflate;Q=\"0.2\"");
+    assertEquals (0.4d, c.getQualityOfEncoding ("gzip"), 0);
+    assertEquals (0.2d, c.getQualityOfEncoding ("deflate"), 0);
+    assertEquals (2, c.getAllQValues ().size ());
+  }
+
+  @Test
+  public void testNaNQuality ()
+  {
+    assertEquals (1d, AcceptEncodingHandler.getAcceptEncodings ("gzip;q=NaN").getQualityOfEncoding ("gzip"), 0);
+  }
 }

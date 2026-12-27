@@ -21,30 +21,34 @@ import org.jspecify.annotations.NonNull;
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.string.StringParser;
 import com.helger.http.header.QValue;
+import com.helger.http.header.Rfc9110HeaderElement;
 
 /**
  * Common parsing of the items of the Accept* headers.
  */
 @Immutable
-final class AcceptItemHelper
+public final class AcceptItemHelper
 {
+  /** The name of the weight parameter (RFC 9110, 12.4.2) */
+  static final String PARAM_QUALITY = "q";
+
   private AcceptItemHelper ()
   {}
 
   /**
-   * @param aParts
-   *        The ";" separated parts of an item. The first one is the value, the others are its
-   *        parameters.
-   * @return The value of the "q" parameter, wherever it is, or the maximum quality without one.
+   * @param aElement
+   *        The parsed element of an Accept* header.
+   * @return The value of the first "q" parameter (case-insensitive), wherever it is, or the maximum
+   *         quality without one or with an invalid one.
    */
-  static double getQuality (@NonNull final String [] aParts)
+  public static double getQuality (@NonNull final Rfc9110HeaderElement aElement)
   {
-    for (int i = 1; i < aParts.length; ++i)
-    {
-      final String sParam = aParts[i].trim ();
-      if (sParam.regionMatches (true, 0, "q=", 0, 2))
-        return StringParser.parseDouble (sParam.substring (2), QValue.MAX_QUALITY);
-    }
-    return QValue.MAX_QUALITY;
+    final String sQuality = aElement.getFirstParameterValue (PARAM_QUALITY);
+    if (sQuality == null)
+      return QValue.MAX_QUALITY;
+
+    final double dQuality = StringParser.parseDouble (sQuality, QValue.MAX_QUALITY);
+    // "NaN" is parsed as a double but cannot be compared
+    return Double.isNaN (dQuality) ? QValue.MAX_QUALITY : dQuality;
   }
 }

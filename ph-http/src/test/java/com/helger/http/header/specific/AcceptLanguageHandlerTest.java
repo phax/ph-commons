@@ -119,4 +119,19 @@ public final class AcceptLanguageHandlerTest
     assertEquals (0.4d, c.getQualityOfLanguage ("de"), 0);
     assertEquals (0d, c.getQualityOfLanguage ("fr"), 0);
   }
+
+  @Test
+  public void testQuotedParameters ()
+  {
+    final AcceptLanguageList c = AcceptLanguageHandler.getAcceptLanguages ("de;x=\"a,b;q=0\";q=0.4, fr;Q=\"0.2\"");
+    assertEquals (0.4d, c.getQualityOfLanguage ("de"), 0);
+    assertEquals (0.2d, c.getQualityOfLanguage ("fr"), 0);
+    assertEquals (2, c.getAllQValues ().size ());
+  }
+
+  @Test
+  public void testNaNQuality ()
+  {
+    assertEquals (1d, AcceptLanguageHandler.getAcceptLanguages ("de;q=NaN").getQualityOfLanguage ("de"), 0);
+  }
 }

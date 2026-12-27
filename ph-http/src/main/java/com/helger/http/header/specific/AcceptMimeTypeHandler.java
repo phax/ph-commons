@@ -26,6 +26,8 @@ import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.http.header.QValue;
+import com.helger.http.header.Rfc9110HeaderElement;
+import com.helger.http.header.Rfc9110HeaderValueParser;
 import com.helger.mime.EMimeContentType;
 import com.helger.mime.IMimeType;
 import com.helger.mime.MimeType;
@@ -69,29 +71,25 @@ public final class AcceptMimeTypeHandler
     }
     else
     {
-      // MIME types are separated by "," or ", "
-      for (final String sItem : StringHelper.getExploded (',', sAcceptMimeTypes))
+      // Empty list elements are ignored (RFC 9110, 5.6.1)
+      for (final String sItem : Rfc9110HeaderValueParser.getListElements (sAcceptMimeTypes))
       {
-        // Qualities are separated by ";"
-        final String [] aParts = StringHelper.getExplodedArray (';', sItem.trim ());
-        // Empty list elements must be ignored (RFC 9110, 5.6.1)
-        if (aParts.length == 0 || aParts[0].trim ().isEmpty ())
+        final Rfc9110HeaderElement aElement = Rfc9110HeaderValueParser.parseElement (sItem);
+        if (!aElement.hasValue ())
           continue;
 
-        // Default quality is 1
-        final double dQuality = AcceptItemHelper.getQuality (aParts);
+        final double dQuality = AcceptItemHelper.getQuality (aElement);
 
-        final String sMimeType = aParts[0];
-        IMimeType aMimeType = MimeTypeParser.safeParseMimeType (sMimeType);
+        // The parameters before the weight are media type parameters, the ones after it are
+        // extension parameters (RFC 9110, 12.5.1)
+        if (aElement.hasParameters () && aElement.getFirstParameterIndex (AcceptItemHelper.PARAM_QUALITY) != 0)
+          LOGGER.warn ("Ignoring all contained MIME type parameter from '" + LogEscapeHelper.getEscaped (sItem) + "'!");
+
+        final String sMimeType = aElement.getValue ();
+        final IMimeType aMimeType = MimeTypeParser.safeParseMimeType (sMimeType);
         if (aMimeType != null)
         {
-          if (aMimeType.hasAnyParameters ())
-          {
-            LOGGER.warn ("Ignoring all contained MIME type parameter from '" +
-                         LogEscapeHelper.getEscaped (sMimeType) +
-                         "'!");
-            aMimeType = aMimeType.getCopyWithoutParameters ();
-          }
+          // Cannot contain parameters, as they are part of the element parameters
           ret.addMimeType (aMimeType, dQuality);
         }
         else

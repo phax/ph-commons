@@ -26,6 +26,8 @@ import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.log.LogEscapeHelper;
 import com.helger.base.string.StringHelper;
 import com.helger.http.header.QValue;
+import com.helger.http.header.Rfc9110HeaderElement;
+import com.helger.http.header.Rfc9110HeaderValueParser;
 
 /**
  * Handler for the request HTTP header field "Accept-Encoding"
@@ -78,23 +80,16 @@ public final class AcceptEncodingHandler
     }
     else
     {
-      // Encodings are separated by "," or ", "
-      for (final String sItem : StringHelper.getExploded (',', sAcceptEncoding))
+      // Empty list elements are ignored (RFC 9110, 5.6.1)
+      for (final String sItem : Rfc9110HeaderValueParser.getListElements (sAcceptEncoding))
       {
-        // Qualities are separated by ";"
-        final String [] aParts = StringHelper.getExplodedArray (';', sItem.trim ());
-        // Empty list elements must be ignored (RFC 9110, 5.6.1)
-        if (aParts.length == 0)
-          continue;
-        final String sEncoding = aParts[0];
-        if (StringHelper.isEmpty (sEncoding))
+        final Rfc9110HeaderElement aElement = Rfc9110HeaderValueParser.parseElement (sItem);
+        if (!aElement.hasValue ())
         {
           LOGGER.warn ("Accept-Encoding item '" + LogEscapeHelper.getEscaped (sItem) + "' has no encoding!");
           continue;
         }
-        // Default quality is 1
-        final double dQuality = AcceptItemHelper.getQuality (aParts);
-        ret.addEncoding (sEncoding, dQuality);
+        ret.addEncoding (aElement.getValue (), AcceptItemHelper.getQuality (aElement));
       }
     }
     return ret;

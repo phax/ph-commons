@@ -31,6 +31,7 @@ import com.helger.base.string.StringHelper;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.http.RFC7230Helper;
+import com.helger.http.header.Rfc9110HeaderValueParser;
 
 /**
  * Parser for RFC 7239 compliant "Forwarded" header values. This class can parse a forwarded-element
@@ -187,34 +188,6 @@ public final class HttpForwardedHeaderParser
   }
 
   /**
-   * Check if a character is valid to be escaped inside a quoted string.
-   *
-   * @param c
-   *        The character to check.
-   * @return <code>true</code> if valid, <code>false</code> otherwise.
-   */
-  private static boolean _isValidEscapedChar (final char c)
-  {
-    // According to RFC 7230, only certain characters can be escaped
-    return RFC5234Helper.isWSP (c) || RFC5234Helper.isVChar (c);
-  }
-
-  /**
-   * Check if a character is valid inside a quoted string.
-   *
-   * @param c
-   *        The character to check.
-   * @return <code>true</code> if valid, <code>false</code> otherwise.
-   */
-  private static boolean _isValidQuotedStringChar (final char c)
-  {
-    // Allow most printable ASCII characters except quote and backslash
-    // Control characters (0-31 and 127) are not allowed
-    return RFC5234Helper.isWSP (c) ||
-           (RFC5234Helper.isVChar (c) && !RFC5234Helper.isDQuote (c) && !RFC7230Helper.isBackslash (c));
-  }
-
-  /**
    * Parse a quoted-string according to RFC 7230.
    *
    * @param aContext
@@ -255,7 +228,7 @@ public final class HttpForwardedHeaderParser
           }
 
           final char cEscaped = aContext.getCurrentChar ();
-          if (_isValidEscapedChar (cEscaped))
+          if (Rfc9110HeaderValueParser.isValidQuotedPairChar (cEscaped))
           {
             aSB.append (cEscaped);
             aContext.advance ();
@@ -271,7 +244,7 @@ public final class HttpForwardedHeaderParser
           }
         }
         else
-          if (_isValidQuotedStringChar (c))
+          if (Rfc9110HeaderValueParser.isValidQuotedStringChar (c))
           {
             aSB.append (c);
             aContext.advance ();
@@ -444,81 +417,6 @@ public final class HttpForwardedHeaderParser
   }
 
   /**
-   * Split a forwarded header value into individual forwarded elements by commas, while respecting
-   * quoted strings that may contain commas.
-   *
-   * @param sHeaderValue
-   *        The header value to split. May not be <code>null</code>.
-   * @return A list of individual forwarded elements.
-   */
-  @NonNull
-  private static ICommonsList <String> _splitForwardedHops (@NonNull final String sHeaderValue)
-  {
-    final ICommonsList <String> ret = new CommonsArrayList <> ();
-
-    final ParseContext aContext = new ParseContext (sHeaderValue);
-    final StringBuilder aCurrentElement = new StringBuilder ();
-
-    while (aContext.hasMore ())
-    {
-      final char c = aContext.getCurrentChar ();
-
-      if (c == ',')
-      {
-        // Found a comma - end of current element
-        final String sElement = aCurrentElement.toString ().trim ();
-        if (sElement.length () > 0)
-        {
-          ret.add (sElement);
-        }
-        aCurrentElement.setLength (0);
-        aContext.advance ();
-      }
-      else
-        if (RFC5234Helper.isDQuote (c))
-        {
-          // Found a quote - need to consume the entire quoted string
-          aCurrentElement.append (c);
-          aContext.advance ();
-
-          while (aContext.hasMore ())
-          {
-            final char cQuoted = aContext.getCurrentChar ();
-            aCurrentElement.append (cQuoted);
-            aContext.advance ();
-
-            if (RFC5234Helper.isDQuote (cQuoted))
-            {
-              // End of quoted string
-              break;
-            }
-            else
-              if (RFC7230Helper.isBackslash (cQuoted) && aContext.hasMore ())
-              {
-                // Escape sequence - consume next character as well
-                final char cEscaped = aContext.getCurrentChar ();
-                aCurrentElement.append (cEscaped);
-                aContext.advance ();
-              }
-          }
-        }
-        else
-        {
-          // Regular character
-          aCurrentElement.append (c);
-          aContext.advance ();
-        }
-    }
-
-    // Add the last element
-    final String sLastElement = aCurrentElement.toString ().trim ();
-    if (sLastElement.length () > 0)
-      ret.add (sLastElement);
-
-    return ret;
-  }
-
-  /**
    * Parse a complete Forwarded header value that may contain multiple forwarded elements separated
    * by commas according to RFC 7239. Each forwarded element represents one hop in the request
    * chain.
@@ -551,7 +449,7 @@ public final class HttpForwardedHeaderParser
     {
       // Split by commas to get individual forwarded elements
       // Note: We need to be careful about commas inside quoted strings
-      final ICommonsList <String> aHops = _splitForwardedHops (sTrimmed);
+      final ICommonsList <String> aHops = Rfc9110HeaderValueParser.getListElements (sTrimmed);
       for (final String sHop : aHops)
       {
         final HttpForwardedHeaderHop aParsedHop = parseSingleHop (sHop);
