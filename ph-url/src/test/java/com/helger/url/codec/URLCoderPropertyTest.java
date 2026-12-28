@@ -21,7 +21,6 @@ import static org.junit.Assert.assertNotNull;
 
 import java.net.URLDecoder;
 import java.net.URLEncoder;
-import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
 import org.junit.Test;
@@ -137,7 +136,8 @@ public final class URLCoderPropertyTest
                           .forAll (Generators.strings ("%+0123456789abcdefABCDEFxyz\u00e4\u20ac", 0, 30),
                                    Generators.of (StandardCharsets.UTF_8, StandardCharsets.ISO_8859_1),
                                    (sEncoded, aCharset) -> {
-                                     final String sLenient = new URLParameterDecoder (aCharset, true).getDecoded (sEncoded);
+                                     final String sLenient = new URLParameterDecoder (aCharset, true).getDecoded (
+                                                                                                                  sEncoded);
                                      assertNotNull (sLenient);
                                      final String sStrict = new URLParameterDecoder (aCharset).getDecoded (sEncoded);
                                      if (sStrict != null)
@@ -154,6 +154,7 @@ public final class URLCoderPropertyTest
     new PropertyChecker ().forAll (Generators.strings ('\u0000', '\u00ff', 0, 50),
                                    Generators.of (StandardCharsets.UTF_8, StandardCharsets.ISO_8859_1),
                                    (sText, aCharset) -> assertEquals (sText,
-                                                                      new URLParameterDecoder (aCharset, true).getDecoded (new URLParameterEncoder (aCharset).getEncoded (sText))));
+                                                                      new URLParameterDecoder (aCharset, true)
+                                                                                                              .getDecoded (new URLParameterEncoder (aCharset).getEncoded (sText))));
   }
 }
