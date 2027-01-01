@@ -47,16 +47,8 @@ public final class CSVPropertyTest
   private static final IGenerator <String> FIELDS = Generators.oneOf (Generators.strings (",;\"'\\\r\n \tab", 0, 10),
                                                                       Generators.unicodeStrings (0, 10));
 
-  /**
-   * At least one field per line, and not just one empty field: CSV cannot distinguish an empty
-   * line, a line with one empty field and no line at all.
-   */
-  private static final IGenerator <List <List <String>>> LINES = Generators.lists (Generators.lists (FIELDS, 1, 6)
-                                                                                             .filter (aLine -> aLine.size () > 1 ||
-                                                                                                               !aLine.get (0)
-                                                                                                                     .isEmpty ()),
-                                                                                   0,
-                                                                                   6);
+  /** Lists of records with at least one field each. */
+  private static final IGenerator <List <List <String>>> LINES = _lines (FIELDS);
 
   /** Like {@link #FIELDS} but with all the characters used by the custom configurations */
   private static final IGenerator <String> FIELDS_ALL_SPECIAL = Generators.oneOf (Generators.strings (",;|\t\"'\\~\r\n ab",
@@ -73,8 +65,7 @@ public final class CSVPropertyTest
   @NonNull
   private static IGenerator <List <List <String>>> _lines (@NonNull final IGenerator <String> aFields)
   {
-    return Generators.lists (Generators.lists (aFields, 1, 6)
-                                       .filter (aLine -> aLine.size () > 1 || !aLine.get (0).isEmpty ()), 0, 6);
+    return Generators.lists (Generators.lists (aFields, 1, 6), 0, 6);
   }
 
   @NonNull
@@ -141,6 +132,22 @@ public final class CSVPropertyTest
       aReader.setSeparatorChar (cSeparator);
       return aReader.readAll ();
     }
+  }
+
+  @Test
+  public void testSingleEmptyFieldWithoutFinalLineEnd () throws IOException
+  {
+    final List <List <String>> aLines = List.of (List.of ("before"), List.of (""));
+    final String sCSV = _write (aLines, ',', '"', '\\', "\n", true, false);
+    assertEquals ("before\n\"\"", sCSV);
+    assertEquals (aLines, _read (sCSV, ',', '"', '\\', true));
+
+    final List <List <String>> aOnlyEmptyField = List.of (List.of (""));
+    assertEquals ("''", _write (aOnlyEmptyField, ',', '\'', '\\', "\n", true, false));
+    assertEquals ("\n", _write (aOnlyEmptyField, ',', '"', '\\', "\n", false, false));
+    assertEquals ("",
+                  _write (aOnlyEmptyField, ',', CSVWriter.NO_QUOTE_CHARACTER, '\\', "\n", true, false));
+    assertEquals ("", _write (List.of (List.of ()), ',', '"', '\\', "\n", true, false));
   }
 
   @Test
