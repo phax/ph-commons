@@ -197,7 +197,9 @@ public class CSVWriter implements Closeable, Flushable
   }
 
   /**
-   * Set whether the CSV file should end with a new line or not.
+   * Set whether the CSV file should end with a new line or not. If the final line end is avoided,
+   * a line consisting of a single empty cell is always written as two quote characters (if a quote
+   * character is set), so that it can be read again.
    *
    * @param bAvoidFinalLineEnd
    *        <code>true</code> to avoid the CSV file ending with a new line.
