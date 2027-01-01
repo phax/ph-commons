@@ -285,6 +285,7 @@ public class CSVWriter implements Closeable, Flushable
         aSB.append (m_sLineEnd);
       }
 
+      final int nRecordStart = aSB.length ();
       final boolean bCanQuote = m_cQuoteChar != NO_QUOTE_CHARACTER;
       boolean bFirst = true;
       while (aNextLine.hasNext ())
@@ -318,6 +319,12 @@ public class CSVWriter implements Closeable, Flushable
         // End the line directly
         aSB.append (m_sLineEnd);
       }
+      else
+        if (bCanQuote && !bFirst && aSB.length () == nRecordStart)
+        {
+          // Quotes preserve a record with one empty field when no line end follows it.
+          aSB.append (m_cQuoteChar).append (m_cQuoteChar);
+        }
 
       m_aPW.write (aSB.toString ());
       m_nWrittenLines++;
