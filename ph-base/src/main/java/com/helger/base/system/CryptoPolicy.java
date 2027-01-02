@@ -28,6 +28,7 @@ import javax.crypto.spec.SecretKeySpec;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
 
@@ -112,6 +113,7 @@ public final class CryptoPolicy
    * Holder class so that the test is performed lazily, exactly once and thread-safe, based on the
    * class initialisation guarantees of the JVM.
    */
+  @Immutable
   private static final class UnlimitedStrengthHolder
   {
     static final boolean UNLIMITED_STRENGTH = _isUnlimitedStrengthAvailable ();

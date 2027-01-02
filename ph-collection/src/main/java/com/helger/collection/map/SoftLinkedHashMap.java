@@ -23,6 +23,7 @@ import java.util.function.Predicate;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -50,6 +51,7 @@ public class SoftLinkedHashMap <K, V> extends AbstractSoftMap <K, V>
 {
   private final int m_nMaxSize;
 
+  @NotThreadSafe
   private static class InternalLinkedHashMap <K, V> extends CommonsLinkedHashMap <K, SoftValue <K, V>>
   {
     // Note: 0.75f is the same as HashMap.DEFAULT_LOAD_FACTOR

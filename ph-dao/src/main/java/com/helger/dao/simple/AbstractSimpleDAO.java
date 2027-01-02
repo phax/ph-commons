@@ -31,6 +31,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.ELockType;
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.MustBeLocked;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
@@ -95,12 +96,19 @@ public abstract class AbstractSimpleDAO extends AbstractDAO
 
   private final IFileRelativeIO m_aIO;
   private final Supplier <String> m_aFilenameProvider;
+  @GuardedBy ("m_aRWLock")
   private String m_sPreviousFilename;
+  @GuardedBy ("m_aRWLock")
   private int m_nInitCount = 0;
+  @GuardedBy ("m_aRWLock")
   private LocalDateTime m_aLastInitDT;
+  @GuardedBy ("m_aRWLock")
   private int m_nReadCount = 0;
+  @GuardedBy ("m_aRWLock")
   private LocalDateTime m_aLastReadDT;
+  @GuardedBy ("m_aRWLock")
   private int m_nWriteCount = 0;
+  @GuardedBy ("m_aRWLock")
   private LocalDateTime m_aLastWriteDT;
 
   protected AbstractSimpleDAO (@NonNull final IFileRelativeIO aIO, @NonNull final Supplier <String> aFilenameProvider)

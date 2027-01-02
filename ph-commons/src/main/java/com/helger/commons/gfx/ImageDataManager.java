@@ -30,6 +30,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.misc.Singleton;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -56,6 +57,7 @@ import com.helger.statistics.impl.StatisticsManager;
 @Singleton
 public final class ImageDataManager
 {
+  @Immutable
   private static final class SingletonHolder
   {
     private static final ImageDataManager INSTANCE = new ImageDataManager (1000);

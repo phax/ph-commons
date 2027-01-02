@@ -348,6 +348,7 @@ public class NonBlockingProperties extends LinkedHashMap <String, String>
    * "natural line". Method returns the char length of the "logical line" and stores the line in
    * "lineBuf".
    */
+  @NotThreadSafe
   static class LineReader
   {
     private byte [] m_aInByteBuf;

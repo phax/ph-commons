@@ -20,12 +20,14 @@ import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.misc.Singleton;
 import com.helger.base.log.ConditionalLogger;
 import com.helger.base.log.IHasConditionalLogger;
 import com.helger.base.log.ILogHandler;
 import com.helger.cache.impl.ProviderCache;
+import com.helger.cache.impl.ProviderCacheBuilder;
 
 import jakarta.xml.bind.JAXBContext;
 
@@ -40,6 +42,7 @@ import jakarta.xml.bind.JAXBContext;
 public final class JAXBContextCache extends ProviderCache <JAXBContextCacheKey, JAXBContext> implements
                                     IHasConditionalLogger
 {
+  @Immutable
   private static final class SingletonHolder
   {
     static final JAXBContextCache INSTANCE = new JAXBContextCache ();
@@ -74,12 +77,9 @@ public final class JAXBContextCache extends ProviderCache <JAXBContextCacheKey, 
 
   private JAXBContextCache ()
   {
-    super (JAXBContextCache.class.getName (),
-           1_000,
-           DEFAULT_ALLOW_NULL_VALUES,
-           null,
-           DEFAULT_CLOCK_SUPPLIER,
-           aCacheKey -> aCacheKey.createJAXBContext ((ILogHandler) CONDLOG));
+    super (new ProviderCacheBuilder <JAXBContextCacheKey, JAXBContext> ().name (JAXBContextCache.class.getName ())
+                                                                         .maxSize (1_000)
+                                                                         .valueProvider (aCacheKey -> aCacheKey.createJAXBContext ((ILogHandler) CONDLOG)));
   }
 
   /**

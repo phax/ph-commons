@@ -147,7 +147,11 @@ public class MappedCache <KEYTYPE, KEYSTORETYPE, VALUETYPE> implements IMutableC
 
     m_aCacheKeyProvider = aCacheKeyProvider;
     m_aValueProvider = aValueProvider;
-    m_aCache = new ManualCache <> (sCacheName, nMaxSize, bAllowNullValues, aTimeToLive, aClockSupplier);
+    m_aCache = new ManualCache <> (new ManualCacheBuilder <KEYSTORETYPE, VALUETYPE> ().name (sCacheName)
+                                                                          .maxSize (nMaxSize)
+                                                                          .allowNullValues (bAllowNullValues)
+                                                                          .expireAfterWrite (aTimeToLive)
+                                                                          .clockSupplier (aClockSupplier));
   }
 
   @Deprecated (forRemoval = true, since = "12.3.0")

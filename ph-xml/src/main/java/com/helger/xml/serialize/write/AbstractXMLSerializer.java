@@ -70,6 +70,7 @@ public abstract class AbstractXMLSerializer <NODETYPE>
    *
    * @author Philip Helger
    */
+  @NotThreadSafe
   protected static final class NamespaceLevel
   {
     @SuppressWarnings ("hiding")
@@ -204,6 +205,7 @@ public abstract class AbstractXMLSerializer <NODETYPE>
    *
    * @author Philip Helger
    */
+  @NotThreadSafe
   protected static final class NamespaceStack
   {
     private final ICommonsList <NamespaceLevel> m_aStack = new CommonsArrayList <> ();

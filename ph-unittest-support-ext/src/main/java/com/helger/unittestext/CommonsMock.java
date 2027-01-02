@@ -179,6 +179,7 @@ public final class CommonsMock
     }
   }
 
+  @Immutable
   private static final class MockSupplier
   {
     private final Class <?> m_aDstClass;

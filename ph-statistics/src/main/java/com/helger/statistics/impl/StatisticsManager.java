@@ -21,6 +21,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -52,12 +53,19 @@ public final class StatisticsManager
   private static final SimpleReadWriteLock RWL_KEYED_SIZE = new SimpleReadWriteLock ();
   private static final SimpleReadWriteLock RWL_COUNTER = new SimpleReadWriteLock ();
   private static final SimpleReadWriteLock RWL_KEYED_COUNTER = new SimpleReadWriteLock ();
+  @GuardedBy ("RWL_CACHE")
   private static final ICommonsMap <String, StatisticsHandlerCache> HDL_CACHE = new CommonsHashMap <> ();
+  @GuardedBy ("RWL_TIMER")
   private static final ICommonsMap <String, StatisticsHandlerTimer> HDL_TIMER = new CommonsHashMap <> ();
+  @GuardedBy ("RWL_KEYED_TIMER")
   private static final ICommonsMap <String, StatisticsHandlerKeyedTimer> HDL_KEYED_TIMER = new CommonsHashMap <> ();
+  @GuardedBy ("RWL_SIZE")
   private static final ICommonsMap <String, StatisticsHandlerSize> HDL_SIZE = new CommonsHashMap <> ();
+  @GuardedBy ("RWL_KEYED_SIZE")
   private static final ICommonsMap <String, StatisticsHandlerKeyedSize> HDL_KEYED_SIZE = new CommonsHashMap <> ();
+  @GuardedBy ("RWL_COUNTER")
   private static final ICommonsMap <String, StatisticsHandlerCounter> HDL_COUNTER = new CommonsHashMap <> ();
+  @GuardedBy ("RWL_KEYED_COUNTER")
   private static final ICommonsMap <String, StatisticsHandlerKeyedCounter> HDL_KEYED_COUNTER = new CommonsHashMap <> ();
 
   private static final Logger LOGGER = LoggerFactory.getLogger (StatisticsManager.class);

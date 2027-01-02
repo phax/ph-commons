@@ -25,6 +25,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
@@ -43,6 +44,7 @@ import com.helger.io.resource.IReadableResource;
 @ThreadSafe
 public final class ConfigurationSourceResourceTypeRegistry
 {
+  @Immutable
   private static final class SingletonHolder
   {
     private static final ConfigurationSourceResourceTypeRegistry INSTANCE = new ConfigurationSourceResourceTypeRegistry ();

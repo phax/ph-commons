@@ -24,6 +24,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Collection;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.meta.TypeQualifierValidator;
 import com.helger.annotation.meta.When;
 
@@ -49,6 +50,7 @@ public @interface Nonempty
 {
   When when() default When.ALWAYS;
 
+  @Immutable
   static class Checker implements TypeQualifierValidator <Nonempty>
   {
     /**

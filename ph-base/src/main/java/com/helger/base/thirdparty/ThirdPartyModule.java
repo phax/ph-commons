@@ -149,7 +149,9 @@ public final class ThirdPartyModule implements IThirdPartyModule
    *        The website URL. May be <code>null</code>.
    * @param bOptional
    *        <code>true</code> if the module is optional, <code>false</code> otherwise.
+   * @deprecated Use {@link #builder()} instead
    */
+  @Deprecated (forRemoval = true, since = "12.9.5")
   public ThirdPartyModule (@NonNull @Nonempty final String sDisplayName,
                            @NonNull @Nonempty final String sCopyrightOwner,
                            @NonNull final ILicense aLicense,
@@ -163,6 +165,23 @@ public final class ThirdPartyModule implements IThirdPartyModule
     m_aVersion = aVersion;
     m_sWebSiteURL = sWebsiteURL;
     m_bOptional = bOptional;
+  }
+
+  /**
+   * Constructor for the builder only.
+   *
+   * @param aBuilder
+   *        The builder to take the data from. May not be <code>null</code>.
+   * @since 12.9.5
+   */
+  protected ThirdPartyModule (@NonNull final ThirdPartyModuleBuilder aBuilder)
+  {
+    this (aBuilder.m_sDisplayName,
+          aBuilder.m_sCopyrightOwner,
+          aBuilder.m_aLicense,
+          aBuilder.m_aVersion,
+          aBuilder.m_sWebSiteUrl,
+          aBuilder.m_bOptional);
   }
 
   /**
@@ -436,12 +455,7 @@ public final class ThirdPartyModule implements IThirdPartyModule
       if (m_aLicense == null)
         throw new IllegalStateException ("Licence is missing");
 
-      return new ThirdPartyModule (m_sDisplayName,
-                                   m_sCopyrightOwner,
-                                   m_aLicense,
-                                   m_aVersion,
-                                   m_sWebSiteUrl,
-                                   m_bOptional);
+      return new ThirdPartyModule (this);
     }
   }
 

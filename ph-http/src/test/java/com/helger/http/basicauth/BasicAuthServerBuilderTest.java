@@ -40,9 +40,9 @@ public final class BasicAuthServerBuilderTest
     }
     catch (final IllegalStateException ex)
     {}
-    b.setRealm ("xyz");
+    b.realm ("xyz");
     assertEquals ("Basic realm=\"xyz\"", b.build ());
-    b.setRealm ("anything");
+    b.realm ("anything");
     assertEquals ("Basic realm=\"anything\"", b.build ());
   }
 }

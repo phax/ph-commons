@@ -141,6 +141,21 @@ public class TrustedCAChecker
   }
 
   /**
+   * Constructor for the builder only.
+   *
+   * @param aBuilder
+   *        The builder to take the data from. May not be <code>null</code>.
+   */
+  private TrustedCAChecker (@NonNull final TrustedCACheckerBuilder aBuilder)
+  {
+    this (aBuilder.m_eCheckMode,
+          aBuilder.m_aCachingDuration,
+          aBuilder.m_nCacheMaxSize,
+          aBuilder.m_bSynchronizedRevocationCheck,
+          aBuilder.m_aCACerts);
+  }
+
+  /**
    * @return A copy of the trusted CA certificates object used internally. Never <code>null</code>.
    */
   @NonNull
@@ -394,11 +409,7 @@ public class TrustedCAChecker
       if (m_aCACerts.isEmpty ())
         throw new IllegalStateException ("At least one trusted CA certificate is required");
 
-      return new TrustedCAChecker (m_eCheckMode,
-                                   m_aCachingDuration,
-                                   m_nCacheMaxSize,
-                                   m_bSynchronizedRevocationCheck,
-                                   m_aCACerts);
+      return new TrustedCAChecker (this);
     }
   }
 }

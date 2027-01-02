@@ -46,6 +46,7 @@ import com.helger.xml.microdom.MicroQName;
 @IsSPIImplementation
 public final class MultilingualTextMicroTypeConverterRegistrar implements IMicroTypeConverterRegistrarSPI
 {
+  @Immutable
   private abstract static class AbstractMLTConverter <T extends IMultilingualText> implements IMicroTypeConverter <T>
   {
     private static final String ELEMENT_TEXT = "text";
@@ -91,6 +92,7 @@ public final class MultilingualTextMicroTypeConverterRegistrar implements IMicro
    *
    * @author Philip Helger
    */
+  @Immutable
   public static final class ReadOnlyMultilingualTextConverter extends AbstractMLTConverter <ReadOnlyMultilingualText>
   {
     /** {@inheritDoc} */
@@ -106,6 +108,7 @@ public final class MultilingualTextMicroTypeConverterRegistrar implements IMicro
    *
    * @author Philip Helger
    */
+  @Immutable
   public static final class MultilingualTextConverter extends AbstractMLTConverter <MultilingualText>
   {
     /** {@inheritDoc} */

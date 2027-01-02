@@ -46,6 +46,7 @@ public final class DirectedGraphIteratorForward implements ICommonsIterableItera
    *
    * @author Philip Helger
    */
+  @NotThreadSafe
   private static final class IterationNode
   {
     private final IMutableDirectedGraphNode m_aNode;

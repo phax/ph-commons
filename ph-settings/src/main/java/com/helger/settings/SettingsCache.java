@@ -21,6 +21,7 @@ import org.jspecify.annotations.NonNull;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.cache.impl.ProviderCache;
+import com.helger.cache.impl.ProviderCacheBuilder;
 import com.helger.settings.factory.ISettingsFactory;
 
 /**
@@ -41,12 +42,9 @@ public class SettingsCache extends ProviderCache <String, ISettings>
    */
   public SettingsCache (@NonNull final ISettingsFactory <?> aSettingsFactory)
   {
-    super (SettingsCache.class.getName (),
-           1_000,
-           DEFAULT_ALLOW_NULL_VALUES,
-           null,
-           DEFAULT_CLOCK_SUPPLIER,
-           aSettingsFactory::apply);
+    super (new ProviderCacheBuilder <String, ISettings> ().name (SettingsCache.class.getName ())
+                                                          .maxSize (1_000)
+                                                          .valueProvider (aSettingsFactory::apply));
     m_aSettingsFactory = ValueEnforcer.notNull (aSettingsFactory, "SettingsFactory");
   }
 

@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.misc.Singleton;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -51,6 +52,7 @@ import com.helger.text.locale.LocaleHelper;
 @Singleton
 public final class LanguageCache implements IHasConditionalLogger
 {
+  @Immutable
   private static final class SingletonHolder
   {
     private static final LanguageCache INSTANCE = new LanguageCache ();

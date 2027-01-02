@@ -23,6 +23,7 @@ import java.util.ResourceBundle;
 
 import org.jspecify.annotations.NonNull;
 
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.charset.CharsetHelper;
 import com.helger.base.enforce.ValueEnforcer;
 
@@ -31,6 +32,7 @@ import com.helger.base.enforce.ValueEnforcer;
  *
  * @author Philip Helger
  */
+@ThreadSafe
 final class Utf8PropertyResourceBundle extends ResourceBundle
 {
   private final PropertyResourceBundle m_aBundle;

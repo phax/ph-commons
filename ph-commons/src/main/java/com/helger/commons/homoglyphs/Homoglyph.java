@@ -180,6 +180,7 @@ public class Homoglyph
     return search (sText, new CommonsArrayList <> (aTargetWords));
   }
 
+  @Immutable
   private static final class CodePoints
   {
     private final String m_sText;

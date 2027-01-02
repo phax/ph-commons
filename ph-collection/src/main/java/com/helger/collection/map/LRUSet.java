@@ -45,6 +45,7 @@ import com.helger.collection.commons.ICommonsOrderedSet;
 public class LRUSet <ELEMENTTYPE> extends AbstractSet <ELEMENTTYPE> implements ICommonsOrderedSet <ELEMENTTYPE>
 {
   @UseDirectEqualsAndHashCode
+  @NotThreadSafe
   private final class LRUCacheMap extends LRUMap <ELEMENTTYPE, Boolean>
   {
     LRUCacheMap (@Nonnegative final int nMaxSize)

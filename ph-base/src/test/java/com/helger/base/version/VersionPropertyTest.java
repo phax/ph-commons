@@ -39,12 +39,12 @@ public final class VersionPropertyTest
   /** Small numbers and short qualifiers, so that equal and neighbouring versions are frequent */
   private static final IGenerator <Version> VERSIONS = Generators.lists (Generators.ints (0, 20), 3, 3)
                                                                  .flatMap (aNumbers -> QUALIFIERS.map (sQualifier -> new Version (aNumbers.get (0)
-                                                                                                                                         .intValue (),
-                                                                                                                                 aNumbers.get (1)
-                                                                                                                                         .intValue (),
-                                                                                                                                 aNumbers.get (2)
-                                                                                                                                         .intValue (),
-                                                                                                                                 sQualifier)));
+                                                                                                                                          .intValue (),
+                                                                                                                                  aNumbers.get (1)
+                                                                                                                                          .intValue (),
+                                                                                                                                  aNumbers.get (2)
+                                                                                                                                          .intValue (),
+                                                                                                                                  sQualifier)));
 
   @Test
   public void testParseAsString ()
@@ -63,7 +63,7 @@ public final class VersionPropertyTest
       // Antisymmetric
       assertEquals (aA + " vs. " + aB, -nAB, Integer.signum (aB.compareTo (aA)));
       // Consistent with equals, and equal objects have equal hash codes
-      assertEquals (aA + " vs. " + aB, nAB == 0, aA.equals (aB));
+      assertTrue (aA + " vs. " + aB, (nAB == 0) == aA.equals (aB));
       if (aA.equals (aB))
         assertEquals (aA + " vs. " + aB, aA.hashCode (), aB.hashCode ());
       // Transitive

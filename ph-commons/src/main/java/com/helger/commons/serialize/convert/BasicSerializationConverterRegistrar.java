@@ -41,6 +41,7 @@ import com.helger.base.io.stream.StreamHelper;
 public final class BasicSerializationConverterRegistrar implements ISerializationConverterRegistrarSPI
 {
 
+  @Immutable
   private static final class SerializationConverterBufferedImage implements ISerializationConverter <BufferedImage>
   {
     /** {@inheritDoc} */
@@ -57,6 +58,7 @@ public final class BasicSerializationConverterRegistrar implements ISerializatio
     }
   }
 
+  @Immutable
   private static final class SerializationConverterCharset implements ISerializationConverter <Charset>
   {
     /** {@inheritDoc} */

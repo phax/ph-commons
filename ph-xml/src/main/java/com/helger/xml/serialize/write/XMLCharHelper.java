@@ -48,6 +48,7 @@ public final class XMLCharHelper
    *
    * @author Philip Helger
    */
+  @Immutable
   private static final class XML10
   {
     /**
@@ -55,6 +56,7 @@ public final class XMLCharHelper
      *
      * @author Philip Helger
      */
+    @Immutable
     private static final class Singleton
     {
       static final XML10 XML10_INSTANCE = new XML10 ();
@@ -87,6 +89,7 @@ public final class XMLCharHelper
    *
    * @author Philip Helger
    */
+  @Immutable
   private static final class XML11
   {
     /**
@@ -94,6 +97,7 @@ public final class XMLCharHelper
      *
      * @author Philip Helger
      */
+    @Immutable
     private static final class Singleton
     {
       static final XML11 XML11_INSTANCE = new XML11 ();
@@ -139,6 +143,7 @@ public final class XMLCharHelper
    *
    * @author Philip Helger
    */
+  @Immutable
   private static final class HTML
   {
     /**
@@ -146,6 +151,7 @@ public final class XMLCharHelper
      *
      * @author Philip Helger
      */
+    @Immutable
     private static final class Singleton
     {
       static final HTML HTML_INSTANCE = new HTML ();

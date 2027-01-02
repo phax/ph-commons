@@ -38,6 +38,7 @@ import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillCloseWhenClosed;
 import com.helger.annotation.WillNotClose;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -261,6 +262,7 @@ public final class CharsetHelper
    *
    * @author Philip Helger
    */
+  @NotThreadSafe
   public static final class InputStreamAndCharset implements IHasInputStream
   {
     private final InputStream m_aIS;

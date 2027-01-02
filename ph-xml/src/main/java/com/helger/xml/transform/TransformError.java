@@ -16,8 +16,6 @@
  */
 package com.helger.xml.transform;
 
-import java.time.LocalDateTime;
-
 import javax.xml.transform.ErrorListener;
 import javax.xml.transform.TransformerException;
 
@@ -26,11 +24,8 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.concurrent.Immutable;
 import com.helger.base.enforce.ValueEnforcer;
-import com.helger.base.location.ILocation;
 import com.helger.diagnostics.error.AbstractSingleErrorBuilder;
 import com.helger.diagnostics.error.SingleError;
-import com.helger.diagnostics.error.level.IErrorLevel;
-import com.helger.diagnostics.error.text.IHasErrorText;
 
 /**
  * A special {@link SingleError} that was reported by an XSLT processor via an {@link ErrorListener}
@@ -60,38 +55,17 @@ public class TransformError extends SingleError
   public static final String ERROR_ID_TRANSFORMATION_FATAL_ERROR = "transformation-fatal-error";
 
   /**
-   * Constructor
+   * Constructor for the builder only.
    *
-   * @param aErrorDT
-   *        Error date time. May be <code>null</code>.
-   * @param aErrorLevel
-   *        Error level. May not be <code>null</code>.
-   * @param sErrorID
-   *        Error ID. May be <code>null</code>.
-   * @param sErrorFieldName
-   *        Error field name. May be <code>null</code>.
-   * @param aErrorLocation
-   *        Error location. May be <code>null</code>.
-   * @param aErrorText
-   *        Error text. May be <code>null</code>.
-   * @param aLinkedException
-   *        The exception reported by the XSLT processor. May not be <code>null</code>.
+   * @param aBuilder
+   *        The builder to take the data from. May not be <code>null</code>. Its linked exception
+   *        must be a {@link TransformerException}.
    */
-  public TransformError (@Nullable final LocalDateTime aErrorDT,
-                         @NonNull final IErrorLevel aErrorLevel,
-                         @Nullable final String sErrorID,
-                         @Nullable final String sErrorFieldName,
-                         @Nullable final ILocation aErrorLocation,
-                         @Nullable final IHasErrorText aErrorText,
-                         @NonNull final TransformerException aLinkedException)
+  protected TransformError (@NonNull final TransformErrorBuilder aBuilder)
   {
-    super (aErrorDT,
-           aErrorLevel,
-           sErrorID,
-           sErrorFieldName,
-           aErrorLocation,
-           aErrorText,
-           ValueEnforcer.notNull (aLinkedException, "LinkedException"));
+    super (aBuilder);
+    ValueEnforcer.isTrue (getLinkedException () instanceof TransformerException,
+                          "The linked exception must be a TransformerException");
   }
 
   /**
@@ -123,16 +97,10 @@ public class TransformError extends SingleError
     @NonNull
     public TransformError build ()
     {
-      if (!(m_aLinkedException instanceof final TransformerException aTransformerEx))
+      if (!(m_aLinkedException instanceof TransformerException))
         throw new IllegalStateException ("The linked exception must be a TransformerException");
 
-      return new TransformError (m_aErrorDT,
-                                 m_aErrorLevel,
-                                 m_sErrorID,
-                                 m_sErrorFieldName,
-                                 m_aErrorLocation,
-                                 m_aErrorText,
-                                 aTransformerEx);
+      return new TransformError (this);
     }
   }
 }

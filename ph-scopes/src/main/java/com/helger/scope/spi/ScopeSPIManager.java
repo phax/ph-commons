@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.misc.Singleton;
 import com.helger.annotation.style.CodingStyleguideUnaware;
@@ -47,6 +48,7 @@ import com.helger.scope.ISessionScope;
 @Singleton
 public final class ScopeSPIManager
 {
+  @Immutable
   private static final class SingletonHolder
   {
     private static final ScopeSPIManager INSTANCE = new ScopeSPIManager ();

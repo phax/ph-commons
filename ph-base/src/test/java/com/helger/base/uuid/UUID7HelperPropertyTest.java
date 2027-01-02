@@ -59,7 +59,8 @@ public final class UUID7HelperPropertyTest
       final long n2 = aMillis2.longValue ();
       if (n1 != n2)
         assertEquals (Long.signum (n1 - n2),
-                      Integer.signum (UUID7Helper.UNSIGNED_COMPARATOR.compare (UUID7Helper.create (n1), UUID7Helper.create (n2))));
+                      Integer.signum (UUID7Helper.UNSIGNED_COMPARATOR.compare (UUID7Helper.create (n1),
+                                                                               UUID7Helper.create (n2))));
     });
   }
 
@@ -69,8 +70,9 @@ public final class UUID7HelperPropertyTest
     new PropertyChecker ().setTries (2000).forAll (ANY_UUIDS, ANY_UUIDS, ANY_UUIDS, (aA, aB, aC) -> {
       final int nAB = Integer.signum (UUID7Helper.UNSIGNED_COMPARATOR.compare (aA, aB));
       assertEquals (-nAB, Integer.signum (UUID7Helper.UNSIGNED_COMPARATOR.compare (aB, aA)));
-      assertEquals (nAB == 0, aA.equals (aB));
-      if (UUID7Helper.UNSIGNED_COMPARATOR.compare (aA, aB) <= 0 && UUID7Helper.UNSIGNED_COMPARATOR.compare (aB, aC) <= 0)
+      assertTrue ((nAB == 0) == aA.equals (aB));
+      if (UUID7Helper.UNSIGNED_COMPARATOR.compare (aA, aB) <= 0 &&
+          UUID7Helper.UNSIGNED_COMPARATOR.compare (aB, aC) <= 0)
         assertTrue (UUID7Helper.UNSIGNED_COMPARATOR.compare (aA, aC) <= 0);
       // Unsigned order: the same as comparing the hex strings, which all have the same length
       assertEquals (Integer.signum (aA.toString ().compareTo (aB.toString ())), nAB);

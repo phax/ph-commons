@@ -28,6 +28,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.misc.Singleton;
 import com.helger.base.concurrent.BasicThreadFactory;
@@ -65,6 +66,7 @@ public final class CacheEvictionScheduler
 
   private static final Logger LOGGER = LoggerFactory.getLogger (CacheEvictionScheduler.class);
 
+  @Immutable
   private static final class SingletonHolder
   {
     private static final CacheEvictionScheduler INSTANCE = new CacheEvictionScheduler ();

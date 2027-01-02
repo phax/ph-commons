@@ -26,6 +26,7 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.debug.GlobalDebug;
@@ -53,6 +54,7 @@ public final class Dijkstra
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (Dijkstra.class);
 
+  @NotThreadSafe
   private static final class WorkElement <N extends IMutableBaseGraphNode <N, ?>>
   {
     private final N m_aFromNode;
@@ -152,6 +154,7 @@ public final class Dijkstra
     }
   }
 
+  @NotThreadSafe
   private static final class WorkRow <N extends IMutableBaseGraphNode <N, ?>>
   {
     private final ICommonsOrderedMap <String, WorkElement <N>> m_aElements;

@@ -58,7 +58,9 @@ public class KeyStoreDescriptor implements IKeyStoreDescriptor
    *        The password to access the key store. May not be <code>null</code>.
    * @param aProvider
    *        The security provider to use. May be <code>null</code>.
+   * @deprecated Use {@link #builder()} instead
    */
+  @Deprecated (forRemoval = true, since = "12.9.5")
   public KeyStoreDescriptor (@NonNull final IKeyStoreType aType,
                              @NonNull @Nonempty final String sPath,
                              final char @NonNull [] aPassword,
@@ -71,6 +73,21 @@ public class KeyStoreDescriptor implements IKeyStoreDescriptor
     m_sPath = sPath;
     m_aPassword = aPassword;
     m_aProvider = aProvider;
+  }
+
+  /**
+   * Constructor for the builder only.
+   *
+   * @param aBuilder
+   *        The builder to take the data from. May not be <code>null</code>.
+   * @since 12.9.5
+   */
+  protected KeyStoreDescriptor (@NonNull final KeyStoreDescriptorBuilder aBuilder)
+  {
+    this (aBuilder.m_aType,
+          aBuilder.m_sPath,
+          aBuilder.m_aPassword,
+          aBuilder.m_aProvider);
   }
 
   /** {@inheritDoc} */

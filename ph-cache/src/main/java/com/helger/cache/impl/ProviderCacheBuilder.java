@@ -40,7 +40,7 @@ public class ProviderCacheBuilder <KEYTYPE, VALUETYPE> extends
                                   CacheBuilderBase <ProviderCacheBuilder <KEYTYPE, VALUETYPE>> implements
                                   IBuilder <ProviderCache <KEYTYPE, VALUETYPE>>
 {
-  private Function <KEYTYPE, VALUETYPE> m_aValueProvider;
+  protected Function <KEYTYPE, VALUETYPE> m_aValueProvider;
 
   /**
    * Default constructor.
@@ -77,12 +77,7 @@ public class ProviderCacheBuilder <KEYTYPE, VALUETYPE> extends
     if (m_aValueProvider == null)
       throw new IllegalStateException ("The mandatory Cache Value Provider is missing");
 
-    final ProviderCache <KEYTYPE, VALUETYPE> ret = new ProviderCache <> (m_sName,
-                                                                         m_nMaxSize,
-                                                                         m_bAllowNullValues,
-                                                                         m_aTimeToLive,
-                                                                         m_aClockSupplier,
-                                                                         m_aValueProvider);
+    final ProviderCache <KEYTYPE, VALUETYPE> ret = new ProviderCache <> (this);
     if (hasEvictionInterval ())
       CacheEvictionScheduler.getInstance ().register (ret, m_aEvictionInterval);
     return ret;

@@ -43,8 +43,8 @@ public class MappedKeyProviderCacheBuilder <KEYTYPE, KEYSTORETYPE, VALUETYPE> ex
                                            implements
                                            IBuilder <MappedKeyProviderCache <KEYTYPE, KEYSTORETYPE, VALUETYPE>>
 {
-  private Function <KEYTYPE, KEYSTORETYPE> m_aKeyMapper;
-  private Function <KEYTYPE, VALUETYPE> m_aValueProvider;
+  protected Function <KEYTYPE, KEYSTORETYPE> m_aKeyMapper;
+  protected Function <KEYTYPE, VALUETYPE> m_aValueProvider;
 
   /**
    * Default constructor.
@@ -97,13 +97,7 @@ public class MappedKeyProviderCacheBuilder <KEYTYPE, KEYSTORETYPE, VALUETYPE> ex
     if (m_aValueProvider == null)
       throw new IllegalStateException ("The mandatory Cache Value Provider is missing");
 
-    final MappedKeyProviderCache <KEYTYPE, KEYSTORETYPE, VALUETYPE> ret = new MappedKeyProviderCache <> (m_sName,
-                                                                                                         m_nMaxSize,
-                                                                                                         m_bAllowNullValues,
-                                                                                                         m_aTimeToLive,
-                                                                                                         m_aClockSupplier,
-                                                                                                         m_aKeyMapper,
-                                                                                                         m_aValueProvider);
+    final MappedKeyProviderCache <KEYTYPE, KEYSTORETYPE, VALUETYPE> ret = new MappedKeyProviderCache <> (this);
     if (hasEvictionInterval ())
       CacheEvictionScheduler.getInstance ().register (ret, m_aEvictionInterval);
     return ret;

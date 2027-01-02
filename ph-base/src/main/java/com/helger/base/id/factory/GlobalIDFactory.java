@@ -22,6 +22,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -51,11 +52,17 @@ public final class GlobalIDFactory
   private static final Logger LOGGER = LoggerFactory.getLogger (GlobalIDFactory.class);
   private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
 
+  @GuardedBy ("RW_LOCK")
   private static IIntIDFactory s_aIntIDFactory = new MemoryIntIDFactory ();
+  @GuardedBy ("RW_LOCK")
   private static IIntIDFactory s_aPersistentIntIDFactory;
+  @GuardedBy ("RW_LOCK")
   private static ILongIDFactory s_aLongIDFactory = new MemoryLongIDFactory ();
+  @GuardedBy ("RW_LOCK")
   private static ILongIDFactory s_aPersistentLongIDFactory;
+  @GuardedBy ("RW_LOCK")
   private static IStringIDFactory s_aStringIDFactory = new StringIDFromGlobalIntIDFactory ();
+  @GuardedBy ("RW_LOCK")
   private static IStringIDFactory s_aPersistentStringIDFactory = new StringIDFromGlobalPersistentIntIDFactory ();
 
   @PresentForCodeCoverage

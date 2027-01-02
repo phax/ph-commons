@@ -62,6 +62,7 @@ import com.helger.xml.namespace.MapBasedNamespaceContext;
 @NotThreadSafe
 public class SafeXMLStreamWriter implements XMLStreamWriter, AutoCloseable, IHasConditionalLogger
 {
+  @NotThreadSafe
   private static final class ElementState
   {
     private final String m_sPrefix;
@@ -119,6 +120,7 @@ public class SafeXMLStreamWriter implements XMLStreamWriter, AutoCloseable, IHas
     }
   }
 
+  @NotThreadSafe
   private static final class MultiNamespaceContext implements NamespaceContext
   {
     private MapBasedNamespaceContext m_aInternalContext = new MapBasedNamespaceContext ();

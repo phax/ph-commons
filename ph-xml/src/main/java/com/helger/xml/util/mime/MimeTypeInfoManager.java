@@ -25,6 +25,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.misc.Singleton;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -62,6 +63,7 @@ import com.helger.xml.util.mime.MimeTypeInfo.MimeTypeWithSource;
 @Singleton
 public class MimeTypeInfoManager
 {
+  @Immutable
   private static final class SingletonHolder
   {
     // Read default

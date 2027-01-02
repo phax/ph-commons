@@ -25,6 +25,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.annotation.style.ReturnsMutableObject;
@@ -50,10 +51,13 @@ public abstract class AbstractScope implements IScope
   /** ID of the scope */
   private final String m_sScopeID;
   /** Is the scope currently in pre destruction? */
+  @GuardedBy ("m_aRWLock")
   private boolean m_bInPreDestruction = false;
   /** Is the scope currently in destruction? */
+  @GuardedBy ("m_aRWLock")
   private boolean m_bInDestruction = false;
   /** Is the scope already completely destroyed? */
+  @GuardedBy ("m_aRWLock")
   private boolean m_bDestroyed = false;
   private final AttributeContainerAnyConcurrent <String> m_aAttrs = new AttributeContainerAnyConcurrent <> ();
 

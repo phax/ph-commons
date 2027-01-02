@@ -65,7 +65,9 @@ public class ProviderCache <KEYTYPE, VALUETYPE> extends AbstractProviderCache <K
    * @param aValueProvider
    *        The cache value provider. The value to be cached may be <code>null</code> depending on
    *        the parameter {@code bAllowNullValues}. May not be <code>null</code>.
+   * @deprecated Use {@link #builder()} instead
    */
+  @Deprecated (forRemoval = true, since = "12.9.5")
   public ProviderCache (@NonNull @Nonempty final String sCacheName,
                         @CheckForSigned final int nMaxSize,
                         final boolean bAllowNullValues,
@@ -74,6 +76,24 @@ public class ProviderCache <KEYTYPE, VALUETYPE> extends AbstractProviderCache <K
                         @NonNull final Function <KEYTYPE, VALUETYPE> aValueProvider)
   {
     super (sCacheName, nMaxSize, bAllowNullValues, aTimeToLive, null, aClockSupplier, aValueProvider);
+  }
+
+  /**
+   * Constructor for the builder only.
+   *
+   * @param aBuilder
+   *        The builder to take the data from. May not be <code>null</code>.
+   * @since 12.9.5
+   */
+  @SuppressWarnings ("removal")
+  protected ProviderCache (@NonNull final ProviderCacheBuilder <KEYTYPE, VALUETYPE> aBuilder)
+  {
+    this (aBuilder.m_sName,
+          aBuilder.m_nMaxSize,
+          aBuilder.m_bAllowNullValues,
+          aBuilder.m_aTimeToLive,
+          aBuilder.m_aClockSupplier,
+          aBuilder.m_aValueProvider);
   }
 
   @Override

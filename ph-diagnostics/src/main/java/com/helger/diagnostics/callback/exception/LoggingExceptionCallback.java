@@ -22,6 +22,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.OverrideOnDemand;
 import com.helger.base.callback.exception.IExceptionCallback;
@@ -46,6 +47,7 @@ public class LoggingExceptionCallback implements IExceptionCallback <Throwable>,
   private static final Logger LOGGER = LoggerFactory.getLogger (LoggingExceptionCallback.class);
 
   private final SimpleReadWriteLock m_aRWLock = new SimpleReadWriteLock ();
+  @GuardedBy ("m_aRWLock")
   private IErrorLevel m_aErrorLevel = EErrorLevel.ERROR;
 
   /**

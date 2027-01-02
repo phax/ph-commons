@@ -67,7 +67,9 @@ public class KeyStoreAndKeyDescriptor implements IKeyStoreAndKeyDescriptor
    *        The alias of the key inside the key store. May neither be <code>null</code> nor empty.
    * @param aKeyPassword
    *        The password for the key entry. May not be <code>null</code>.
+   * @deprecated Use {@link #builder()} instead
    */
+  @Deprecated (forRemoval = true, since = "12.9.5")
   public KeyStoreAndKeyDescriptor (@NonNull final IKeyStoreType aType,
                                    @NonNull @Nonempty final String sPath,
                                    final char @NonNull [] aPassword,
@@ -86,6 +88,23 @@ public class KeyStoreAndKeyDescriptor implements IKeyStoreAndKeyDescriptor
     m_aProvider = aProvider;
     m_sKeyAlias = sKeyAlias;
     m_aKeyPassword = aKeyPassword;
+  }
+
+  /**
+   * Constructor for the builder only.
+   *
+   * @param aBuilder
+   *        The builder to take the data from. May not be <code>null</code>.
+   * @since 12.9.5
+   */
+  protected KeyStoreAndKeyDescriptor (@NonNull final KeyStoreAndKeyDescriptorBuilder aBuilder)
+  {
+    this (aBuilder.m_aType,
+          aBuilder.m_sPath,
+          aBuilder.m_aPassword,
+          aBuilder.m_aProvider,
+          aBuilder.m_sKeyAlias,
+          aBuilder.m_aKeyPassword);
   }
 
   /**

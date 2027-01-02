@@ -50,7 +50,7 @@ public final class RFC3986CodecTest
   public void testLenientDefault ()
   {
     final RFC3986Codec aCodec = new RFC3986Codec ();
-    assertEquals (RFC3986Codec.DEFAULT_LENIENT, aCodec.isLenient ());
+    assertTrue (RFC3986Codec.DEFAULT_LENIENT == aCodec.isLenient ());
     assertFalse (aCodec.isLenient ());
 
     assertSame (aCodec, aCodec.setLenient (true));

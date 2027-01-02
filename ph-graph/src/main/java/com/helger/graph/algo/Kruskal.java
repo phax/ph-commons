@@ -24,6 +24,7 @@ import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.debug.GlobalDebug;
 import com.helger.base.enforce.ValueEnforcer;
@@ -50,6 +51,7 @@ public final class Kruskal
    *
    * @author Philip Helger
    */
+  @NotThreadSafe
   public static final class Result
   {
     private final SimpleGraph m_aGraph;

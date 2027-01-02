@@ -24,6 +24,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.ELockType;
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.MustBeLocked;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.misc.Singleton;
@@ -51,6 +53,7 @@ import com.helger.mime.MimeTypeContent;
 @Singleton
 public final class MimeTypeDeterminator
 {
+  @Immutable
   private static final class SingletonHolder
   {
     private static final MimeTypeDeterminator INSTANCE = new MimeTypeDeterminator ();
@@ -74,6 +77,7 @@ public final class MimeTypeDeterminator
   private final SimpleReadWriteLock m_aRWLock = new SimpleReadWriteLock ();
 
   // Contains all byte[] to mime type mappings
+  @GuardedBy ("m_aRWLock")
   private final ICommonsSet <MimeTypeContent> m_aMimeTypeContents = new CommonsHashSet <> ();
 
   private MimeTypeDeterminator ()

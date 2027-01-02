@@ -32,6 +32,7 @@ import com.helger.base.string.StringHelper;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.cache.impl.CacheEntry;
 import com.helger.cache.impl.ManualCache;
+import com.helger.cache.impl.ManualCacheBuilder;
 
 /**
  * A cache for CRLs read from remote locations.
@@ -62,7 +63,10 @@ public class CRLCache
      */
     public CRLInternalCache (final int nMaxSize, @NonNull final Duration aCachingDuration)
     {
-      super ("CRLCache", nMaxSize, false, aCachingDuration, DEFAULT_CLOCK_SUPPLIER);
+      super (new ManualCacheBuilder <String, CRL> ().name ("CRLCache")
+                                                    .maxSize (nMaxSize)
+                                                    .allowNullValues (false)
+                                                    .expireAfterWrite (aCachingDuration));
     }
 
     /**

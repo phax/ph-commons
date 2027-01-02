@@ -24,6 +24,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.misc.Singleton;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -85,6 +86,7 @@ public class LocaleCache implements IHasConditionalLogger
     IMissingLocaleHandler NULL_INSTANCE = (sLocaleKey, sLanguage, sCountry, sVariant) -> null;
   }
 
+  @Immutable
   private static final class SingletonHolder
   {
     private static final LocaleCache INSTANCE = new LocaleCache ();

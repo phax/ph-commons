@@ -21,6 +21,7 @@ import java.lang.annotation.Documented;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.meta.TypeQualifierValidator;
 import com.helger.annotation.meta.When;
 
@@ -46,6 +47,7 @@ public @interface Nonnegative
    */
   boolean zeroAllowed() default true;
 
+  @Immutable
   class Checker implements TypeQualifierValidator <Nonnegative>
   {
     /**

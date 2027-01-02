@@ -70,6 +70,7 @@ public class PropertyChecker
   /**
    * The outcome of checking one sample.
    */
+  @NotThreadSafe
   private static final class Outcome
   {
     private final long [] m_aChoices;

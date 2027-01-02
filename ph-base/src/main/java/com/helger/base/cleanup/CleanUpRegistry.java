@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.misc.Singleton;
 import com.helger.annotation.style.CodingStyleguideUnaware;
@@ -42,11 +43,13 @@ import com.helger.base.spi.ServiceLoaderHelper;
 @Singleton
 public final class CleanUpRegistry implements ICleanUpRegistry
 {
+  @Immutable
   private static final class SingletonHolder
   {
     private static final CleanUpRegistry INSTANCE = new CleanUpRegistry ();
   }
 
+  @Immutable
   private static final class Item implements Comparable <Item>
   {
     private final int m_nPriority;

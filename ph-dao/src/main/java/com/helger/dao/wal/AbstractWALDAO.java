@@ -39,6 +39,7 @@ import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.OverridingMethodsMustInvokeSuper;
 import com.helger.annotation.concurrent.ELockType;
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.IsLocked;
 import com.helger.annotation.concurrent.MustBeLocked;
 import com.helger.annotation.concurrent.ThreadSafe;
@@ -120,13 +121,21 @@ public abstract class AbstractWALDAO <DATATYPE> extends AbstractDAO
   private final Class <DATATYPE> m_aDataTypeClass;
   private final IFileRelativeIO m_aIO;
   private final Supplier <String> m_aFilenameProvider;
+  @GuardedBy ("m_aRWLock")
   private String m_sPreviousFilename;
+  @GuardedBy ("m_aRWLock")
   private int m_nInitCount = 0;
+  @GuardedBy ("m_aRWLock")
   private LocalDateTime m_aLastInitDT;
+  @GuardedBy ("m_aRWLock")
   private int m_nReadCount = 0;
+  @GuardedBy ("m_aRWLock")
   private LocalDateTime m_aLastReadDT;
+  @GuardedBy ("m_aRWLock")
   private int m_nWriteCount = 0;
+  @GuardedBy ("m_aRWLock")
   private LocalDateTime m_aLastWriteDT;
+  @GuardedBy ("m_aRWLock")
   private boolean m_bCanWriteWAL = true;
   private Duration m_aWaitingTime = DEFAULT_WAITING_TIME;
 

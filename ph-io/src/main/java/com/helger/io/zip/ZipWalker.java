@@ -29,6 +29,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillClose;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.misc.ChangeNextMajorRelease;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.enforce.ValueEnforcer;
@@ -54,6 +55,7 @@ public final class ZipWalker
   /**
    * The reason why a walk ended unsuccessfully.
    */
+  @Immutable
   private static final class Failure
   {
     private final EZipWalkResult m_eResult;
@@ -75,6 +77,7 @@ public final class ZipWalker
    * fails with an {@link InvalidZipException} if it is exceeded. Closing it does not close the
    * archive.
    */
+  @NotThreadSafe
   private static final class LimitingInputStream extends FilterInputStream
   {
     private final ZipLimitCounter m_aCounter;

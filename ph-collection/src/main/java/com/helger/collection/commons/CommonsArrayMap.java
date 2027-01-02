@@ -77,6 +77,7 @@ public class CommonsArrayMap <KEYTYPE, VALUETYPE> extends AbstractMap <KEYTYPE, 
   /**
    * A map entry that writes through to the map on {@link #setValue(Object)}.
    */
+  @NotThreadSafe
   private final class ArrayMapEntry extends AbstractMap.SimpleEntry <KEYTYPE, VALUETYPE>
   {
     ArrayMapEntry (@Nullable final KEYTYPE aKey, @Nullable final VALUETYPE aValue)
@@ -96,6 +97,7 @@ public class CommonsArrayMap <KEYTYPE, VALUETYPE> extends AbstractMap <KEYTYPE, 
     }
   }
 
+  @NotThreadSafe
   private final class ArrayMapEntryIterator implements Iterator <Map.Entry <KEYTYPE, VALUETYPE>>
   {
     private int m_nNext = 0;
@@ -135,6 +137,7 @@ public class CommonsArrayMap <KEYTYPE, VALUETYPE> extends AbstractMap <KEYTYPE, 
     }
   }
 
+  @NotThreadSafe
   private final class ArrayMapEntrySet extends AbstractSet <Map.Entry <KEYTYPE, VALUETYPE>>
   {
     @Override

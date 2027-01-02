@@ -35,6 +35,7 @@ import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.state.EChange;
 import com.helger.base.tostring.ToStringGenerator;
 import com.helger.cache.impl.ProviderCache;
+import com.helger.cache.impl.ProviderCacheBuilder;
 import com.helger.collection.commons.CommonsArrayList;
 import com.helger.collection.commons.ICommonsList;
 import com.helger.io.resource.IReadableResource;
@@ -69,12 +70,9 @@ public class SchemaCache extends ProviderCache <ICommonsList <? extends IReadabl
                       @Nullable final ErrorHandler aErrorHandler,
                       @Nullable final LSResourceResolver aResourceResolver)
   {
-    super (SchemaCache.class.getName () + "$" + sSchemaTypeName,
-           500,
-           DEFAULT_ALLOW_NULL_VALUES,
-           null,
-           DEFAULT_CLOCK_SUPPLIER,
-           aKey -> createSchema (aSchemaFactory, sSchemaTypeName, aKey));
+    super (new ProviderCacheBuilder <ICommonsList <? extends IReadableResource>, Schema> ().name (SchemaCache.class.getName () + "$" + sSchemaTypeName)
+                                                                                           .maxSize (500)
+                                                                                           .valueProvider (aKey -> createSchema (aSchemaFactory, sSchemaTypeName, aKey)));
     ValueEnforcer.notNull (sSchemaTypeName, "SchemaTypeName");
     ValueEnforcer.notNull (aSchemaFactory, "SchemaFactory");
     m_sSchemaTypeName = sSchemaTypeName;

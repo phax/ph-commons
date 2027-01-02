@@ -25,6 +25,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.string.StringHelper;
@@ -49,6 +50,7 @@ public class CmdLineParser
 
   private static final Logger LOGGER = LoggerFactory.getLogger (CmdLineParser.class);
 
+  @Immutable
   private static final class MatchedOption
   {
     private final Option m_aOption;

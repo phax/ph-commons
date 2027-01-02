@@ -43,7 +43,7 @@ public final class DigestAuthServerBuilderTest
     }
     catch (final IllegalStateException ex)
     {}
-    b.setRealm ("xyz");
+    b.realm ("xyz");
     try
     {
       // Mandatory nonce not present
@@ -52,16 +52,16 @@ public final class DigestAuthServerBuilderTest
     }
     catch (final IllegalStateException ex)
     {}
-    b.setNonce ("blanonce");
+    b.nonce ("blanonce");
     assertEquals ("Digest realm=\"xyz\", nonce=\"blanonce\"", b.build ());
     b.addDomain (ReadOnlyURL.of ("/config"));
     assertEquals ("Digest realm=\"xyz\", domain=\"/config\", nonce=\"blanonce\"", b.build ());
-    b.setOpaque ("opaque");
+    b.opaque ("opaque");
     assertEquals ("Digest realm=\"xyz\", domain=\"/config\", nonce=\"blanonce\", opaque=\"opaque\"", b.build ());
-    b.setStale (ETriState.FALSE);
+    b.stale (ETriState.FALSE);
     assertEquals ("Digest realm=\"xyz\", domain=\"/config\", nonce=\"blanonce\", opaque=\"opaque\", stale=false",
                   b.build ());
-    b.setAlgorithm (HttpDigestAuth.ALGORITHM_MD5_SESS);
+    b.algorithm (HttpDigestAuth.ALGORITHM_MD5_SESS);
     assertEquals ("Digest realm=\"xyz\", domain=\"/config\", nonce=\"blanonce\", opaque=\"opaque\", stale=false, algorithm=MD5-sess",
                   b.build ());
     b.addQOP (HttpDigestAuth.QOP_AUTH);

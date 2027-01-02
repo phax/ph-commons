@@ -57,14 +57,28 @@ public class BasicAuthServerBuilder implements IBuilder <String>
    * @param sRealm
    *        The realm to be used. May not be <code>null</code> and should not be empty.
    * @return this
+   * @since 12.9.5
    */
   @NonNull
-  public BasicAuthServerBuilder setRealm (@NonNull final String sRealm)
+  public BasicAuthServerBuilder realm (@NonNull final String sRealm)
   {
     ValueEnforcer.isTrue (RFC1945Helper.isQuotedTextContent (sRealm), () -> "Realm is invalid: " + sRealm);
 
     m_sRealm = sRealm;
     return this;
+  }
+
+  /**
+   * @param sRealm
+   *        The realm to be used. May not be <code>null</code> and should not be empty.
+   * @return this
+   * @deprecated Use {@link #realm(String)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
+  @NonNull
+  public BasicAuthServerBuilder setRealm (@NonNull final String sRealm)
+  {
+    return realm (sRealm);
   }
 
   /**

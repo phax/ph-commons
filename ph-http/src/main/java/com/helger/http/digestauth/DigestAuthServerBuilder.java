@@ -61,15 +61,29 @@ public class DigestAuthServerBuilder implements IBuilder <String>
    * @param sRealm
    *        The realm to be used. May not be <code>null</code> and should not be empty.
    * @return this
+   * @since 12.9.5
    */
   @NonNull
-  public DigestAuthServerBuilder setRealm (@NonNull final String sRealm)
+  public DigestAuthServerBuilder realm (@NonNull final String sRealm)
   {
     if (!RFC1945Helper.isQuotedTextContent (sRealm))
       throw new IllegalArgumentException ("realm is invalid: " + sRealm);
 
     m_sRealm = sRealm;
     return this;
+  }
+
+  /**
+   * @param sRealm
+   *        The realm to be used. May not be <code>null</code> and should not be empty.
+   * @return this
+   * @deprecated Use {@link #realm(String)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
+  @NonNull
+  public DigestAuthServerBuilder setRealm (@NonNull final String sRealm)
+  {
+    return realm (sRealm);
   }
 
   /**
@@ -129,15 +143,29 @@ public class DigestAuthServerBuilder implements IBuilder <String>
    * @param sNonce
    *        The nonce value to be set. May not be <code>null</code>.
    * @return this
+   * @since 12.9.5
    */
   @NonNull
-  public DigestAuthServerBuilder setNonce (@NonNull final String sNonce)
+  public DigestAuthServerBuilder nonce (@NonNull final String sNonce)
   {
     if (!RFC1945Helper.isQuotedTextContent (sNonce))
       throw new IllegalArgumentException ("nonce is invalid: " + sNonce);
 
     m_sNonce = sNonce;
     return this;
+  }
+
+  /**
+   * @param sNonce
+   *        The nonce value to be set. May not be <code>null</code>.
+   * @return this
+   * @deprecated Use {@link #nonce(String)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
+  @NonNull
+  public DigestAuthServerBuilder setNonce (@NonNull final String sNonce)
+  {
+    return nonce (sNonce);
   }
 
   /**
@@ -148,15 +176,29 @@ public class DigestAuthServerBuilder implements IBuilder <String>
    * @param sOpaque
    *        The opaque value. May not be <code>null</code>.
    * @return this
+   * @since 12.9.5
    */
   @NonNull
-  public DigestAuthServerBuilder setOpaque (@NonNull final String sOpaque)
+  public DigestAuthServerBuilder opaque (@NonNull final String sOpaque)
   {
     if (!RFC1945Helper.isQuotedTextContent (sOpaque))
       throw new IllegalArgumentException ("opaque is invalid: " + sOpaque);
 
     m_sOpaque = sOpaque;
     return this;
+  }
+
+  /**
+   * @param sOpaque
+   *        The opaque value. May not be <code>null</code>.
+   * @return this
+   * @deprecated Use {@link #opaque(String)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
+  @NonNull
+  public DigestAuthServerBuilder setOpaque (@NonNull final String sOpaque)
+  {
+    return opaque (sOpaque);
   }
 
   /**
@@ -171,12 +213,26 @@ public class DigestAuthServerBuilder implements IBuilder <String>
    * @param eStale
    *        Stale value. May not be <code>null</code>.
    * @return this
+   * @since 12.9.5
    */
   @NonNull
-  public DigestAuthServerBuilder setStale (@NonNull final ETriState eStale)
+  public DigestAuthServerBuilder stale (@NonNull final ETriState eStale)
   {
     m_eStale = ValueEnforcer.notNull (eStale, "Stale");
     return this;
+  }
+
+  /**
+   * @param eStale
+   *        Stale value. May not be <code>null</code>.
+   * @return this
+   * @deprecated Use {@link #stale(ETriState)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
+  @NonNull
+  public DigestAuthServerBuilder setStale (@NonNull final ETriState eStale)
+  {
+    return stale (eStale);
   }
 
   /**
@@ -198,15 +254,29 @@ public class DigestAuthServerBuilder implements IBuilder <String>
    * @param sAlgorithm
    *        Algorithm name
    * @return this
+   * @since 12.9.5
    */
   @NonNull
-  public DigestAuthServerBuilder setAlgorithm (@NonNull final String sAlgorithm)
+  public DigestAuthServerBuilder algorithm (@NonNull final String sAlgorithm)
   {
     if (!RFC1945Helper.isToken (sAlgorithm))
       throw new IllegalArgumentException ("The passed algorithm is not a valid token: " + sAlgorithm);
 
     m_sAlgorithm = sAlgorithm;
     return this;
+  }
+
+  /**
+   * @param sAlgorithm
+   *        Algorithm name
+   * @return this
+   * @deprecated Use {@link #algorithm(String)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
+  @NonNull
+  public DigestAuthServerBuilder setAlgorithm (@NonNull final String sAlgorithm)
+  {
+    return algorithm (sAlgorithm);
   }
 
   /**

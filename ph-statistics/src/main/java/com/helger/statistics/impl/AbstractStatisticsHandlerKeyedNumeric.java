@@ -25,6 +25,7 @@ import org.jspecify.annotations.Nullable;
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.CGlobal;
@@ -43,13 +44,19 @@ import com.helger.statistics.api.IStatisticsHandlerKeyedNumeric;
 @ThreadSafe
 public abstract class AbstractStatisticsHandlerKeyedNumeric implements IStatisticsHandlerKeyedNumeric
 {
+  @NotThreadSafe
   private static final class Value
   {
+    @GuardedBy ("m_aRWLock")
     private int m_nInvocationCount;
+    @GuardedBy ("m_aRWLock")
     private long m_nMin;
+    @GuardedBy ("m_aRWLock")
     private long m_nMax;
+    @GuardedBy ("m_aRWLock")
     private long m_nSum;
     // Only non-null if "m_nSum" overflowed at least once
+    @GuardedBy ("m_aRWLock")
     private BigInteger m_aSumOverflow;
 
     /**

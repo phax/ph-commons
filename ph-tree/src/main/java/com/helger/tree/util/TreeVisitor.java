@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 import org.w3c.dom.traversal.TreeWalker;
 
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.collection.hierarchy.ChildrenProviderHasChildren;
@@ -53,6 +54,7 @@ public final class TreeVisitor
    * @param <DATATYPE>
    *        The target data type after conversion.
    */
+  @NotThreadSafe
   public static class HierarchyVisitorCallbackWithConversion <ITEMTYPE, DATATYPE> extends
                                                              DefaultHierarchyVisitorCallback <ITEMTYPE>
   {

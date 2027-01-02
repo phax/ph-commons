@@ -23,6 +23,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.meta.TypeQualifierValidator;
 import com.helger.annotation.meta.When;
 
@@ -41,6 +42,7 @@ public @interface RegEx
 {
   When when() default When.ALWAYS;
 
+  @Immutable
   static class Checker implements TypeQualifierValidator <RegEx>
   {
     /**

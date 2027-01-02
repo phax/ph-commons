@@ -34,12 +34,12 @@ import com.helger.base.string.StringHelper;
 @NotThreadSafe
 public class KeyStoreAndKeyDescriptorBuilder implements IBuilder <KeyStoreAndKeyDescriptor>
 {
-  private IKeyStoreType m_aType;
-  private String m_sPath;
-  private char [] m_aPassword;
-  private Provider m_aProvider;
-  private String m_sKeyAlias;
-  private char [] m_aKeyPassword;
+  protected IKeyStoreType m_aType;
+  protected String m_sPath;
+  protected char [] m_aPassword;
+  protected Provider m_aProvider;
+  protected String m_sKeyAlias;
+  protected char [] m_aKeyPassword;
 
   /**
    * Default constructor.
@@ -195,6 +195,6 @@ public class KeyStoreAndKeyDescriptorBuilder implements IBuilder <KeyStoreAndKey
     if (m_aKeyPassword == null)
       throw new IllegalStateException ("KeyPassword is missing");
 
-    return new KeyStoreAndKeyDescriptor (m_aType, m_sPath, m_aPassword, m_aProvider, m_sKeyAlias, m_aKeyPassword);
+    return new KeyStoreAndKeyDescriptor (this);
   }
 }

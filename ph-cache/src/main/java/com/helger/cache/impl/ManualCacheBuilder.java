@@ -56,11 +56,7 @@ public class ManualCacheBuilder <KEYTYPE, VALUETYPE> extends CacheBuilderBase <M
   {
     checkCommonFields ();
 
-    final ManualCache <KEYTYPE, VALUETYPE> ret = new ManualCache <> (m_sName,
-                                                                     m_nMaxSize,
-                                                                     m_bAllowNullValues,
-                                                                     m_aTimeToLive,
-                                                                     m_aClockSupplier);
+    final ManualCache <KEYTYPE, VALUETYPE> ret = new ManualCache <> (this);
     if (hasEvictionInterval ())
       CacheEvictionScheduler.getInstance ().register (ret, m_aEvictionInterval);
     return ret;

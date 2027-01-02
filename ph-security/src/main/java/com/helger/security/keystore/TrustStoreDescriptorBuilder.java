@@ -33,10 +33,10 @@ import com.helger.base.string.StringHelper;
 @NotThreadSafe
 public class TrustStoreDescriptorBuilder implements IBuilder <TrustStoreDescriptor>
 {
-  private IKeyStoreType m_aType;
-  private String m_sPath;
-  private char [] m_aPassword;
-  private Provider m_aProvider;
+  protected IKeyStoreType m_aType;
+  protected String m_sPath;
+  protected char [] m_aPassword;
+  protected Provider m_aProvider;
 
   /**
    * Default constructor.
@@ -142,6 +142,6 @@ public class TrustStoreDescriptorBuilder implements IBuilder <TrustStoreDescript
       throw new IllegalStateException ("Password is missing");
     // Provider may be null
 
-    return new TrustStoreDescriptor (m_aType, m_sPath, m_aPassword, m_aProvider);
+    return new TrustStoreDescriptor (this);
   }
 }

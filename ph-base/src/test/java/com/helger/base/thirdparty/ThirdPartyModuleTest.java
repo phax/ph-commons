@@ -177,15 +177,6 @@ public final class ThirdPartyModuleTest
     assertEquals ("https://www.example.org", aMod.getWebSiteURL ());
     assertFalse (aMod.isOptional ());
 
-    // Same as the full constructor
-    assertEquals (new ThirdPartyModule ("name",
-                                        "owner",
-                                        ELicense.APACHE2,
-                                        new Version (1, 2, 3),
-                                        "https://www.example.org",
-                                        false),
-                  aMod);
-
     // Copy from an existing module
     final ThirdPartyModule aOptional = ThirdPartyModule.builder (aMod).optional (true).build ();
     assertTrue (aOptional.isOptional ());

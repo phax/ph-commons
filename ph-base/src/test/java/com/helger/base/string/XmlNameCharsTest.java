@@ -16,7 +16,6 @@
  */
 package com.helger.base.string;
 
-import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
@@ -89,10 +88,10 @@ public final class XmlNameCharsTest
     {
       final boolean bNCStart = _inRanges (NC_NAME_START_RANGES, n);
       final boolean bNCChar = bNCStart || _inRanges (NAME_EXTRA_RANGES, n);
-      assertEquals (Integer.toHexString (n), bNCStart, XmlNameChars.isNCNameStartChar (n));
-      assertEquals (Integer.toHexString (n), bNCChar, XmlNameChars.isNCNameChar (n));
-      assertEquals (Integer.toHexString (n), bNCStart || n == ':', XmlNameChars.isNameStartChar (n));
-      assertEquals (Integer.toHexString (n), bNCChar || n == ':', XmlNameChars.isNameChar (n));
+      assertTrue (Integer.toHexString (n), bNCStart == XmlNameChars.isNCNameStartChar (n));
+      assertTrue (Integer.toHexString (n), bNCChar == XmlNameChars.isNCNameChar (n));
+      assertTrue (Integer.toHexString (n), (bNCStart || n == ':') == XmlNameChars.isNameStartChar (n));
+      assertTrue (Integer.toHexString (n), (bNCChar || n == ':') == XmlNameChars.isNameChar (n));
     }
   }
 

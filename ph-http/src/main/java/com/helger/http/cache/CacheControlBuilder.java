@@ -90,11 +90,27 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param nDuration
    *        The duration in the passed unit
    * @return this
+   * @since 12.9.5
    */
+  @NonNull
+  public CacheControlBuilder maxAge (@NonNull final TimeUnit eTimeUnit, final long nDuration)
+  {
+    return maxAgeSeconds (eTimeUnit.toSeconds (nDuration));
+  }
+
+  /**
+   * @param eTimeUnit
+   *        {@link TimeUnit} to use
+   * @param nDuration
+   *        The duration in the passed unit
+   * @return this
+   * @deprecated Use {@link #maxAge(TimeUnit, long)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
   @NonNull
   public CacheControlBuilder setMaxAge (@NonNull final TimeUnit eTimeUnit, final long nDuration)
   {
-    return setMaxAgeSeconds (eTimeUnit.toSeconds (nDuration));
+    return maxAge (eTimeUnit, nDuration);
   }
 
   /**
@@ -103,11 +119,25 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param nDays
    *        Days to keep it
    * @return this
+   * @since 12.9.5
    */
+  @NonNull
+  public CacheControlBuilder maxAgeDays (@Nonnegative final long nDays)
+  {
+    return maxAgeSeconds (nDays * CGlobal.SECONDS_PER_DAY);
+  }
+
+  /**
+   * @param nDays
+   *        Days to keep it
+   * @return this
+   * @deprecated Use {@link #maxAgeDays(long)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
   @NonNull
   public CacheControlBuilder setMaxAgeDays (@Nonnegative final long nDays)
   {
-    return setMaxAgeSeconds (nDays * CGlobal.SECONDS_PER_DAY);
+    return maxAgeDays (nDays);
   }
 
   /**
@@ -116,11 +146,25 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param nHours
    *        Hours to keep it
    * @return this
+   * @since 12.9.5
    */
+  @NonNull
+  public CacheControlBuilder maxAgeHours (@Nonnegative final long nHours)
+  {
+    return maxAgeSeconds (nHours * CGlobal.SECONDS_PER_HOUR);
+  }
+
+  /**
+   * @param nHours
+   *        Hours to keep it
+   * @return this
+   * @deprecated Use {@link #maxAgeHours(long)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
   @NonNull
   public CacheControlBuilder setMaxAgeHours (@Nonnegative final long nHours)
   {
-    return setMaxAgeSeconds (nHours * CGlobal.SECONDS_PER_HOUR);
+    return maxAgeHours (nHours);
   }
 
   /**
@@ -129,11 +173,25 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param nMinutes
    *        Minutes to keep it
    * @return this
+   * @since 12.9.5
    */
+  @NonNull
+  public CacheControlBuilder maxAgeMinutes (@Nonnegative final long nMinutes)
+  {
+    return maxAgeSeconds (nMinutes * CGlobal.SECONDS_PER_MINUTE);
+  }
+
+  /**
+   * @param nMinutes
+   *        Minutes to keep it
+   * @return this
+   * @deprecated Use {@link #maxAgeMinutes(long)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
   @NonNull
   public CacheControlBuilder setMaxAgeMinutes (@Nonnegative final long nMinutes)
   {
-    return setMaxAgeSeconds (nMinutes * CGlobal.SECONDS_PER_MINUTE);
+    return maxAgeMinutes (nMinutes);
   }
 
   /**
@@ -145,13 +203,27 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param nSeconds
    *        Seconds to keep it
    * @return this
+   * @since 12.9.5
    */
   @NonNull
-  public CacheControlBuilder setMaxAgeSeconds (@Nonnegative final long nSeconds)
+  public CacheControlBuilder maxAgeSeconds (@Nonnegative final long nSeconds)
   {
     ValueEnforcer.isGE0 (nSeconds, "Seconds");
     m_aMaxAgeSeconds = Long.valueOf (nSeconds);
     return this;
+  }
+
+  /**
+   * @param nSeconds
+   *        Seconds to keep it
+   * @return this
+   * @deprecated Use {@link #maxAgeSeconds(long)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
+  @NonNull
+  public CacheControlBuilder setMaxAgeSeconds (@Nonnegative final long nSeconds)
+  {
+    return maxAgeSeconds (nSeconds);
   }
 
   /**
@@ -180,11 +252,27 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param nDuration
    *        The duration in the passed unit
    * @return this
+   * @since 12.9.5
    */
+  @NonNull
+  public CacheControlBuilder sharedMaxAge (@NonNull final TimeUnit eTimeUnit, final long nDuration)
+  {
+    return sharedMaxAgeSeconds (eTimeUnit.toSeconds (nDuration));
+  }
+
+  /**
+   * @param eTimeUnit
+   *        {@link TimeUnit} to use
+   * @param nDuration
+   *        The duration in the passed unit
+   * @return this
+   * @deprecated Use {@link #sharedMaxAge(TimeUnit, long)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
   @NonNull
   public CacheControlBuilder setSharedMaxAge (@NonNull final TimeUnit eTimeUnit, final long nDuration)
   {
-    return setSharedMaxAgeSeconds (eTimeUnit.toSeconds (nDuration));
+    return sharedMaxAge (eTimeUnit, nDuration);
   }
 
   /**
@@ -194,11 +282,25 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param nDays
    *        Days to keep it
    * @return this
+   * @since 12.9.5
    */
+  @NonNull
+  public CacheControlBuilder sharedMaxAgeDays (@Nonnegative final long nDays)
+  {
+    return sharedMaxAgeSeconds (nDays * CGlobal.SECONDS_PER_DAY);
+  }
+
+  /**
+   * @param nDays
+   *        Days to keep it
+   * @return this
+   * @deprecated Use {@link #sharedMaxAgeDays(long)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
   @NonNull
   public CacheControlBuilder setSharedMaxAgeDays (@Nonnegative final long nDays)
   {
-    return setSharedMaxAgeSeconds (nDays * CGlobal.SECONDS_PER_DAY);
+    return sharedMaxAgeDays (nDays);
   }
 
   /**
@@ -208,11 +310,25 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param nHours
    *        Hours to keep it
    * @return this
+   * @since 12.9.5
    */
+  @NonNull
+  public CacheControlBuilder sharedMaxAgeHours (@Nonnegative final long nHours)
+  {
+    return sharedMaxAgeSeconds (nHours * CGlobal.SECONDS_PER_HOUR);
+  }
+
+  /**
+   * @param nHours
+   *        Hours to keep it
+   * @return this
+   * @deprecated Use {@link #sharedMaxAgeHours(long)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
   @NonNull
   public CacheControlBuilder setSharedMaxAgeHours (@Nonnegative final long nHours)
   {
-    return setSharedMaxAgeSeconds (nHours * CGlobal.SECONDS_PER_HOUR);
+    return sharedMaxAgeHours (nHours);
   }
 
   /**
@@ -222,11 +338,25 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param nMinutes
    *        Minutes to keep it
    * @return this
+   * @since 12.9.5
    */
+  @NonNull
+  public CacheControlBuilder sharedMaxAgeMinutes (@Nonnegative final long nMinutes)
+  {
+    return sharedMaxAgeSeconds (nMinutes * CGlobal.SECONDS_PER_MINUTE);
+  }
+
+  /**
+   * @param nMinutes
+   *        Minutes to keep it
+   * @return this
+   * @deprecated Use {@link #sharedMaxAgeMinutes(long)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
   @NonNull
   public CacheControlBuilder setSharedMaxAgeMinutes (@Nonnegative final long nMinutes)
   {
-    return setSharedMaxAgeSeconds (nMinutes * CGlobal.SECONDS_PER_MINUTE);
+    return sharedMaxAgeMinutes (nMinutes);
   }
 
   /**
@@ -236,13 +366,27 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param nSeconds
    *        Seconds to keep it
    * @return this
+   * @since 12.9.5
    */
   @NonNull
-  public CacheControlBuilder setSharedMaxAgeSeconds (@Nonnegative final long nSeconds)
+  public CacheControlBuilder sharedMaxAgeSeconds (@Nonnegative final long nSeconds)
   {
     ValueEnforcer.isGE0 (nSeconds, "Seconds");
     m_aSharedMaxAgeSeconds = Long.valueOf (nSeconds);
     return this;
+  }
+
+  /**
+   * @param nSeconds
+   *        Seconds to keep it
+   * @return this
+   * @deprecated Use {@link #sharedMaxAgeSeconds(long)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
+  @NonNull
+  public CacheControlBuilder setSharedMaxAgeSeconds (@Nonnegative final long nSeconds)
+  {
+    return sharedMaxAgeSeconds (nSeconds);
   }
 
   /**
@@ -269,12 +413,26 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param bPublic
    *        <code>true</code> to enable public
    * @return this
+   * @since 12.9.5
    */
   @NonNull
-  public CacheControlBuilder setPublic (final boolean bPublic)
+  public CacheControlBuilder publicCache (final boolean bPublic)
   {
     m_bPublic = bPublic;
     return this;
+  }
+
+  /**
+   * @param bPublic
+   *        <code>true</code> to enable public
+   * @return this
+   * @deprecated Use {@link #publicCache(boolean)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
+  @NonNull
+  public CacheControlBuilder setPublic (final boolean bPublic)
+  {
+    return publicCache (bPublic);
   }
 
   /**
@@ -292,12 +450,26 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param bPrivate
    *        <code>true</code> to enable private
    * @return this
+   * @since 12.9.5
    */
   @NonNull
-  public CacheControlBuilder setPrivate (final boolean bPrivate)
+  public CacheControlBuilder privateCache (final boolean bPrivate)
   {
     m_bPrivate = bPrivate;
     return this;
+  }
+
+  /**
+   * @param bPrivate
+   *        <code>true</code> to enable private
+   * @return this
+   * @deprecated Use {@link #privateCache(boolean)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
+  @NonNull
+  public CacheControlBuilder setPrivate (final boolean bPrivate)
+  {
+    return privateCache (bPrivate);
   }
 
   /**
@@ -317,12 +489,26 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param bNoCache
    *        <code>true</code> to enable no-cache
    * @return this
+   * @since 12.9.5
    */
   @NonNull
-  public CacheControlBuilder setNoCache (final boolean bNoCache)
+  public CacheControlBuilder noCache (final boolean bNoCache)
   {
     m_bNoCache = bNoCache;
     return this;
+  }
+
+  /**
+   * @param bNoCache
+   *        <code>true</code> to enable no-cache
+   * @return this
+   * @deprecated Use {@link #noCache(boolean)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
+  @NonNull
+  public CacheControlBuilder setNoCache (final boolean bNoCache)
+  {
+    return noCache (bNoCache);
   }
 
   /**
@@ -340,12 +526,26 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param bNoStore
    *        <code>true</code> to enable no-store
    * @return this
+   * @since 12.9.5
    */
   @NonNull
-  public CacheControlBuilder setNoStore (final boolean bNoStore)
+  public CacheControlBuilder noStore (final boolean bNoStore)
   {
     m_bNoStore = bNoStore;
     return this;
+  }
+
+  /**
+   * @param bNoStore
+   *        <code>true</code> to enable no-store
+   * @return this
+   * @deprecated Use {@link #noStore(boolean)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
+  @NonNull
+  public CacheControlBuilder setNoStore (final boolean bNoStore)
+  {
+    return noStore (bNoStore);
   }
 
   /**
@@ -369,12 +569,26 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param bNoTransform
    *        <code>true</code> to enable no-transform
    * @return this
+   * @since 12.9.5
    */
   @NonNull
-  public CacheControlBuilder setNoTransform (final boolean bNoTransform)
+  public CacheControlBuilder noTransform (final boolean bNoTransform)
   {
     m_bNoTransform = bNoTransform;
     return this;
+  }
+
+  /**
+   * @param bNoTransform
+   *        <code>true</code> to enable no-transform
+   * @return this
+   * @deprecated Use {@link #noTransform(boolean)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
+  @NonNull
+  public CacheControlBuilder setNoTransform (final boolean bNoTransform)
+  {
+    return noTransform (bNoTransform);
   }
 
   /**
@@ -395,12 +609,26 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param bMustRevalidate
    *        <code>true</code> to enable must-revalidate
    * @return this
+   * @since 12.9.5
    */
   @NonNull
-  public CacheControlBuilder setMustRevalidate (final boolean bMustRevalidate)
+  public CacheControlBuilder mustRevalidate (final boolean bMustRevalidate)
   {
     m_bMustRevalidate = bMustRevalidate;
     return this;
+  }
+
+  /**
+   * @param bMustRevalidate
+   *        <code>true</code> to enable must-revalidate
+   * @return this
+   * @deprecated Use {@link #mustRevalidate(boolean)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
+  @NonNull
+  public CacheControlBuilder setMustRevalidate (final boolean bMustRevalidate)
+  {
+    return mustRevalidate (bMustRevalidate);
   }
 
   /**
@@ -419,12 +647,26 @@ public class CacheControlBuilder implements IBuilder <String>, ICloneable <Cache
    * @param bProxyRevalidate
    *        <code>true</code> to enable proxy-revalidate
    * @return this
+   * @since 12.9.5
    */
   @NonNull
-  public CacheControlBuilder setProxyRevalidate (final boolean bProxyRevalidate)
+  public CacheControlBuilder proxyRevalidate (final boolean bProxyRevalidate)
   {
     m_bProxyRevalidate = bProxyRevalidate;
     return this;
+  }
+
+  /**
+   * @param bProxyRevalidate
+   *        <code>true</code> to enable proxy-revalidate
+   * @return this
+   * @deprecated Use {@link #proxyRevalidate(boolean)} instead
+   */
+  @Deprecated (forRemoval = true, since = "12.9.5")
+  @NonNull
+  public CacheControlBuilder setProxyRevalidate (final boolean bProxyRevalidate)
+  {
+    return proxyRevalidate (bProxyRevalidate);
   }
 
   /**

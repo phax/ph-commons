@@ -74,7 +74,9 @@ public class MappedKeyProviderCache <KEYTYPE, KEYSTORETYPE, VALUETYPE> extends
    * @param aValueProvider
    *        The value provider invoked on a cache miss. Takes the original KEYTYPE and produces a
    *        VALUETYPE. May not be <code>null</code>.
+   * @deprecated Use {@link #builder()} instead
    */
+  @Deprecated (forRemoval = true, since = "12.9.5")
   public MappedKeyProviderCache (@NonNull @Nonempty final String sCacheName,
                                  @CheckForSigned final int nMaxSize,
                                  final boolean bAllowNullValues,
@@ -86,6 +88,25 @@ public class MappedKeyProviderCache <KEYTYPE, KEYSTORETYPE, VALUETYPE> extends
     super (sCacheName, nMaxSize, bAllowNullValues, aTimeToLive, null, aClockSupplier, aValueProvider);
     ValueEnforcer.notNull (aKeyMapper, "KeyMapper");
     m_aKeyMapper = aKeyMapper;
+  }
+
+  /**
+   * Constructor for the builder only.
+   *
+   * @param aBuilder
+   *        The builder to take the data from. May not be <code>null</code>.
+   * @since 12.9.5
+   */
+  @SuppressWarnings ("removal")
+  protected MappedKeyProviderCache (@NonNull final MappedKeyProviderCacheBuilder <KEYTYPE, KEYSTORETYPE, VALUETYPE> aBuilder)
+  {
+    this (aBuilder.m_sName,
+          aBuilder.m_nMaxSize,
+          aBuilder.m_bAllowNullValues,
+          aBuilder.m_aTimeToLive,
+          aBuilder.m_aClockSupplier,
+          aBuilder.m_aKeyMapper,
+          aBuilder.m_aValueProvider);
   }
 
   /**

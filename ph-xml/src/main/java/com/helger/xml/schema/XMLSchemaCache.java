@@ -29,6 +29,7 @@ import org.xml.sax.SAXNotRecognizedException;
 import org.xml.sax.SAXNotSupportedException;
 
 import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.misc.Singleton;
 import com.helger.base.classloader.IHasClassLoader;
@@ -48,6 +49,7 @@ import com.helger.xml.sax.LoggingSAXErrorHandler;
 @Singleton ("can be instantiated directly as well")
 public class XMLSchemaCache extends SchemaCache
 {
+  @Immutable
   private static final class SingletonHolder
   {
     private static final XMLSchemaCache INSTANCE = new XMLSchemaCache ();

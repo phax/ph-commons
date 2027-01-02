@@ -29,6 +29,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.concurrent.SimpleReadWriteLock;
@@ -53,6 +54,7 @@ public class ThreadDescriptor implements IHasMicroNodeRepresentation
   private static final SimpleReadWriteLock RW_LOCK = new SimpleReadWriteLock ();
   private static final ThreadMXBean THREAD_MX = ManagementFactory.getThreadMXBean ();
 
+  @GuardedBy ("RW_LOCK")
   private static boolean s_bEnableThreadInfo = DEFAULT_ENABLE_THREAD_INFO;
 
   private final long m_nID;

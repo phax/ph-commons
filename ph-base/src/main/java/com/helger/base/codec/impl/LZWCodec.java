@@ -30,6 +30,7 @@ import org.slf4j.LoggerFactory;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.WillNotClose;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableObject;
 import com.helger.base.array.ArrayHelper;
 import com.helger.base.codec.DecodeException;
@@ -56,6 +57,7 @@ public class LZWCodec implements IByteArrayCodec
    *
    * @author Philip Helger
    */
+  @NotThreadSafe
   protected static class LZWNode
   {
     private final int m_nTableIndex;
@@ -156,6 +158,7 @@ public class LZWCodec implements IByteArrayCodec
     }
   }
 
+  @NotThreadSafe
   protected abstract static class AbstractLZWDictionary
   {
     /** Maximum index */
@@ -229,6 +232,7 @@ public class LZWCodec implements IByteArrayCodec
     }
   }
 
+  @NotThreadSafe
   protected static class LZWDecodeDictionary extends AbstractLZWDictionary
   {
     /**
@@ -273,6 +277,7 @@ public class LZWCodec implements IByteArrayCodec
    *             time
    */
   @Deprecated (forRemoval = true, since = "12.6.0")
+  @NotThreadSafe
   protected static class LZWEncodeDictionary extends AbstractLZWDictionary
   {
     private final LZWNode m_aRoot = new LZWNode ();

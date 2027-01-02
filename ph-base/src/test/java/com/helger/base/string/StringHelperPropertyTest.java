@@ -46,10 +46,10 @@ public final class StringHelperPropertyTest
   private static final IGenerator <String> CASE_TEXT = Generators.strings ("iIaAjJ-", 0, 12);
   private static final IGenerator <String> CASE_SEARCH = Generators.strings ("iIaAjJ-", 0, 3);
   private static final IGenerator <Locale> LOCALES = Generators.of (Locale.ROOT,
-                                                                   Locale.GERMAN,
-                                                                   Locale.forLanguageTag ("tr"),
-                                                                   Locale.forLanguageTag ("az"),
-                                                                   Locale.forLanguageTag ("lt"));
+                                                                    Locale.GERMAN,
+                                                                    Locale.forLanguageTag ("tr"),
+                                                                    Locale.forLanguageTag ("az"),
+                                                                    Locale.forLanguageTag ("lt"));
 
   @Test
   public void testIndexOfIgnoreCase ()
@@ -57,19 +57,26 @@ public final class StringHelperPropertyTest
     // For ASCII input, lower casing never changes the length, so the lower case copies are a valid
     // reference
     new PropertyChecker ().setTries (2000)
-                          .forAll (CASE_TEXT, CASE_SEARCH, Generators.ints (-3, 15), LOCALES, (sText, sSearch, aFrom, aLocale) -> {
-                            final int nFrom = aFrom.intValue ();
-                            final String sTextLC = sText.toLowerCase (aLocale);
-                            final String sSearchLC = sSearch.toLowerCase (aLocale);
-                            assertEquals (sTextLC.indexOf (sSearchLC),
-                                          StringHelper.getIndexOfIgnoreCase (sText, sSearch, aLocale));
-                            assertEquals (sTextLC.indexOf (sSearchLC, nFrom),
-                                          StringHelper.getIndexOfIgnoreCase (sText, nFrom, sSearch, aLocale));
-                            assertEquals (sTextLC.lastIndexOf (sSearchLC),
-                                          StringHelper.getLastIndexOfIgnoreCase (sText, sSearch, aLocale));
-                            assertEquals (sTextLC.lastIndexOf (sSearchLC, nFrom),
-                                          StringHelper.getLastIndexOfIgnoreCase (sText, nFrom, sSearch, aLocale));
-                          });
+                          .forAll (CASE_TEXT,
+                                   CASE_SEARCH,
+                                   Generators.ints (-3, 15),
+                                   LOCALES,
+                                   (sText, sSearch, aFrom, aLocale) -> {
+                                     final int nFrom = aFrom.intValue ();
+                                     final String sTextLC = sText.toLowerCase (aLocale);
+                                     final String sSearchLC = sSearch.toLowerCase (aLocale);
+                                     assertEquals (sTextLC.indexOf (sSearchLC),
+                                                   StringHelper.getIndexOfIgnoreCase (sText, sSearch, aLocale));
+                                     assertEquals (sTextLC.indexOf (sSearchLC, nFrom),
+                                                   StringHelper.getIndexOfIgnoreCase (sText, nFrom, sSearch, aLocale));
+                                     assertEquals (sTextLC.lastIndexOf (sSearchLC),
+                                                   StringHelper.getLastIndexOfIgnoreCase (sText, sSearch, aLocale));
+                                     assertEquals (sTextLC.lastIndexOf (sSearchLC, nFrom),
+                                                   StringHelper.getLastIndexOfIgnoreCase (sText,
+                                                                                          nFrom,
+                                                                                          sSearch,
+                                                                                          aLocale));
+                                   });
   }
 
   @Test
@@ -87,9 +94,9 @@ public final class StringHelperPropertyTest
       assertEquals (Boolean.valueOf (bStarts), Boolean.valueOf (StringHelper.startsWith (aTextSB, aSearchCB)));
       assertEquals (Boolean.valueOf (bEnds), Boolean.valueOf (StringHelper.endsWith (aTextSB, aSearchCB)));
       assertEquals (Boolean.valueOf (bStarts),
-                    Boolean.valueOf (StringHelper.startsWith ((CharSequence) sText, new StringBuilder (sSearch))));
+                    Boolean.valueOf (StringHelper.startsWith (sText, new StringBuilder (sSearch))));
       assertEquals (Boolean.valueOf (bEnds),
-                    Boolean.valueOf (StringHelper.endsWith ((CharSequence) sText, new StringBuilder (sSearch))));
+                    Boolean.valueOf (StringHelper.endsWith (sText, new StringBuilder (sSearch))));
 
       final boolean bStartsIC = sText.length () >= sSearch.length () &&
                                 sText.substring (0, sSearch.length ()).equalsIgnoreCase (sSearch);
@@ -154,9 +161,7 @@ public final class StringHelperPropertyTest
   {
     new PropertyChecker ().setTries (1000).forAll (TEXT, Generators.ints (-1, 5), (sText, aMax) -> {
       final int nMax = aMax.intValue ();
-      final String [] aExpected = sText.isEmpty () && nMax != 1 ? new String [0] : _explodeReference ('-',
-                                                                                                       sText,
-                                                                                                       nMax);
+      final String [] aExpected = sText.isEmpty () && nMax != 1 ? new String [0] : _explodeReference ('-', sText, nMax);
       assertArrayEquals (aExpected, StringHelper.getExplodedArray ('-', sText, nMax));
     });
   }

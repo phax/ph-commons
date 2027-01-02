@@ -25,6 +25,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.misc.Singleton;
 import com.helger.base.concurrent.SimpleReadWriteLock;
@@ -48,6 +50,7 @@ import com.helger.typeconvert.util.ClassHierarchyCache;
 @Singleton
 public final class MicroTypeConverterRegistry implements IMicroTypeConverterRegistry
 {
+  @Immutable
   static final class SingletonHolder
   {
     private static final MicroTypeConverterRegistry INSTANCE = new MicroTypeConverterRegistry ();
@@ -61,7 +64,9 @@ public final class MicroTypeConverterRegistry implements IMicroTypeConverterRegi
   private final SimpleReadWriteLock m_aRWLock = new SimpleReadWriteLock ();
 
   // WeakHashMap because key is a class
+  @GuardedBy ("m_aRWLock")
   private final ICommonsMap <Class <?>, IMicroTypeConverter <?>> m_aMap = new CommonsWeakHashMap <> ();
+  @GuardedBy ("m_aRWLock")
   private boolean m_bUseClassHierarchy = DEFAULT_USE_CLASS_HIERARCHY;
 
   private MicroTypeConverterRegistry ()
@@ -95,7 +100,7 @@ public final class MicroTypeConverterRegistry implements IMicroTypeConverterRegi
    */
   public boolean isUseClassHierarchy ()
   {
-    return m_bUseClassHierarchy;
+    return m_aRWLock.readLockedBoolean (() -> m_bUseClassHierarchy);
   }
 
   /**
@@ -106,12 +111,14 @@ public final class MicroTypeConverterRegistry implements IMicroTypeConverterRegi
    */
   public void setUseClassHierarchy (final boolean bUseClassHierarchy)
   {
-    if (m_bUseClassHierarchy != bUseClassHierarchy)
-    {
-      m_bUseClassHierarchy = bUseClassHierarchy;
-      // Must re-initialise so that all registrations are performed
-      reinitialize ();
-    }
+    m_aRWLock.writeLocked (() -> {
+      if (m_bUseClassHierarchy != bUseClassHierarchy)
+      {
+        m_bUseClassHierarchy = bUseClassHierarchy;
+        // Must re-initialise so that all registrations are performed
+        reinitialize ();
+      }
+    });
   }
 
   /** {@inheritDoc} */

@@ -63,7 +63,9 @@ public class ManualCache <KEYTYPE, VALUETYPE> extends AbstractMapBasedCache <KEY
    *        expiration.
    * @param aClockSupplier
    *        The clock supplier. May not be <code>null</code>.
+   * @deprecated Use {@link #builder()} instead
    */
+  @Deprecated (forRemoval = true, since = "12.9.5")
   public ManualCache (@NonNull @Nonempty final String sCacheName,
                       @CheckForSigned final int nMaxSize,
                       final boolean bAllowNullValues,
@@ -71,6 +73,23 @@ public class ManualCache <KEYTYPE, VALUETYPE> extends AbstractMapBasedCache <KEY
                       @NonNull final Supplier <LocalDateTime> aClockSupplier)
   {
     super (sCacheName, nMaxSize, bAllowNullValues, aTimeToLive, aClockSupplier);
+  }
+
+  /**
+   * Constructor for the builder only.
+   *
+   * @param aBuilder
+   *        The builder to take the data from. May not be <code>null</code>.
+   * @since 12.9.5
+   */
+  @SuppressWarnings ("removal")
+  protected ManualCache (@NonNull final ManualCacheBuilder <KEYTYPE, VALUETYPE> aBuilder)
+  {
+    this (aBuilder.m_sName,
+          aBuilder.m_nMaxSize,
+          aBuilder.m_bAllowNullValues,
+          aBuilder.m_aTimeToLive,
+          aBuilder.m_aClockSupplier);
   }
 
   @NonNull

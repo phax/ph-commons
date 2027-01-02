@@ -33,6 +33,7 @@ import com.helger.annotation.concurrent.ELockType;
 import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.IsLocked;
 import com.helger.annotation.concurrent.MustBeLocked;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.misc.DevelopersNote;
 import com.helger.annotation.style.CodingStyleguideUnaware;
@@ -88,6 +89,7 @@ public abstract class AbstractMapBasedWALDAO <INTERFACETYPE extends IHasID <Stri
    * @param <IMPLTYPE>
    *        Implementation type to use.
    */
+  @NotThreadSafe
   public static final class InitSettings <IMPLTYPE>
   {
     private boolean m_bDoInitialRead = true;

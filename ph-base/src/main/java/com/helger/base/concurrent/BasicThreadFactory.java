@@ -99,6 +99,7 @@ public class BasicThreadFactory implements ThreadFactory
   /**
    * The default thread factory
    */
+  @ThreadSafe
   static class ExtendedDefaultThreadFactory implements ThreadFactory
   {
     private static final AtomicInteger FACTORY_ID = new AtomicInteger (1);

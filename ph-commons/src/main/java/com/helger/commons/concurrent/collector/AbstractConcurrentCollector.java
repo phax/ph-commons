@@ -25,7 +25,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.Nonnegative;
-import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.concurrent.SimpleReadWriteLock;
@@ -72,7 +71,6 @@ public abstract class AbstractConcurrentCollector <DATATYPE> implements IMutable
   private final SimpleReadWriteLock m_aRWLock = new SimpleReadWriteLock ();
 
   // Is the queue stopped?
-  @GuardedBy ("m_aRWLock")
   private final AtomicBoolean m_aStopTakingNewObjects = new AtomicBoolean (false);
 
   /**

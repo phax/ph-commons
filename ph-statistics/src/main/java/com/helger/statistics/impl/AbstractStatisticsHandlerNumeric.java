@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.base.CGlobal;
 import com.helger.base.concurrent.SimpleReadWriteLock;
@@ -36,11 +37,16 @@ import com.helger.statistics.api.IStatisticsHandlerNumeric;
 public abstract class AbstractStatisticsHandlerNumeric implements IStatisticsHandlerNumeric
 {
   private final SimpleReadWriteLock m_aRWLock = new SimpleReadWriteLock ();
+  @GuardedBy ("m_aRWLock")
   private int m_nInvocationCount = 0;
+  @GuardedBy ("m_aRWLock")
   private long m_nMin = CGlobal.ILLEGAL_ULONG;
+  @GuardedBy ("m_aRWLock")
   private long m_nMax = CGlobal.ILLEGAL_ULONG;
+  @GuardedBy ("m_aRWLock")
   private long m_nSum = 0;
   // Only non-null if "m_nSum" overflowed at least once
+  @GuardedBy ("m_aRWLock")
   private BigInteger m_aSumOverflow;
 
   /** {@inheritDoc} */

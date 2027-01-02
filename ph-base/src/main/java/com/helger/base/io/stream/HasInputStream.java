@@ -23,6 +23,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.io.iface.IHasInputStream;
@@ -103,6 +104,7 @@ public class HasInputStream implements IHasInputStream
     return new HasInputStream (aISP, false);
   }
 
+  @NotThreadSafe
   private static final class HISNBBAOS implements IHasInputStream
   {
     private final NonBlockingByteArrayOutputStream m_aBAOS;
@@ -149,6 +151,7 @@ public class HasInputStream implements IHasInputStream
     return new HISNBBAOS (aBAOS);
   }
 
+  @NotThreadSafe ("Wraps the passed byte array without copying it")
   private static final class HISByteArray implements IHasInputStream
   {
     private final byte [] m_aBytes;

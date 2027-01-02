@@ -22,6 +22,7 @@ import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.base.enforce.ValueEnforcer;
 
@@ -86,6 +87,7 @@ public final class FactorialHelper
    *
    * @author Philip Helger
    */
+  @NotThreadSafe
   private static final class FactorialSplit
   {
     private long m_nCurrentN;

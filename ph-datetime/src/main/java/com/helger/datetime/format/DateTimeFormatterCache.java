@@ -22,9 +22,11 @@ import java.time.format.ResolverStyle;
 import org.jspecify.annotations.NonNull;
 
 import com.helger.annotation.Nonempty;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.misc.Singleton;
 import com.helger.cache.impl.ProviderCache;
+import com.helger.cache.impl.ProviderCacheBuilder;
 
 /**
  * This class provides a cache for {@link DateTimeFormatter} instances. It caches up to a limited
@@ -36,6 +38,7 @@ import com.helger.cache.impl.ProviderCache;
 @Singleton
 public final class DateTimeFormatterCache extends ProviderCache <DateTimeFormatterPattern, DateTimeFormatter>
 {
+  @Immutable
   private static final class SingletonHolder
   {
     private static final DateTimeFormatterCache INSTANCE = new DateTimeFormatterCache ();
@@ -48,12 +51,9 @@ public final class DateTimeFormatterCache extends ProviderCache <DateTimeFormatt
 
   private DateTimeFormatterCache ()
   {
-    super (DateTimeFormatterCache.class.getName (),
-           MAX_CACHE_SIZE,
-           DEFAULT_ALLOW_NULL_VALUES,
-           null,
-           DEFAULT_CLOCK_SUPPLIER,
-           DateTimeFormatterPattern::getAsFormatter);
+    super (new ProviderCacheBuilder <DateTimeFormatterPattern, DateTimeFormatter> ().name (DateTimeFormatterCache.class.getName ())
+                                                                                    .maxSize (MAX_CACHE_SIZE)
+                                                                                    .valueProvider (DateTimeFormatterPattern::getAsFormatter));
   }
 
   /**

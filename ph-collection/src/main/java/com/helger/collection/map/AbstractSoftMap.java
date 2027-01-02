@@ -29,6 +29,8 @@ import java.util.function.Consumer;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.GuardedBy;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.CodingStyleguideUnaware;
 import com.helger.annotation.style.OverrideOnDemand;
@@ -76,6 +78,7 @@ public abstract class AbstractSoftMap <K, V> extends AbstractMap <K, V> implemen
    * @param <V>
    *        Value type
    */
+  @ThreadSafe
   protected static final class SoftValue <K, V> extends SoftReference <V>
   {
     private final K m_aKey;
@@ -87,8 +90,10 @@ public abstract class AbstractSoftMap <K, V> extends AbstractMap <K, V> implemen
     }
   }
 
+  @ThreadSafe
   private static final class SoftEntrySet <K, V> implements Set <Map.Entry <K, V>>
   {
+    @NotThreadSafe
     private static final class SoftIterator <K, V> implements Iterator <Map.Entry <K, V>>
     {
       @CodingStyleguideUnaware
@@ -394,6 +399,7 @@ public abstract class AbstractSoftMap <K, V> extends AbstractMap <K, V> implemen
   }
 
   /** The internal HashMap that will hold the SoftReference. */
+  @GuardedBy ("m_aRWLock")
   @CodingStyleguideUnaware
   protected final Map <K, SoftValue <K, V>> m_aSrcMap;
   /** Reference queue for cleared SoftReference objects. */

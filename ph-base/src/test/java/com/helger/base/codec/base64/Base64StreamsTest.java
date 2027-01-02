@@ -195,6 +195,7 @@ public final class Base64StreamsTest
       assertEquals (-1, aIS.read ());
     }
   }
+
   @Test
   public void testInputStreamDecodeNonAsciiBytes () throws IOException
   {
@@ -221,7 +222,7 @@ public final class Base64StreamsTest
   }
 
   @Test
-  public void testOutputStreamDecodeNonAsciiBytes () throws IOException
+  public void testOutputStreamDecodeNonAsciiBytes ()
   {
     // Found by property based testing: bytes >= 0x80 caused an ArrayIndexOutOfBoundsException
     try (final NonBlockingByteArrayOutputStream aBAOS = new NonBlockingByteArrayOutputStream ())

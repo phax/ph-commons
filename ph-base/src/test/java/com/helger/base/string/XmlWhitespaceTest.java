@@ -64,7 +64,7 @@ public final class XmlWhitespaceTest
   public void testIsXmlWhitespace ()
   {
     for (char c = 0; c < 0xffff; ++c)
-      assertEquals (_isXmlWs (c), XmlWhitespace.isXmlWhitespace (c));
+      assertTrue (_isXmlWs (c) == XmlWhitespace.isXmlWhitespace (c));
     assertTrue (XmlWhitespace.isXmlWhitespace ((int) ' '));
     assertTrue (XmlWhitespace.isXmlWhitespace (0x9));
     assertTrue (XmlWhitespace.isXmlWhitespace (0xA));

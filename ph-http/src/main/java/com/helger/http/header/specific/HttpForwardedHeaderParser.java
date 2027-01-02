@@ -22,6 +22,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.annotation.concurrent.Immutable;
+import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.codec.RFC5234Helper;
@@ -58,6 +59,7 @@ public final class HttpForwardedHeaderParser
    *
    * @author Philip Helger
    */
+  @NotThreadSafe
   private static final class ParseContext
   {
     private final char [] m_aInput;

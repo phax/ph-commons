@@ -67,7 +67,8 @@ public final class StringHexPropertyTest
                                                  Integer.toUnsignedString (nInt < 0 ? -nInt : nInt, 16),
                                                  nDigits);
       assertEquals (sInt, StringHex.getHexStringLeadingZero (nInt, nDigits));
-      assertEquals (sInt, StringHex.appendHexStringLeadingZero (new StringBuilder (), nInt, nDigits, false).toString ());
+      assertEquals (sInt,
+                    StringHex.appendHexStringLeadingZero (new StringBuilder (), nInt, nDigits, false).toString ());
 
       // Short and byte are handled unsigned
       final short nShort = (short) n;
@@ -99,7 +100,7 @@ public final class StringHexPropertyTest
 
       assertArrayEquals (aBytes, StringHex.getHexDecoded (sExpected));
       assertArrayEquals (aBytes, StringHex.getHexDecoded (sExpectedUC.toCharArray ()));
-      assertArrayEquals (aBytes, StringHex.getHexDecoded ((CharSequence) new StringBuilder (sExpectedUC)));
+      assertArrayEquals (aBytes, StringHex.getHexDecoded (new StringBuilder (sExpectedUC)));
       assertArrayEquals (aBytes, StringHex.getHexDecodedOrNull (sExpected));
     });
   }

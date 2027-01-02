@@ -23,11 +23,11 @@ import org.jspecify.annotations.NonNull;
 import com.helger.annotation.Nonempty;
 import com.helger.annotation.Nonnegative;
 import com.helger.annotation.RegEx;
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.misc.Singleton;
-import com.helger.cache.ICache;
-import com.helger.cache.ICacheWithExpiration;
 import com.helger.cache.impl.ProviderCache;
+import com.helger.cache.impl.ProviderCacheBuilder;
 
 /**
  * This class provides a cached for compiled regular expressions. It caches up to a limited number
@@ -39,6 +39,7 @@ import com.helger.cache.impl.ProviderCache;
 @Singleton
 public final class RegExCache extends ProviderCache <RegExPattern, Pattern>
 {
+  @Immutable
   private static final class SingletonHolder
   {
     private static final RegExCache INSTANCE = new RegExCache ();
@@ -51,12 +52,9 @@ public final class RegExCache extends ProviderCache <RegExPattern, Pattern>
 
   private RegExCache ()
   {
-    super (RegExCache.class.getName (),
-           MAX_CACHE_SIZE,
-           ICache.DEFAULT_ALLOW_NULL_VALUES,
-           null,
-           ICacheWithExpiration.DEFAULT_CLOCK_SUPPLIER,
-           RegExPattern::getAsPattern);
+    super (new ProviderCacheBuilder <RegExPattern, Pattern> ().name (RegExCache.class.getName ())
+                                                              .maxSize (MAX_CACHE_SIZE)
+                                                              .valueProvider (RegExPattern::getAsPattern));
   }
 
   /**

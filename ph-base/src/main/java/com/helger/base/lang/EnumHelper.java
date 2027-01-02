@@ -18,9 +18,8 @@ package com.helger.base.lang;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Predicate;
 
 import org.jspecify.annotations.NonNull;
@@ -28,14 +27,11 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.helger.annotation.concurrent.GuardedBy;
-import com.helger.annotation.concurrent.Immutable;
-import com.helger.annotation.style.CodingStyleguideUnaware;
+import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.PresentForCodeCoverage;
 import com.helger.annotation.style.ReturnsMutableCopy;
 import com.helger.base.CGlobal;
 import com.helger.base.array.ArrayHelper;
-import com.helger.base.concurrent.SimpleReadWriteLock;
 import com.helger.base.enforce.ValueEnforcer;
 import com.helger.base.id.IHasID;
 import com.helger.base.id.IHasIntID;
@@ -49,21 +45,58 @@ import com.helger.base.string.StringHelper;
  *
  * @author Philip Helger
  */
-@Immutable
+@ThreadSafe
 public final class EnumHelper
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (EnumHelper.class);
   private static final Object [] NOT_CACHABLE = CGlobal.EMPTY_OBJECT_ARRAY;
-  private static final SimpleReadWriteLock RW_LOCK_INTCACHE = new SimpleReadWriteLock ();
-  @GuardedBy ("RW_LOCK_INTCACHE")
-  @CodingStyleguideUnaware
-  private static final Map <Class <?>, Object []> INT_CACHE = new HashMap <> ();
+  // A ClassValue keeps the cached data with the enum class itself, so that the class and its class
+  // loader can still be unloaded, although the cached data references the enum constants. Replaced on
+  // clearCache.
+  private static volatile ClassValue <Object []> s_aIntCache = _createIntCache ();
+  private static final AtomicBoolean INT_CACHE_USED = new AtomicBoolean (false);
 
   @PresentForCodeCoverage
   private static final EnumHelper INSTANCE = new EnumHelper ();
 
   private EnumHelper ()
   {}
+
+  @NonNull
+  private static ClassValue <Object []> _createIntCache ()
+  {
+    return new ClassValue <> ()
+    {
+      @Override
+      protected Object [] computeValue (final Class <?> aClass)
+      {
+        INT_CACHE_USED.set (true);
+
+        final Object [] aEnumConstants = aClass.getEnumConstants ();
+        int nMinID = Integer.MAX_VALUE;
+        int nMaxID = Integer.MIN_VALUE;
+        for (final Object aElement : aEnumConstants)
+        {
+          final int nElementID = ((IHasIntID) aElement).getID ();
+          if (nElementID < nMinID)
+            nMinID = nElementID;
+          if (nElementID > nMaxID)
+            nMaxID = nElementID;
+        }
+        if (nMinID < 0 || nMaxID > CGlobal.MAX_BYTE_VALUE)
+        {
+          // Enum not cacheable - too many items
+          return NOT_CACHABLE;
+        }
+
+        // Cacheable!
+        final Object [] ret = new Object [nMaxID + 1];
+        for (final Object aElement : aEnumConstants)
+          ret[((IHasIntID) aElement).getID ()] = aElement;
+        return ret;
+      }
+    };
+  }
 
   /**
    * Find the first enum constant matching the provided filter.
@@ -312,43 +345,7 @@ public final class EnumHelper
 
     // The class itself is the key, so that equally named enums from different class loaders are
     // kept apart
-    Object [] aCachedData = RW_LOCK_INTCACHE.readLockedGet (() -> INT_CACHE.get (aClass));
-    if (aCachedData == null)
-    {
-      aCachedData = RW_LOCK_INTCACHE.writeLockedGet (() -> {
-        // Try again in write lock
-        Object [] aWLCachedData = INT_CACHE.get (aClass);
-        if (aWLCachedData == null)
-        {
-          // Create new cache entry
-          int nMinID = Integer.MAX_VALUE;
-          int nMaxID = Integer.MIN_VALUE;
-          for (final ENUMTYPE aElement : aClass.getEnumConstants ())
-          {
-            final int nElementID = aElement.getID ();
-            if (nElementID < nMinID)
-              nMinID = nElementID;
-            if (nElementID > nMaxID)
-              nMaxID = nElementID;
-          }
-          if (nMinID >= 0 && nMaxID <= CGlobal.MAX_BYTE_VALUE)
-          {
-            // Cacheable!
-            aWLCachedData = new Object [nMaxID + 1];
-            for (final ENUMTYPE aElement : aClass.getEnumConstants ())
-              aWLCachedData[aElement.getID ()] = aElement;
-          }
-          else
-          {
-            // Enum not cacheable - too many items
-            aWLCachedData = NOT_CACHABLE;
-          }
-          INT_CACHE.put (aClass, aWLCachedData);
-        }
-        return aWLCachedData;
-      });
-    }
-
+    final Object [] aCachedData = s_aIntCache.get (aClass);
     if (aCachedData != NOT_CACHABLE)
     {
       if (nID < 0 || nID >= aCachedData.length)
@@ -545,14 +542,14 @@ public final class EnumHelper
   @NonNull
   public static EChange clearCache ()
   {
-    return RW_LOCK_INTCACHE.writeLockedGet (() -> {
-      if (INT_CACHE.isEmpty ())
-        return EChange.UNCHANGED;
-      INT_CACHE.clear ();
+    if (!INT_CACHE_USED.getAndSet (false))
+      return EChange.UNCHANGED;
 
-      if (LOGGER.isDebugEnabled ())
-        LOGGER.debug ("Cache was cleared: " + EnumHelper.class.getName ());
-      return EChange.CHANGED;
-    });
+    // A ClassValue cannot be cleared for all classes at once, so use a new one
+    s_aIntCache = _createIntCache ();
+
+    if (LOGGER.isDebugEnabled ())
+      LOGGER.debug ("Cache was cleared: " + EnumHelper.class.getName ());
+    return EChange.CHANGED;
   }
 }

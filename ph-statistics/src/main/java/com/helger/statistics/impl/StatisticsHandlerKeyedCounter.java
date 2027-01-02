@@ -23,6 +23,7 @@ import org.jspecify.annotations.Nullable;
 
 import com.helger.annotation.CheckForSigned;
 import com.helger.annotation.Nonnegative;
+import com.helger.annotation.concurrent.GuardedBy;
 import com.helger.annotation.concurrent.NotThreadSafe;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.style.ReturnsMutableCopy;
@@ -45,7 +46,9 @@ public class StatisticsHandlerKeyedCounter implements IMutableStatisticsHandlerK
   @NotThreadSafe
   private static final class Value
   {
+    @GuardedBy ("m_aRWLock")
     private int m_nInvocationCount;
+    @GuardedBy ("m_aRWLock")
     private long m_nCount;
 
     /**
@@ -101,6 +104,7 @@ public class StatisticsHandlerKeyedCounter implements IMutableStatisticsHandlerK
 
   private final SimpleReadWriteLock m_aRWLock = new SimpleReadWriteLock ();
   private final AtomicInteger m_aInvocationCount = new AtomicInteger ();
+  @GuardedBy ("m_aRWLock")
   private final ICommonsMap <String, Value> m_aMap = new CommonsHashMap <> ();
 
   /** {@inheritDoc} */

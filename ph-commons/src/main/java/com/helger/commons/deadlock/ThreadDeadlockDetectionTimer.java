@@ -38,6 +38,7 @@ import com.helger.base.state.IStoppable;
 @NotThreadSafe
 public class ThreadDeadlockDetectionTimer extends ThreadDeadlockDetector implements IStoppable
 {
+  @NotThreadSafe
   private final class DetectorTimerTask extends TimerTask
   {
     @Override

@@ -21,6 +21,7 @@ import java.util.Locale;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.concurrent.ThreadSafe;
 import com.helger.annotation.misc.DevelopersNote;
 import com.helger.annotation.misc.Singleton;
@@ -37,6 +38,7 @@ import com.helger.text.IHasTextWithArgs;
 @Singleton
 public final class DefaultTextResolver extends EnumTextResolverWithPropertiesOverrideAndFallback
 {
+  @Immutable
   private static final class SingletonHolder
   {
     private static final DefaultTextResolver INSTANCE = new DefaultTextResolver ();

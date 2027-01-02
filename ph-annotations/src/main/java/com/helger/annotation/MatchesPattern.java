@@ -22,6 +22,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.util.regex.Pattern;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.annotation.meta.TypeQualifierValidator;
 import com.helger.annotation.meta.When;
 
@@ -42,6 +43,7 @@ public @interface MatchesPattern
 
   int flags() default 0;
 
+  @Immutable
   static class Checker implements TypeQualifierValidator <MatchesPattern>
   {
     /**

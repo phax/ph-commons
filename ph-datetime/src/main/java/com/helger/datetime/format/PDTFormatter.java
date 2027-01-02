@@ -32,6 +32,7 @@ import com.helger.base.hashcode.HashCodeGenerator;
 import com.helger.base.string.StringCount;
 import com.helger.base.string.StringReplace;
 import com.helger.cache.impl.ProviderCache;
+import com.helger.cache.impl.ProviderCacheBuilder;
 import com.helger.datetime.EDTType;
 
 /**
@@ -114,12 +115,9 @@ public final class PDTFormatter
      */
     public LocalizedDateFormatCache ()
     {
-      super (LocalizedDateFormatCache.class.getName (),
-             1_000,
-             DEFAULT_ALLOW_NULL_VALUES,
-             null,
-             DEFAULT_CLOCK_SUPPLIER,
-             aCacheKey -> {
+      super (new ProviderCacheBuilder <CacheKey, DateTimeFormatter> ().name (LocalizedDateFormatCache.class.getName ())
+                                                                      .maxSize (1_000)
+                                                                      .valueProvider (aCacheKey -> {
                String sPattern = getSourcePattern (aCacheKey);
 
                // Change "year of era" to "year"
@@ -148,7 +146,7 @@ public final class PDTFormatter
                // And finally create the cached DateTimeFormatter
                // Default to strict - can be changed afterwards
                return DateTimeFormatterCache.getDateTimeFormatterStrict (sPattern);
-             });
+             }));
     }
 
     /**
